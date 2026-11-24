@@ -182,7 +182,7 @@ assets:
     status: original
     source: "Screenshots and short animations of Speculate, captured with desktop/scripts/wiki-capture.mjs against the bundled sample project (public-domain books)"
     author: "Speculate project contributors"
-    license: "Project-authored; the only third-party content shown is public-domain text from the sample project."
+    license: "Project-authored; shows public-domain text from the sample project and the sample zines' public-domain or CC0 pictures, credited on each zine's colophon."
     usage: "Pictures in the in-app wiki."
     attribution_required: false
 
@@ -193,6 +193,15 @@ assets:
     author: "Speculate project contributors"
     license: "Project-authored; shows public-domain texts only."
     usage: "Pictures on Welcome's sample card."
+    attribution_required: false
+
+  - path: "docs/readme/*"
+    path_kind: glob
+    status: original
+    source: "README banner (drawn as SVG) and pictures cropped from screenshots of the sample project's zines in Speculate"
+    author: "Speculate project contributors"
+    license: "Project-authored; the zine pictures show public-domain text and public-domain or CC0 pictures, credited on each zine's colophon."
+    usage: "Pictures on the repository's README."
     attribution_required: false
 
   - path: "docs/design/release-polish/shots/**"

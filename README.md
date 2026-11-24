@@ -1,36 +1,119 @@
-# Speculate
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+    <img alt="Speculate: read across your library, make poems and zines from it" src="docs/readme/banner-light.svg" width="100%">
+  </picture>
+</p>
 
-Speculate is a desktop app for making new writing out of old texts. You bring in books and poems; it reads them into a
-searchable map of meaning; you use that map to find passages, rework your own poems with words drawn from the sources,
-and lay the result out as a small printed zine. Everything runs on your computer and nothing is uploaded.
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0078BF?style=flat-square">
+  <img alt="Windows x86-64" src="https://img.shields.io/badge/platform-Windows%20x86--64-14171F?style=flat-square">
+  <img alt="Local-first" src="https://img.shields.io/badge/local--first-nothing%20is%20uploaded-FF48B0?style=flat-square">
+  <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-5B5F6B?style=flat-square">
+</p>
 
-- **Read across a library.** Import EPUB, PDF, Word, Markdown and plain-text sources, preview what will be read, and
-  embed them into databases so passages can be compared by meaning rather than by wording.
-- **Observe.** Ask a question in your own words and see the matching passages on a map (3D, or a Positions chart along
-  each source). Find regions, outliers, bridges and the words that carry a theme; save a set of passages as a group.
-- **Compose.** Rework a poem by swapping its words for same-part-of-speech words taken from a group, optionally leaning
-  the swaps toward a theme. Every swap remembers the passage it came from.
-- **Zines.** Lay the poems, their source passages and pictures out on a freeform canvas (single colour or riso inks)
-  and export a print-ready PDF.
-- **Projects.** Keep a set of texts, databases, groups, poems and zines together and move it between computers as one
-  `.speculate` file. A sample project, *What's in a Sci-Fi Poem* (21 public-domain science fiction books, 36 poems,
-  five zines), opens from the Welcome screen.
+**Speculate is a desktop studio for making new writing out of old texts.** Bring in books and poems, and Speculate reads
+them into a map of meaning. Ask that map questions in your own words, rework a poem with words the books lend you, and
+print the result as a small zine, with every new word still pointing back to the passage it came from.
 
-Speculate is local-first. Source files are referenced in place, never changed. Embeddings are made by a local
-[Ollama](https://ollama.com) model (`nomic-embed-text` by default); reading, composing and laying out zines work without
-it.
+<p align="center">
+  <img alt="The covers of five zines made in Speculate: Signals from Mars, Herland Field Notes, The Last Person Alive, Machines and Apparatus and The Machine Tyger" src="docs/readme/zines.webp" width="100%">
+  <br>
+  <sub>The five zines in the sample project, each made start to finish in Speculate.</sub>
+</p>
+
+## Download
+
+**[Download Speculate 1.0.0 for Windows](https://github.com/abhikhasnain1/speculate/releases/latest)**: the installer,
+`Speculate-Setup-1.0.0.exe`, or the same app as a zip to unpack and run, `Speculate-1.0.0-win-x64.zip`. For 64-bit
+Windows 10 or 11.
+
+1. Run the installer. It installs for your account only, so it needs no administrator rights, and adds Speculate to
+   the Start menu. Windows may say *Windows protected your PC* because the app is not signed yet: choose **More info**,
+   then **Run anyway**.
+2. Open Speculate and choose **Open the sample** to start with a ready-made project.
+3. To embed your own books and run new searches, install [Ollama](https://ollama.com), then run
+   `ollama pull nomic-embed-text` in a terminal once. Everything in the sample opens without it.
+
+## A reading machine, a writing desk and a print studio
+
+### Observe: ask the library a question
+
+Every passage of every book becomes a point on a map, placed by what it means rather than the words it uses. Type
+*the Martians*, *a descent into the dark* or *sea + storm − calm*, and the closest passages light up, numbered, with
+the text beside them. Group the map by theme, colour it by decade or author, and find the regions, outliers, bridges
+and the words that make a book read the way it does. Save what you find as a group of passages.
+
+<p align="center">
+  <img alt="The Observe map of 21 science fiction books coloured by decade, with the passages closest to 'the Martians' numbered on the map and listed beside it" src="desktop/src/features/wiki/images/observe-colour-decade-themed.webp" width="100%">
+  <br>
+  <sub>Twenty-one science fiction books, 1666 to 1935, grouped by theme and coloured by decade. The decades cluster on their own.</sub>
+</p>
+
+### Compose: rework a poem with borrowed words
+
+Open a poem and click a word: Speculate offers a word of the same part of speech, in the same form, taken from the
+passages of a group you chose. Click again for the next one, or right-click for the full list, the source passage and
+the word's grammar. Lean the swaps toward a theme such as *machines and apparatus*, and a drift meter says whether the
+poem has really moved. Mark the new words in an underline, a highlight or a struck-through ghost of the original.
+
+<p align="center">
+  <img alt="Blake's London in Compose, with seven words swapped for words from first-contact science fiction, highlighted in pink, and the source passages beside the poem" src="desktop/src/features/wiki/images/compose-london-reworked.webp" width="100%">
+  <br>
+  <sub>Blake's <i>London</i>, reworked with words from first-contact stories. Each pink word came from one of the passages on the right.</sub>
+</p>
+
+### Zines: lay it out and print it
+
+A freeform studio for 8-page and 16-page fold-and-cut zines or reader PDFs, at any page size. Place the poem, and a
+Context frame beside it that lines up each original word with the word that replaced it. Add pictures with mono,
+duotone and halftone filters, text boxes and shapes, and export a reader PDF or a booklet sheet ready to cut and
+fold.
+
+<table>
+  <tr>
+    <td width="50%"><img alt="Signals from Mars, pages 2 and 3: Keats's sonnet in blue with pink swapped words, facing the list of original and new words" src="docs/readme/spread-signals.webp"></td>
+    <td width="50%"><img alt="The Last Person Alive, pages 4 and 5: Shelley's Ozymandias in cream on night blue with rough cyan marks, facing its replaced words" src="docs/readme/spread-night.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Signals from Mars.</b> Keats, reworked toward first contact, in blue and pink.</sub></td>
+    <td><sub><b>The Last Person Alive.</b> Ozymandias on a 120 × 150 mm night page.</sub></td>
+  </tr>
+</table>
+
+### Projects and the sample
+
+A project keeps its texts, databases, groups, poems and zines together and travels between computers as one
+`.speculate` file. **Open the sample** on the Welcome screen loads *What's in a Sci-Fi Poem*: 21 public-domain science
+fiction books, 36 poems, a saved theme and the five zines above. The in-app Wiki walks through every feature with
+worked examples on it.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Books and poems] --> B[Passages] --> C[Embeddings<br/>local Ollama] --> D[Observe<br/>the map] --> E[Groups] --> F[Compose] --> G[Zines<br/>print-ready PDF]
+```
+
+Speculate is two local programs: the desktop app (Electron, React and TypeScript) and a Python engine (FastAPI) that
+owns the library, the passages, the vectors and the print pipeline. They talk over a private loopback connection.
+Embeddings come from a local [Ollama](https://ollama.com) model (`nomic-embed-text` by default). Ollama is needed to
+embed new databases and to read a new search; opening maps, groups, compositions and zines works without it.
+
+**Nothing leaves your computer.** Source files are referenced in place and never changed, and the library lives in one
+folder you can back up and restore from Settings.
 
 ## Status
 
-Version **1.0.0**, Windows x86-64. See the [release notes](docs/RELEASE_NOTES.md). The Windows package is an unsigned zip
-and NSIS installer containing `Speculate.exe` with the Python engine beside it; the NSIS installer's install, upgrade and
-uninstall cycle has not been run on a clean machine (see [packaging/windows/README.md](packaging/windows/README.md)).
+Version **1.0.0** for Windows x86-64. See the [release notes](docs/RELEASE_NOTES.md). The Windows package is an unsigned
+zip and NSIS installer containing `Speculate.exe` with the Python engine beside it; the installer's install, upgrade and
+uninstall cycle has not been run on a clean machine yet (see [packaging/windows/README.md](packaging/windows/README.md)).
 The project has no source-code licence yet, so no open-source grant should be inferred from the repository.
 
 ## Run from source
 
-Prerequisites: Windows, Node 24, Python 3.11 or newer, and, only to embed new databases, a running Ollama with an
-embedding model.
+Prerequisites: Windows, Node 24, Python 3.11 or newer, and, to embed databases and run new searches, a running Ollama
+with an embedding model.
 
 ```powershell
 # the engine
@@ -97,11 +180,12 @@ this data, imported books and your own poems out of Git; the repository ignores 
 | `scripts/` | `verify_desktop.ps1`, `start_engine.ps1`, [VERIFYING.md](scripts/VERIFYING.md), CI checks (`ci/`) and the GitHub setup script (`github/`) |
 | `packaging/windows/` | The Windows build, licence notice generation and smoke tests |
 | `contracts/` | The engine's machine-readable launch and API contracts, checked by the engine tests and CI |
-| `docs/` | [Engine contract](docs/domain-spec.md), [project file format](docs/project-archive-format.md), [effects how-to](docs/effects-howto.md), [release notes](docs/RELEASE_NOTES.md), and the committed screenshots and icon sources under `design/` |
+| `docs/` | [Engine contract](docs/domain-spec.md), [project file format](docs/project-archive-format.md), [effects how-to](docs/effects-howto.md), [release notes](docs/RELEASE_NOTES.md), the README pictures (`readme/`), and the committed screenshots and icon sources under `design/` |
 
 ## Licences and notices
 
 Every bundled asset (fonts, sounds, icons, pictures) is recorded in [ASSET_LICENSES.yml](ASSET_LICENSES.yml), with
 attribution in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the rules in [LICENSES/README.md](LICENSES/README.md).
-The packaged app carries generated notices for its npm and Python packages (Settings, About). Security reports go
-through [SECURITY.md](SECURITY.md); contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).
+The packaged app carries generated notices for its npm and Python packages (Settings, About). The sample's books and
+poems are in the public domain, and the zines' pictures are public domain or CC0, each credited on its zine's colophon.
+Security reports go through [SECURITY.md](SECURITY.md); contributions follow [CONTRIBUTING.md](CONTRIBUTING.md).

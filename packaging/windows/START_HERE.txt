@@ -1,23 +1,20 @@
-Speculate - private Windows evaluation build
+Speculate 1.0.0 for Windows
 
-Extract the entire folder (keep the engine and licenses folders beside Speculate.exe) and open Speculate.exe,
-or run the Speculate-Setup installer. No Python, Node or PowerShell is needed.
+Install with Speculate-Setup-1.0.0.exe, or extract the whole zip (keep the engine and licenses folders beside
+Speculate.exe) and open Speculate.exe. No Python, Node or PowerShell is needed. The first time, Windows may say
+"Windows protected your PC" because the app is not signed: choose More info, then Run anyway.
 
-What it is: a local-first studio for reading across texts and composing with them. Add source texts, embed them into
-databases, Observe a database as a map (3D and a 2D chart of every passage's score), Compose by swapping words from the
-passages you found, and lay out a Zine you can export as a print-ready PDF.
+What it is: a local-first studio for reading across texts and composing with them. Add books and poems, embed them
+into databases, explore a database as a map of meaning in Observe, rework a poem in Compose with words taken from the
+passages you found, and lay out a zine you can export as a print-ready PDF. On the Welcome screen, Open the sample
+loads a ready-made project with 21 public-domain science fiction books, 36 poems and five zines.
 
-Your data is stored in %LOCALAPPDATA%\Speculate\data-v2, separately from the app. Nothing from the earlier Wisp
-workspace (%LOCALAPPDATA%\Wisp\workspace) is read, changed or imported. WISP_DATA_DIR, if set before launch, picks
-another private profile: Speculate data then lives in a sibling folder named <folder>-speculate-v2. Only one
-Speculate engine can use a data folder at a time.
+Ollama (https://ollama.com) is a separate, free download. Speculate needs it, with an embedding model such as
+nomic-embed-text (ollama pull nomic-embed-text), to embed new books and to read a new search. Opening the sample's
+map, groups, poems and zines, composing and making zines work without it. No model is downloaded automatically.
 
-Ollama and embedding models are separate local dependencies. Reading, editing, composing and laying out zines work
-without one; creating a new database needs Ollama running with an embedding model such as nomic-embed-text. No model
-is downloaded automatically.
+Your library is stored in %LOCALAPPDATA%\Speculate\data-v2, separately from the app; Settings > Data backs it up and
+restores it. Uninstalling keeps it. Closing Speculate also stops its engine. Logs are in %LOCALAPPDATA%\Speculate\logs.
 
-Closing Speculate also stops its own engine. Logs are in %LOCALAPPDATA%\Speculate\logs.
-
-This is an unsigned private evaluation build. Public distribution remains subject to the project's asset provenance
-and release reviews. File hashes check build consistency and do not replace publisher signing. Licence notices are in
-the licenses folder and in resources\notices.json (shown in Settings > About).
+Licence notices are in the licenses folder and in Settings > About. The file hashes in speculate-build.json check that
+the installed files are complete; they are not a publisher signature.

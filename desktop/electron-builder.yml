@@ -3,7 +3,7 @@
 # Windows x64, unsigned. Targets: dir (win-unpacked, used by the smokes), zip (the "evaluation" package), nsis (installer).
 appId: app.speculate.desktop
 productName: Speculate
-copyright: Speculate project. Private evaluation build.
+copyright: Copyright © 2026 Abhik Hasnain
 directories:
   buildResources: build
   output: release
