@@ -1,0 +1,375 @@
+/* The passage preview. Every class is namespaced `psg-`; colours, spacing and type come from the tokens. */
+
+.sp-dialog.psg-dialog {
+  width: min(96vw, 1180px);
+  height: min(88vh, 860px);
+  max-height: 88vh;
+  padding: 16px 20px 14px;
+}
+.psg-dialog .sp-dialog__body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.psg {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- toolbar */
+.psg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.psg-bar__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.psg-bar__label {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.psg-counts {
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.psg-source {
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.psg-markers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.psg-marker {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 12px;
+}
+.psg-marker__text {
+  overflow: hidden;
+  max-width: 34ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.psg-note {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font-size: 12px;
+}
+
+/* ---- two columns: outline and cards */
+.psg-cols {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(200px, 270px) minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* ---- outline */
+.psg-outline {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.psg-outline__head {
+  padding: 8px 10px 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.psg-outline__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 4px 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+.psg-sec {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 2px 6px;
+  padding: 5px 6px;
+  border-radius: var(--r-sm);
+}
+.psg-sec:hover {
+  background: var(--hover);
+}
+.psg-sec__box {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+.psg-sec__label {
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.psg-sec__label:focus-visible,
+.psg-sec__box:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.psg-sec[data-state='out'] .psg-sec__label {
+  color: var(--ink-3);
+}
+.psg-sec__meta {
+  grid-column: 2;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.psg-sec__why {
+  grid-column: 2;
+  color: var(--warning-fg);
+  font-size: 12px;
+  line-height: 1.35;
+}
+[data-theme='night'] .psg-sec__why {
+  color: var(--warning);
+}
+
+/* ---- cards */
+.psg-cards {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  outline-offset: -2px;
+}
+.psg-cards:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.psg-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  padding: 5px 12px;
+  box-sizing: border-box;
+}
+
+.psg-card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0 10px;
+  padding: 10px 12px 12px 6px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid transparent;
+  border-radius: var(--r-md);
+  background: var(--sheet);
+}
+.psg-card[data-active='true'] {
+  border-color: var(--hairline-strong);
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-1);
+}
+.psg-card__n {
+  padding-top: 2px;
+  color: var(--ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.psg-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 24px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.psg-card__words {
+  font-variant-numeric: tabular-nums;
+}
+.psg-flag {
+  color: var(--warning-fg);
+}
+[data-theme='night'] .psg-flag {
+  color: var(--warning);
+}
+.psg-card__acts {
+  display: flex;
+  margin-left: auto;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.psg-card:hover .psg-card__acts,
+.psg-card:focus-within .psg-card__acts,
+.psg-card[data-active='true'] .psg-card__acts {
+  opacity: 1;
+}
+.psg-card__text {
+  margin: 4px 0 0;
+  max-width: 70ch;
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- left-out stretches between cards */
+.psg-gap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px 8px 14px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.psg-gap[data-active='true'] {
+  border-color: var(--accent);
+}
+.psg-gap__title {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.psg-gap__title > span:first-child {
+  flex: none;
+  white-space: nowrap;
+}
+.psg-gap__excerpt {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.psg-gap__why {
+  grid-column: 1;
+  margin: 0;
+  color: var(--ink-2);
+}
+.psg-gap__acts {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.psg-empty {
+  padding: 24px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.psg-keys {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.psg-foot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.psg-foot__note {
+  margin-right: auto;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.psg-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* the database inspector: what changed since the passages were made */
+.psg-update {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.psg-update__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.psg-update__list li {
+  padding: 2px 0;
+}
+.psg-update__list li[data-blocked='true'] {
+  color: var(--danger);
+}
+
+/* ---- the small window (960 px) and big text: the outline goes above the cards */
+@media (max-width: 1000px) {
+  .psg-cols {
+    grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .psg-card {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+}
+@media (max-height: 760px) {
+  .sp-dialog.psg-dialog {
+    height: 94vh;
+    max-height: 94vh;
+    gap: 8px;
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  /* A short window gives the reading space back: the explanations stay in the list's accessible name. */
+  .psg-dialog .sp-dialog__desc,
+  .psg-keys {
+    display: none;
+  }
+}
+.psg-cards {
+  min-height: 200px;
+}

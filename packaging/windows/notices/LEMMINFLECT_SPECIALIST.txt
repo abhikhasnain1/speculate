@@ -1,0 +1,21 @@
+LemmInflect 0.2.3 (MIT, Copyright (C) 2019 Brad Jascob)
+Source: https://github.com/bjascob/LemmInflect
+
+LemmInflect's word-form dictionary and morphology rules are derived from the
+SPECIALIST Lexicon, part of the SPECIALIST NLP Tools of the Lexical Systems
+Group, Lister Hill National Center for Biomedical Communications, U.S.
+National Library of Medicine. The Lexicon release LemmInflect 0.2.3 was built
+from is not stated in its distribution.
+
+Attribution: SPECIALIST NLP Tools (SPECIALIST Lexicon), U.S. National Library
+of Medicine, as distributed in LemmInflect 0.2.3.
+
+Modifications: Speculate does not modify LemmInflect's data. It uses the
+inflection tables unchanged to offer word forms in Compose.
+
+The data is used under the "Terms and Conditions for Use of the SPECIALIST NLP
+Tools":
+https://lhncbc.nlm.nih.gov/LSG/Projects/lexicon/current/web/termsAndConditions.html
+Speculate is not endorsed by the National Library of Medicine, the National
+Institutes of Health, the Department of Health and Human Services or the Lister
+Hill Center, and no proprietary rights are claimed in the SPECIALIST NLP Tools.

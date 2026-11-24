@@ -1,0 +1,205 @@
+/* Base: reset, type scale, focus, motion. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings:
+    'cv11' 1,
+    'ss03' 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* A themed region. Used by the kit to show both themes at once; portals follow it. */
+.sp-theme {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Type scale: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 36 / 48. 14 is the minimum for content, 12 for badges and metadata. */
+.t-12 {
+  font-size: 12px;
+  line-height: 16px;
+}
+.t-13 {
+  font-size: 13px;
+  line-height: 18px;
+}
+.t-14 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.t-16 {
+  font-size: 16px;
+  line-height: 24px;
+}
+.t-18 {
+  font-size: 18px;
+  line-height: 26px;
+}
+.t-22 {
+  font-size: 22px;
+  line-height: 30px;
+}
+.t-28 {
+  font-size: 28px;
+  line-height: 36px;
+}
+.t-36 {
+  font-size: 36px;
+  line-height: 44px;
+}
+.t-48 {
+  font-size: 48px;
+  line-height: 54px;
+}
+
+/* Roles */
+.t-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}
+.t-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.t-ui {
+  font-family: var(--font-ui);
+}
+.t-read {
+  font-family: var(--font-read);
+  font-size: 18px;
+  line-height: 28px;
+  font-variation-settings: 'opsz' 16;
+}
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-variation-settings:
+    'opsz' 72,
+    'SOFT' 50;
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  font-variation-settings:
+    'opsz' 36,
+    'SOFT' 40;
+}
+.t-hero {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 54px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variation-settings:
+    'opsz' 144,
+    'SOFT' 60,
+    'WONK' 1;
+}
+
+/* Focus: 2px accent ring, always visible for keyboard users. */
+:where(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [tabindex],
+  [role='button'],
+  [role='option'],
+  [role='menuitem']
+):focus {
+  outline: none;
+}
+:where(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [tabindex],
+  [role='button'],
+  [role='option'],
+  [role='menuitem'],
+  [role='switch'],
+  [role='slider']
+):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Motion: 150-200 ms ease-out. Respect the OS and the in-app setting (data-motion="reduced" on <html>). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

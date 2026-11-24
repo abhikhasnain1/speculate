@@ -1,0 +1,52 @@
+/* Build options of a database (hide names, the clustering vectors). Every class is namespaced `emb-opt`. */
+.emb-opt {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.emb-opt__legend {
+  padding: 0;
+  margin-bottom: 2px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.emb-opt__row {
+  min-width: 0;
+}
+.emb-opt__note {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.emb-opt__cost {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.emb-opt__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.emb-opt-sheet {
+  display: grid;
+  gap: 14px;
+}
+.emb-opt-sheet__current {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}

@@ -1,0 +1,24 @@
+Wisp original identity assets
+
+Soundtrack: Rorschakk — "Rorschakk - 130bpm dark ambient sci-fi suspenseful beat loop.wav"
+Source: https://freesound.org/people/Rorschakk/sounds/636989/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+This build retains the existing repository bytes. Their relationship to the
+publisher's original upload has not been independently verified.
+
+JetBrains Mono: JetBrains. Official SIL Open Font License text accompanies this
+build as JETBRAINS_MONO_OFL.txt. Local font-byte provenance remains under review.
+https://github.com/JetBrains/JetBrainsMono
+
+Jumpers Condensed: metadata identifies Daniel Zadorozny / Iconian Fonts.
+The project's authoritative font permission/provenance review remains open.
+
+Asset 1, 2, 9, 11, 20, 22 and 23 PNGs are the original Wisp
+identity files, unchanged in this private candidate. Their upstream provenance
+and public-distribution permissions remain unresolved in ASSET_LICENSES.yml.
+This private package is not clearance for public distribution.
+
+Python print font: DejaVu Sans Mono. See LICENSE_DEJAVU.txt.
+Electron, Chromium and npm package notices are in resources/notices.json (generated at build time). Python and
+bundled Python-package notices accompany the engine and the licenses/python directory.

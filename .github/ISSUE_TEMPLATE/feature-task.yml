@@ -1,0 +1,166 @@
+name: Feature or implementation task
+description: Propose a scoped, testable product, engineering, documentation, or governance outcome.
+title: "[FEATURE] "
+labels:
+  - "type:feature"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for executable work. The issue is not Ready until its authority, scope, acceptance criteria, dependencies, and evidence plan are clear.
+
+        Product meaning comes from the README, the Wiki and the release notes; implementation boundaries come from `docs/domain-spec.md` and accepted ADRs. An issue cannot silently replace them.
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Observable outcome
+      description: Describe the user-visible or verifiable result, not a preferred implementation alone.
+      placeholder: When this issue is complete, a user or maintainer can...
+    validations:
+      required: true
+
+  - type: textarea
+    id: authority
+    attributes:
+      label: Authority and traceability
+      description: Cite requirement IDs, canonical document sections, accepted ADRs, and parent issues that authorize this work.
+      placeholder: |
+        - Requirement ID: ...
+        - docs/domain-spec.md §...
+        - ADR-...
+        - Parent issue: #...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Primary workstream
+      description: Choose the area that owns the outcome. Project fields remain authoritative after triage.
+      options:
+        - Godot frontend
+        - Poetry editor and transformation
+        - Engine, API, and persistence
+        - Corpus pipeline and retrieval
+        - Publishing and zines
+        - Packaging and release
+        - Documentation and governance
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: In scope
+      description: List the behavior and artifacts this issue will deliver.
+      placeholder: |
+        - ...
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: State adjacent behavior deliberately excluded from this issue.
+      placeholder: |
+        - ...
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Write independently verifiable conditions. Avoid “works correctly” or implementation-only criteria.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] Exact text/provenance/state remains ...
+        - [ ] Failure and recovery behavior is ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: boundary-impact
+    attributes:
+      label: Godot/Python boundary and contract impact
+      description: Identify the owning process and any API, DTO, schema, golden-fixture, lifecycle, or job changes. Write “None” with a reason if unaffected.
+      placeholder: |
+        Owner: Godot / Python / both through the API
+        Contract changes:
+        Lifecycle or durable-job changes:
+    validations:
+      required: true
+
+  - type: textarea
+    id: data-impact
+    attributes:
+      label: Data, migration, and provenance impact
+      description: Explain effects on canonical state, schemas, immutable artifacts, activation pointers, migrations, backup/restore, or historical inspectability. Write “None” with a reason if unaffected.
+      placeholder: |
+        Canonical entities/artifacts:
+        Migration and rollback:
+        Provenance and compatibility:
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety-impact
+    attributes:
+      label: Privacy, security, identity, and rights impact
+      description: Consider private text, logging, endpoints, author metadata, source rights, asset licenses, exports, and redistribution. Write “None” with a reason if unaffected.
+      placeholder: |
+        Private-content handling:
+        Security boundary:
+        Rights/attribution:
+        Identity-metadata safeguards:
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and blockers
+      description: Link parent/sub-issues and native blocked-by relationships. State “None known” if independent.
+      placeholder: |
+        Parent: #...
+        Blocked by: #...
+        Blocks: #...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification and evidence plan
+      description: Name the automated tests, fixtures, screenshots, performance measurements, migration proofs, or packaged smoke tests required.
+      placeholder: |
+        Automated:
+        Manual:
+        Packaged/recovery:
+    validations:
+      required: true
+
+  - type: textarea
+    id: open-decisions
+    attributes:
+      label: Open decisions
+      description: List unresolved choices and say whether any require owner approval or an ADR. Write “None” if the issue can proceed as written.
+      placeholder: None.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: ready-acknowledgement
+    attributes:
+      label: Ready acknowledgement
+      options:
+        - label: I have separated current behavior, confirmed requirements, accepted baselines, and new proposals.
+          required: true
+        - label: This issue does not require committing user data, copyrighted corpus text, secrets, embeddings, databases, or runtime artifacts.
+          required: true
+        - label: Any material owner decision is identified rather than guessed.
+          required: true

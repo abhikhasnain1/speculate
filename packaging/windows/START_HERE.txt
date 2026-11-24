@@ -1,0 +1,23 @@
+Speculate - private Windows evaluation build
+
+Extract the entire folder (keep the engine and licenses folders beside Speculate.exe) and open Speculate.exe,
+or run the Speculate-Setup installer. No Python, Node or PowerShell is needed.
+
+What it is: a local-first studio for reading across texts and composing with them. Add source texts, embed them into
+databases, Observe a database as a map (3D and a 2D chart of every passage's score), Compose by swapping words from the
+passages you found, and lay out a Zine you can export as a print-ready PDF.
+
+Your data is stored in %LOCALAPPDATA%\Speculate\data-v2, separately from the app. Nothing from the earlier Wisp
+workspace (%LOCALAPPDATA%\Wisp\workspace) is read, changed or imported. WISP_DATA_DIR, if set before launch, picks
+another private profile: Speculate data then lives in a sibling folder named <folder>-speculate-v2. Only one
+Speculate engine can use a data folder at a time.
+
+Ollama and embedding models are separate local dependencies. Reading, editing, composing and laying out zines work
+without one; creating a new database needs Ollama running with an embedding model such as nomic-embed-text. No model
+is downloaded automatically.
+
+Closing Speculate also stops its own engine. Logs are in %LOCALAPPDATA%\Speculate\logs.
+
+This is an unsigned private evaluation build. Public distribution remains subject to the project's asset provenance
+and release reviews. File hashes check build consistency and do not replace publisher signing. Licence notices are in
+the licenses folder and in resources\notices.json (shown in Settings > About).

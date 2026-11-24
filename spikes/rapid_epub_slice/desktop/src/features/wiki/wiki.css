@@ -1,0 +1,262 @@
+/* Wiki. One scroll region: the screen body scrolls; the list and the article sit side by side inside it. */
+.sp-wiki {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 40px;
+  padding: 8px 24px 48px;
+}
+.sp-wiki__nav {
+  display: grid;
+  /* one shrinkable column: without it the search box's own width stretched the list past its 200 px column at 960 px */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+@media (min-height: 860px) {
+  .sp-wiki__nav {
+    position: sticky;
+    top: 0;
+  }
+}
+.sp-wiki__grouptitle {
+  margin: 0 0 4px;
+  padding: 0 10px;
+  color: var(--ink-3);
+}
+.sp-wiki__list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-wiki__item {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.sp-wiki__item:hover {
+  background: var(--hover);
+}
+.sp-wiki__item.is-active {
+  background: var(--pressed);
+  color: var(--ink);
+  font-weight: 600;
+}
+.sp-wiki__none {
+  padding: 0 10px;
+}
+.sp-wiki__article {
+  min-width: 0;
+  max-width: 70ch;
+  font-family: var(--font-read);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.sp-wiki__article p,
+.sp-wiki__article ul,
+.sp-wiki__article ol {
+  margin: 0 0 1em;
+}
+.sp-wiki__article ul,
+.sp-wiki__article ol {
+  padding-left: 1.4em;
+}
+.sp-wiki__article li + li {
+  margin-top: 0.3em;
+}
+.sp-wiki__eyebrow {
+  margin: 0 0 4px;
+  color: var(--ink-3);
+}
+.sp-wiki__title {
+  margin: 0 0 16px;
+}
+.sp-wiki__h {
+  position: relative;
+  margin: 1.8em 0 0.5em;
+  font-family: var(--font-ui);
+  font-weight: 650;
+  line-height: 1.3;
+  scroll-margin-top: 8px;
+}
+.sp-wiki__h[data-level='2'] {
+  font-size: 22px;
+}
+.sp-wiki__h[data-level='3'] {
+  font-size: 17px;
+}
+.sp-wiki__anchor {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  border-radius: var(--r-sm);
+  color: var(--ink-3);
+  vertical-align: middle;
+  opacity: 0;
+}
+.sp-wiki__h:hover .sp-wiki__anchor,
+.sp-wiki__anchor:focus-visible {
+  opacity: 1;
+}
+.sp-wiki__link {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+.sp-wiki__code {
+  padding: 1px 5px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-xs);
+  background: var(--sunken);
+  font: 0.86em var(--font-mono);
+}
+.sp-wiki__pre {
+  margin: 0 0 1em;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  font: 14px/1.5 var(--font-mono);
+}
+.sp-wiki__kbd {
+  vertical-align: baseline;
+}
+.sp-wiki__note {
+  margin: 0 0 1em;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--accent-soft);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.sp-wiki__tablewrap {
+  margin: 0 0 1em;
+  overflow-x: auto;
+}
+.sp-wiki__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sp-wiki__table th,
+.sp-wiki__table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+.sp-wiki__table th {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.sp-wiki__fig {
+  margin: 0 0 1.2em;
+}
+.sp-wiki__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.sp-wiki__img--inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.sp-wiki__figbtn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  cursor: zoom-in;
+}
+.sp-wiki__figbtn:focus-visible {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: 2px;
+}
+.sp-wiki__figctl {
+  flex: none;
+}
+.sp-wiki__viewer {
+  width: min(96vw, 1700px);
+  max-height: 94vh;
+}
+.sp-wiki__viewerimg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: var(--r-md);
+}
+.sp-wiki__figcap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sp-wiki__pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-ui);
+}
+.sp-wiki__pagerlink {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  color: var(--ink);
+  text-decoration: none;
+}
+.sp-wiki__pagerlink:hover {
+  background: var(--hover);
+}
+.sp-wiki__pagerlink--next {
+  margin-left: auto;
+  text-align: right;
+}
+.sp-wiki__pagertitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.sp-wiki__pagerlink--next .sp-wiki__pagertitle {
+  justify-content: flex-end;
+}
+@media (max-width: 1000px) {
+  .sp-wiki {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 8px 24px;
+  }
+}
+@media (max-width: 760px) {
+  .sp-wiki {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,708 @@
+/* Library screens (S4): only layout and the few controls the design system does not have. Colours are tokens. */
+.lib-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* No minimum height: a short window shrinks the list, which scrolls by itself, instead of making the page scroll
+     around it (two nested scroll regions). */
+  min-height: 0;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.lib-screen > .sp-lib {
+  flex: 1;
+  min-height: 0;
+}
+
+/* tags */
+.lib-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.lib-tags__add {
+  width: 260px;
+}
+/* In the popover the suggestions are part of its content, not a dropdown over it: the panel grows to show several tags
+   and the list scrolls only past that. */
+.lib-tags__add .sp-taginput__list {
+  position: static;
+  flex: 1 0 100%;
+  min-width: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px 0 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lib-more {
+  white-space: nowrap;
+}
+.lib-tagfilter {
+  display: grid;
+  gap: 12px;
+  width: 260px;
+}
+.lib-tagfilter__list {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.lib-tagfilter__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.lib-tagfilter__item:hover {
+  background: var(--hover);
+}
+.lib-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--sheet);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+  cursor: pointer;
+}
+.lib-swatch:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.lib-tagmgr {
+  display: grid;
+  gap: 16px;
+}
+.lib-tagnew__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lib-tagnew__name {
+  flex: 1;
+  min-width: 0;
+}
+.lib-tagnew__error {
+  margin: 6px 0 0 32px;
+  color: var(--danger);
+  font-size: 12px;
+}
+.lib-tagtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.lib-tagtable th,
+.lib-tagtable td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+.lib-tagtable thead th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+.lib-tagtable__count {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+.lib-tagtable__name {
+  font-weight: 500;
+  min-width: 120px;
+}
+.lib-tagtable__colour,
+.lib-tagtable__act {
+  width: 40px;
+}
+
+/* inspector */
+.lib-insp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+  min-width: 0;
+}
+.lib-insp__title {
+  display: block;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.lib-insp__sub {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lib-insp__section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+.lib-insp__sechead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+.lib-insp__sechead h3 {
+  margin: 0;
+}
+.lib-insp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lib-insp__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-insp__list > .sp-btn {
+  justify-self: start;
+}
+.lib-insp__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 4px 2px 8px;
+  border-radius: var(--r-sm);
+}
+.lib-insp__item:hover {
+  background: var(--hover);
+}
+.lib-insp__item > .lib-grow {
+  flex: 1;
+  min-width: 0;
+}
+.lib-grow {
+  min-width: 0;
+}
+.lib-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lib-kv {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  margin: 0;
+  padding: 3px 0;
+}
+.lib-kv dt,
+.lib-kv dd {
+  margin: 0;
+  min-width: 0;
+}
+.lib-kv dd {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.lib-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.lib-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.lib-saving {
+  min-height: 16px;
+}
+.lib-banner {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font-size: 13px;
+}
+.lib-banner--danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.lib-banner--info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.lib-banner p {
+  margin: 0;
+}
+.lib-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--sunken);
+}
+.lib-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur) var(--ease);
+}
+
+/* inputs */
+.lib-input {
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.lib-input--lg {
+  height: 40px;
+  font-size: 14px;
+}
+.lib-input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.lib-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+textarea.lib-input {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.lib-error {
+  margin: 0;
+  color: var(--danger-fg);
+  font-size: 13px;
+}
+.lib-prompt {
+  display: grid;
+  gap: 8px;
+}
+.lib-meta {
+  display: grid;
+  gap: 8px;
+  container-type: inline-size;
+}
+.lib-meta__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-meta__row {
+  display: grid;
+  grid-template-columns: minmax(40px, 72px) minmax(0, 1fr) 24px;
+  gap: 6px;
+  align-items: center;
+}
+/* A narrow panel: the key sits above its value, so the value box takes the whole width. */
+@container (max-width: 250px) {
+  .lib-meta__row {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+  .lib-meta__key {
+    grid-column: 1 / -1;
+  }
+}
+.lib-meta__key {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.lib-meta__add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+/* sheets: import, embed */
+.lib-sheet {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.lib-sheet__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.lib-steps {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-steps li {
+  flex: 1;
+  padding: 8px 0 0;
+  border-top: 3px solid var(--hairline-strong);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lib-steps li[aria-current='step'] {
+  border-top-color: var(--accent);
+  color: var(--ink);
+}
+.lib-steps li[data-done='true'] {
+  border-top-color: var(--ink);
+  color: var(--ink-2);
+}
+.lib-field {
+  display: grid;
+  gap: 6px;
+}
+.lib-field > .t-label {
+  color: var(--ink-2);
+}
+.lib-files {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-file {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+}
+.lib-file__path {
+  grid-column: 1 / -1;
+}
+.lib-file__fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+/* A folder's summary under its row in the import sheet: counts, formats, doubled books. */
+.lib-folderprev {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 0;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.lib-folderprev p {
+  margin: 0;
+}
+.lib-folderprev--error {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.lib-folderchoices {
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lib-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 13px;
+}
+.lib-pickrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lib-pickrow > .lib-input {
+  flex: 1;
+}
+.lib-pick {
+  display: grid;
+  /* One column that may shrink to the dialog: a long title or author truncates (its title attribute has the full text)
+     instead of widening the list and making it scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.lib-pick label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+.lib-pick label:hover {
+  background: var(--hover);
+}
+.lib-pick label > .t-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lib-review {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.lib-review dl {
+  margin: 0;
+}
+
+/* rows */
+.lib-pin {
+  color: var(--ink-3);
+}
+.lib-pin[aria-pressed='true'] {
+  color: var(--accent-text);
+}
+.lib-grab {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--ink-3);
+  cursor: grab;
+}
+.lib-grab--off {
+  cursor: default;
+}
+.lib-drop-before {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+.lib-drop-after {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.lib-dnd {
+  height: 100%;
+  min-height: 0;
+}
+.lib-mosaic {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+.lib-mosaic > span {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--sunken);
+}
+.lib-mosaic > span:nth-child(1) {
+  background: var(--accent-soft);
+}
+.lib-mosaic > span:nth-child(2) {
+  background: var(--info-bg);
+}
+.lib-mosaic > span:nth-child(3) {
+  background: var(--success-bg);
+}
+.lib-mosaic > span:nth-child(4) {
+  background: var(--warning-bg);
+}
+.lib-projectrow .sp-row__icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  overflow: hidden;
+}
+.lib-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.lib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lib-dropzone {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: min(520px, 100%);
+  padding: 24px;
+  border: 2px dashed var(--hairline-strong);
+  border-radius: var(--r-xl);
+  background: var(--sunken);
+  text-align: center;
+}
+.lib-dropzone__title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lib-projects .sp-row--grid .sp-row__lead,
+.lib-projects .sp-row--grid .sp-row__icon {
+  width: 40px;
+  height: 40px;
+}
+.lib-projects .sp-row--grid .lib-mosaic > span {
+  min-height: 0;
+}
+
+/* Variants listed under an expanded text row */
+.lib-variants {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lib-variants__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+.lib-variants__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font: 500 13px/20px var(--font-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* passages in an inspector: three lines, then "Show more" */
+.lib-passage-item {
+  display: grid;
+  align-items: start;
+  gap: 2px;
+  padding: 6px 8px;
+}
+.lib-passage {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.lib-passage__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.lib-passage__text.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lib-passage__more {
+  justify-self: start;
+  font-size: 12px;
+}
+
+/* A file path: wraps at the separators, with a Copy button beside it */
+.lib-path {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.lib-path__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+  font-size: 13px;
+}
+.lib-path > .sp-iconbtn {
+  flex: none;
+  margin-top: -3px;
+}
+
+/* Projects: which project filters the library right now, with the way back to the whole library. */
+.lib-activeproject {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 4px 2px 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.lib-activeproject__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lib-ollama__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lib-catalog__summary {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}

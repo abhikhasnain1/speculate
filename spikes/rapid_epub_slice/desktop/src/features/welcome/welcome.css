@@ -1,0 +1,141 @@
+.sp-welcome {
+  flex: 1;
+  overflow: auto;
+  padding: 40px 48px 48px;
+}
+.sp-welcome__hero,
+.sp-welcome__home {
+  display: grid;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.sp-welcome__home > h1 {
+  margin: 0;
+}
+.sp-welcome__section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.sp-welcome__section h2 {
+  margin: 0;
+}
+.sp-welcome__section > button {
+  justify-self: start;
+}
+.sp-welcome__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-welcome__card {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  text-align: left;
+}
+.sp-welcome__card:hover {
+  background: var(--hover);
+}
+.sp-welcome__thumb {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  color: var(--ink-2);
+}
+.sp-welcome__cardname {
+  font-weight: 560;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-welcome__loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+}
+.sp-welcome__hero > h1,
+.sp-welcome__hero > p {
+  margin: 0;
+}
+.sp-welcome__lead {
+  max-width: 56ch;
+  color: var(--ink-2);
+}
+/* Two equal cards side by side; they stack when the window is narrow. */
+.sp-welcome__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin-top: 8px;
+}
+.sp-welcome__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+}
+.sp-welcome__choice h2,
+.sp-welcome__choice p {
+  margin: 0;
+}
+.sp-welcome__sampleimg,
+.sp-welcome__ownicon {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 8px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.sp-welcome__sampleimg {
+  object-fit: cover;
+}
+/* The map picture follows the theme: a light map on a night screen glares. */
+.sp-welcome__sampleimg--night {
+  display: none;
+}
+:root[data-theme='night'] .sp-welcome__sampleimg--light {
+  display: none;
+}
+:root[data-theme='night'] .sp-welcome__sampleimg--night {
+  display: block;
+}
+.sp-welcome__ownicon {
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+.sp-welcome__choicetext {
+  color: var(--ink-2);
+}
+.sp-welcome__choiceaction {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.sp-welcome__error {
+  margin: 0;
+  color: var(--danger-fg);
+}
+.sp-welcome__quiet {
+  margin-left: -12px; /* the ghost buttons' padding, so their text lines up with the cards */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

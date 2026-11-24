@@ -1,0 +1,124 @@
+name: Research spike
+description: Time-box an uncertain technical question and define the evidence needed for a recommendation.
+title: "[SPIKE] "
+labels:
+  - "type:research"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A spike reduces uncertainty; it does not silently establish a product or architecture decision. Its output must be reproducible evidence, a recommendation, and any required follow-up issue or ADR.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision question
+      description: State one bounded question the spike must answer.
+      placeholder: Can/should Wisp ... under the constraints ...?
+    validations:
+      required: true
+
+  - type: textarea
+    id: authority
+    attributes:
+      label: Authority and decision context
+      description: Cite the requirement, technical section, open/deferred decision, or blocker that makes this research necessary.
+      placeholder: |
+        Canonical references:
+        Related issue/ADR:
+        Decision class: flexible / baseline / approved / product
+    validations:
+      required: true
+
+  - type: input
+    id: timebox
+    attributes:
+      label: Time box
+      description: Give a fixed effort or calendar limit.
+      placeholder: 1 working day, 4 hours, or by YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Fixed constraints and non-goals
+      description: Identify approved boundaries, target platforms, data-safety constraints, and work the spike must not expand into.
+      placeholder: |
+        Must preserve:
+        Must not change:
+        Out of scope:
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives to evaluate
+      description: List realistic options, including the current baseline where one exists.
+      placeholder: |
+        1. Current baseline — ...
+        2. Alternative — ...
+        3. Alternative — ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and fixtures
+      description: Define the prototype, benchmark, documentation review, compatibility matrix, or failure simulation. Use synthetic or redistributable data only.
+      placeholder: |
+        Environment:
+        Fixture/data:
+        Procedure:
+        Repetition and controls:
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence-threshold
+    attributes:
+      label: Evidence threshold
+      description: Define what measurements or observations would support, reject, or leave each alternative unresolved.
+      placeholder: |
+        Support when:
+        Reject when:
+        Inconclusive when:
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Required deliverables
+      description: Specify where reproducible evidence, the recommendation, risks, and follow-up work will be recorded.
+      placeholder: |
+        - Reproduction instructions and raw/summarized results
+        - Recommendation with trade-offs
+        - ADR proposal if a baseline changes
+        - Follow-up implementation issues
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Privacy, security, licensing, and cleanup
+      description: Explain how the spike avoids private/copyrighted data, secrets, unsafe network exposure, and accidental commitment of generated artifacts.
+      placeholder: |
+        Test data rights:
+        Sensitive data:
+        Generated artifacts and cleanup:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: spike-acknowledgement
+    attributes:
+      label: Spike acknowledgement
+      options:
+        - label: The spike is bounded and can finish without implementing the production feature.
+          required: true
+        - label: A recommendation will not replace an approved decision without owner approval or a baseline without an accepted ADR.
+          required: true

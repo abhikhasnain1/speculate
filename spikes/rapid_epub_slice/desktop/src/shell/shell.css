@@ -1,0 +1,598 @@
+/* Shell (S3): frame, rail, palette, jobs, banner, drop overlay. Uses tokens only. */
+.sp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.sp-shell__row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.sp-shell__main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* The sidebar's place in the row. In a narrow window the sidebar can open over the content: the slot keeps its icon
+   width and the expanded sidebar floats on top of the page, with a scrim behind it. */
+.sp-shell__railslot {
+  position: relative;
+  flex: none;
+  height: 100%;
+  z-index: 40;
+}
+.sp-shell__railslot[data-overlay] .sp-rail--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  box-shadow: var(--shadow-2);
+}
+.sp-shell__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.sp-shell__reveal {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+}
+.sp-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.sp-screen__body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.sp-screen--studio {
+  background: var(--sunken);
+}
+
+/* ---- rail ---- */
+.sp-rail {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  height: 100%;
+  background: var(--sheet);
+  border-right: 1px solid var(--hairline);
+  transition: width var(--dur) var(--ease);
+  overflow: hidden;
+}
+.sp-rail__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+}
+.sp-rail__wordmark {
+  font-size: 22px;
+  line-height: 1;
+}
+.sp-rail__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px 12px;
+}
+.sp-rail__group {
+  display: grid;
+  gap: 2px;
+  padding: 6px 0;
+}
+.sp-rail__group--top {
+  padding-top: 2px;
+}
+.sp-rail__group-label {
+  padding: 0 10px 2px;
+}
+/* Collapsed: one centred column of equal icon buttons (40px, 4px apart), a hairline between groups, no text. */
+.sp-rail.is-collapsed .sp-rail__scroll,
+.sp-rail.is-collapsed .sp-rail__pinned {
+  padding-inline: 0;
+  justify-items: center;
+}
+.sp-rail.is-collapsed .sp-rail__scroll {
+  padding-top: 8px;
+}
+.sp-rail.is-collapsed .sp-rail__group {
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+}
+.sp-rail.is-collapsed .sp-rail__group + .sp-rail__group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  width: 40px;
+}
+.sp-rail.is-collapsed .sp-rail__group-label {
+  display: none;
+}
+.sp-rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  width: 100%;
+  text-align: left;
+}
+.sp-rail__item:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.sp-rail__item.is-active {
+  background: var(--pressed);
+  color: var(--ink);
+  font-weight: 600;
+}
+.sp-rail__bar {
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: transparent;
+}
+.sp-rail__item.is-active .sp-rail__bar {
+  background: var(--accent);
+}
+.sp-rail__item.is-collapsed {
+  justify-content: center;
+  gap: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+.sp-rail__item.is-collapsed .sp-rail__label {
+  display: none;
+}
+.sp-rail__item.is-collapsed .sp-rail__bar {
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+}
+.sp-rail__pinned {
+  display: grid;
+  gap: 4px;
+  padding: 6px 12px 8px;
+  border-top: 1px solid var(--hairline);
+  flex: none;
+}
+.sp-rail__toggle {
+  justify-self: end;
+}
+.sp-rail.is-collapsed .sp-rail__toggle {
+  justify-self: center;
+}
+.sp-rail__ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+.sp-rail__ring-track {
+  fill: none;
+  stroke: var(--hairline-strong);
+  stroke-width: 2.5;
+}
+.sp-rail__ring-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.sp-rail__ring-count {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ---- engine banner ---- */
+.sp-engine-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  border-bottom: 1px solid var(--hairline-strong);
+  flex: none;
+}
+.sp-engine-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- command palette ---- */
+.sp-cmdk {
+  position: fixed;
+  z-index: 950;
+  top: 14vh;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 640px);
+  max-height: 64vh;
+  transform: translateX(-50%);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+.sp-cmdk__inputrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-3);
+}
+.sp-cmdk__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}
+.sp-cmdk__list {
+  overflow-y: auto;
+  padding: 8px;
+}
+.sp-cmdk__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--hairline);
+}
+.sp-cmdk__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sp-cmdk__empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.sp-cmdk__group [cmdk-group-heading] {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sp-cmdk__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--r-md);
+  color: var(--ink);
+}
+.sp-cmdk__item[data-selected='true'] {
+  background: var(--accent-soft);
+}
+.sp-cmdk__item[data-disabled='true'] {
+  color: var(--ink-disabled);
+}
+.sp-cmdk__noicon {
+  width: 18px;
+  flex: none;
+}
+.sp-cmdk__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- search page ---- */
+.sp-search-page {
+  padding: 8px 24px 24px;
+  gap: 16px;
+}
+.sp-search-page__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-search-page__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  text-align: left;
+}
+.sp-search-page__row:hover {
+  background: var(--hover);
+}
+.sp-search-page__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.sp-search-page__title {
+  font-weight: 560;
+}
+.sp-search-page__snippet {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.sp-search-page__snippet mark {
+  background: var(--accent-soft);
+  color: inherit;
+  border-radius: 2px;
+}
+.sp-search-page__h {
+  margin: 8px 0;
+}
+
+/* ---- jobs ---- */
+.sp-jobs {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-jobs__row {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+}
+.sp-jobs__head,
+.sp-jobs__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sp-jobs__label {
+  font-weight: 560;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sp-jobs__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+.sp-jobs__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur) var(--ease);
+}
+.sp-jobs__error {
+  margin: 0;
+  color: var(--danger-fg);
+}
+
+/* ---- shortcuts ---- */
+/* No scroll box of its own: the dialog body (or the Settings panel) is the one region that scrolls. */
+.sp-shortcuts {
+  display: grid;
+  gap: 16px;
+}
+.sp-shortcuts h3 {
+  margin: 0 0 6px;
+}
+.sp-shortcuts__list {
+  display: grid;
+  margin: 0;
+}
+.sp-shortcuts__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.sp-shortcuts__row dt,
+.sp-shortcuts__row dd {
+  margin: 0;
+}
+.sp-shortcuts__row dt {
+  display: grid;
+  min-width: 0;
+}
+.sp-shortcuts__where {
+  display: block;
+}
+.sp-shortcuts__note {
+  margin: 0;
+}
+
+/* ---- drop overlay ---- */
+.sp-drop {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+  pointer-events: none;
+}
+/* On a zine the page itself is the drop target: no scrim, just a hint along the bottom. */
+.sp-drop--zine {
+  background: transparent;
+  place-items: end center;
+  padding-bottom: 32px;
+}
+.sp-drop__card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 48px;
+  border: 2px dashed var(--accent);
+  border-radius: 18px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* ---- title bar ---- */
+/* The window's top bar. On Windows and Linux the system draws Minimize, Maximize and Close over its right end (the
+   page reserves that space through env(titlebar-area-*)); the empty space drags the window. */
+.sp-titlebar {
+  display: flex;
+  align-items: stretch;
+  flex: none;
+  height: var(--sp-titlebar-h, 40px);
+  padding: 0 0 0 12px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--hairline);
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.sp-titlebar[data-overlay] {
+  padding-right: calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100%));
+}
+.sp-titlebar__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.sp-titlebar__search,
+.sp-titlebar__lib,
+.sp-titlebar__menu,
+.sp-titlebar__tools {
+  -webkit-app-region: no-drag;
+}
+/* Theme and sound: always visible, at every window width. */
+.sp-titlebar__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin: 0 4px;
+}
+.sp-titlebar__sound {
+  display: inline-flex;
+  align-items: center;
+}
+.sp-titlebar__tool--chevron {
+  width: 24px !important;
+  min-width: 24px;
+  height: 24px !important;
+  color: var(--ink-3);
+}
+.sp-titlebar__sound-body {
+  display: grid;
+  gap: 12px;
+  width: 248px;
+}
+.sp-titlebar__sound-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sp-titlebar__search,
+.sp-titlebar__lib {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sp-titlebar__search {
+  flex: 0 1 380px;
+  min-width: 0;
+}
+.sp-titlebar__search-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.sp-titlebar__search:hover,
+.sp-titlebar__lib:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.sp-titlebar__lib {
+  flex: none;
+}
+@media (max-width: 1100px) {
+  .sp-titlebar__lib-text {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .sp-titlebar__lib {
+    display: none;
+  }
+}
+/* Same height as the system's window controls, directly to their left. */
+.sp-titlebar__menu {
+  border-radius: 0;
+}

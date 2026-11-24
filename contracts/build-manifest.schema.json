@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wisp.invalid/contracts/build-manifest.schema.json",
+  "title": "Wisp private Windows build manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "build_id", "frontend_version", "engine_version", "protocol_version", "schema_versions", "engine_path", "files", "distribution", "signing", "engine_source_sha256", "engine_environment_sha256"],
+  "properties": {
+    "format_version": {"const": 1},
+    "build_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,100}$"},
+    "frontend_version": {"const": "0.2.0-candidate.1"},
+    "engine_version": {"const": "0.2.0-candidate.1"},
+    "protocol_version": {"const": "1.0"},
+    "schema_versions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workspace", "library", "retrievals", "candidate"],
+      "properties": {"workspace": {"const": 3}, "library": {"const": 2}, "retrievals": {"const": 1}, "candidate": {"const": 1}}
+    },
+    "engine_path": {"const": "engine/wisp-engine.exe"},
+    "engine_source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "engine_environment_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "distribution": {"const": "private-evaluation"},
+    "signing": {"const": "unsigned"},
+    "smoke_instrumented": {"type": "boolean", "description": "Test export only. The delivered application omits this field and the automation autoload."},
+    "files": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "size", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "description": "Unique package-relative path with no absolute, parent, backslash or drive components."},
+          "size": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    }
+  }
+}

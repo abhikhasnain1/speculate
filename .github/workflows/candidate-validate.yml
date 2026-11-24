@@ -1,0 +1,85 @@
+name: Windows candidate validation
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/candidate-validate.yml
+      - .gitattributes
+      - spikes/rapid_epub_slice/**
+      - contracts/**
+      - packaging/windows/**
+      - 'Asset *.png'
+      - '*.ttf'
+      - '*.otf'
+      - '*.wav'
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/candidate-validate.yml
+      - .gitattributes
+      - spikes/rapid_epub_slice/**
+      - contracts/**
+      - packaging/windows/**
+      - 'Asset *.png'
+      - '*.ttf'
+      - '*.otf'
+      - '*.wav'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  validate:
+    name: Python and desktop candidate suites
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Check out repository and retained identity assets
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          # Retained identity assets are checked by the engine tests; keep their real LFS bytes.
+          lfs: true
+
+      - name: Set up Python 3.12.10
+        id: python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          check-latest: false
+
+      - name: Install declared candidate test dependencies
+        env:
+          CANDIDATE_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          & $env:CANDIDATE_PYTHON -m pip install -c packaging/windows/constraints.txt './spikes/rapid_epub_slice/engine[test]'
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate test dependency installation failed.' }
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: spikes/rapid_epub_slice/desktop/package-lock.json
+
+      - name: Run the desktop verification suite
+        env:
+          CANDIDATE_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          ./spikes/rapid_epub_slice/scripts/verify_desktop.ps1 -PythonExecutable $env:CANDIDATE_PYTHON

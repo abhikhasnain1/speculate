@@ -1,0 +1,1003 @@
+[gd_scene load_steps=47 format=3 uid="uid://c51l4ox71nt8p"]
+
+[ext_resource type="Texture2D" uid="uid://dd83kwp3dmpnr" path="res://Asset 2.png" id="1_6kxg8"]
+[ext_resource type="Script" path="res://whatsinascifipoem.gd" id="1_d2e10"]
+[ext_resource type="Script" path="res://text_edit.gd" id="2_ljfwo"]
+[ext_resource type="Texture2D" uid="uid://4c0n2chmix83" path="res://Asset 9.png" id="3_o13kf"]
+[ext_resource type="Script" path="res://texture_rect_2.gd" id="6_j13jt"]
+[ext_resource type="Texture2D" uid="uid://kghv1din7cxu" path="res://Asset 1.png" id="7_5kbkn"]
+[ext_resource type="FontFile" uid="uid://b45ewrmpgqyh3" path="res://JetBrainsMono-VariableFont_wght.ttf" id="7_bp8pp"]
+[ext_resource type="Texture2D" uid="uid://dt3mjkslj5icn" path="res://Asset 11.png" id="8_yj6ns"]
+[ext_resource type="AudioStream" uid="uid://c6v458fhb6fev" path="res://636989__rorschakk__rorschakk-130bpm-dark-ambient-sci-fi-suspenseful-beat-loop.wav" id="9_pulqm"]
+[ext_resource type="FontFile" uid="uid://cv0ferkrl6h35" path="res://JumpersCondensed-5yyxL.otf" id="10_tabpv"]
+[ext_resource type="Script" path="res://rich_text_label_2.gd" id="11_qrh08"]
+[ext_resource type="Texture2D" uid="uid://dlpsffyfrfabu" path="res://Asset 20.png" id="12_8rvea"]
+[ext_resource type="Script" path="res://texture_rect_5.gd" id="13_xgigl"]
+[ext_resource type="Texture2D" uid="uid://5br45ggpem61" path="res://Asset 22.png" id="14_0lcfr"]
+[ext_resource type="Script" path="res://texture_rect_6.gd" id="15_e3jhf"]
+[ext_resource type="Texture2D" uid="uid://dhaogncrl3qub" path="res://Asset 23.png" id="16_37b1w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v7ilb"]
+bg_color = Color(0.74902, 0.788235, 0.847059, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ddkyw"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+texture = ExtResource("8_yj6ns")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yfuv1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ex8ff"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+texture = ExtResource("8_yj6ns")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c12a4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jchgc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ljb5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hk1vv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67gxh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oag1i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_856en"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5pwb8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8ui4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bt68e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h2wiw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gij0w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_me5xj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hmgs7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qfgtv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2n66"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_whac3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eomdc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ahcxh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iuhe7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3iy5q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_onuab"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1ld2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0rhhh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7yobl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lg5s0"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_d2e10")
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.000868056
+anchor_top = 0.00308642
+anchor_right = 0.999132
+anchor_bottom = 1.00309
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6kxg8")
+expand_mode = 3
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.828
+anchor_top = 0.303
+anchor_right = 0.828
+anchor_bottom = 0.303
+offset_left = -108.856
+offset_top = -67.344
+offset_right = 108.144
+offset_bottom = 180.656
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/normal_font = ExtResource("10_tabpv")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "What's in a sci-fi poem?
+
+. . . . . ."
+script = ExtResource("11_qrh08")
+
+[node name="PopupDialog" type="AcceptDialog" parent="."]
+transparent_bg = true
+title = ""
+initial_position = 1
+size = Vector2i(300, 90)
+transparent = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_v7ilb")
+ok_button_text = "Understood"
+dialog_autowrap = true
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.796078)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.555
+anchor_top = 0.657
+anchor_right = 0.555
+anchor_bottom = 0.657
+offset_left = -151.36
+offset_top = -17.736
+offset_right = 165.64
+offset_bottom = 18.264
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_o13kf")
+expand_mode = 1
+
+[node name="TextEdit" type="TextEdit" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.562
+anchor_top = 0.371
+anchor_right = 0.562
+anchor_bottom = 0.371
+offset_left = -158.424
+offset_top = -111.408
+offset_right = 159.576
+offset_bottom = 137.592
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/caret_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_constants/caret_width = 5
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_ddkyw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yfuv1")
+wrap_mode = 1
+scroll_smooth = true
+caret_blink = true
+caret_blink_interval = 0.4
+caret_draw_when_editable_disabled = true
+script = ExtResource("2_ljfwo")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.172
+anchor_top = 0.281
+anchor_right = 0.172
+anchor_bottom = 0.281
+offset_left = -117.144
+offset_top = -123.088
+offset_right = 116.856
+offset_bottom = 122.912
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_5kbkn")
+expand_mode = 1
+script = ExtResource("6_j13jt")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.568
+anchor_top = 0.412
+anchor_right = 0.568
+anchor_bottom = 0.412
+offset_left = -166.336
+offset_top = -136.976
+offset_right = 151.664
+offset_bottom = 110.024
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("7_bp8pp")
+theme_override_font_sizes/normal_font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_ex8ff")
+bbcode_enabled = true
+
+[node name="Button3" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.575
+anchor_top = 0.659
+anchor_right = 0.575
+anchor_bottom = 0.659
+offset_left = -119.4
+offset_top = -20.032
+offset_right = 90.6
+offset_bottom = 19.968
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_hover_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_pressed_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_focus_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c12a4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_jchgc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5ljb5")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hk1vv")
+text = "Process transmission"
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+visible = false
+modulate = Color(0.0214346, 0.0214346, 0.0214346, 1)
+layout_mode = 0
+offset_left = 323.0
+offset_top = 145.0
+offset_right = 645.0
+offset_bottom = 388.0
+texture = ExtResource("8_yj6ns")
+
+[node name="SaveButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 260.0
+offset_top = 194.0
+offset_right = 400.0
+offset_bottom = 229.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_hover_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_pressed_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_67gxh")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_oag1i")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_856en")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_5pwb8")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_m8ui4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_bt68e")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_h2wiw")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_gij0w")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_me5xj")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_hmgs7")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qfgtv")
+text = "Save to file"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+mode = 2
+size = Vector2i(600, 400)
+min_size = Vector2i(600, 400)
+content_scale_mode = 1
+ok_button_text = "Save here"
+dialog_autowrap = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_pulqm")
+autoplay = true
+
+[node name="SelectionMenu" type="Control" parent="."]
+z_as_relative = false
+layout_mode = 1
+anchor_left = 0.799
+anchor_top = 0.43
+anchor_right = 0.799
+anchor_bottom = 0.43
+offset_left = -817.448
+offset_top = 27.36
+offset_right = -545.448
+offset_bottom = 311.36
+scale = Vector2(1.00199, 0.988827)
+
+[node name="Button_WordVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.910254
+anchor_top = 0.491098
+anchor_right = 0.910254
+anchor_bottom = 0.491368
+offset_left = -37.008
+offset_top = -15.082
+offset_right = 38.992
+offset_bottom = 15.8413
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.973347, 0.969617)
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Abstract"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_EmojiVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.189302
+anchor_top = 0.379535
+anchor_right = 0.236669
+anchor_bottom = 0.379535
+offset_left = -38.5159
+offset_top = -15.7598
+offset_right = 25.6002
+offset_bottom = 15.2402
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Emojis"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_EffectVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.198335
+anchor_top = 0.26248
+anchor_right = 0.198335
+anchor_bottom = 0.263018
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Effects"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_FuturisticVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.53223
+anchor_top = 0.266041
+anchor_right = 0.565318
+anchor_bottom = 0.266579
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Futuristic"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_CosmicVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.491869
+anchor_top = 0.604612
+anchor_right = 0.499218
+anchor_bottom = 0.604866
+offset_left = -35.983
+offset_top = -15.9697
+offset_right = 38.0181
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Cosmic"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_AlienVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.168982
+anchor_top = 0.490379
+anchor_right = 0.168982
+anchor_bottom = 0.490917
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Alien"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_AbstractVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.899147
+anchor_top = 0.262481
+anchor_right = 0.899147
+anchor_bottom = 0.263019
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Abstract"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_CyberVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.165313
+anchor_top = 0.604328
+anchor_right = 0.165313
+anchor_bottom = 0.604866
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Cyber"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_BiotechVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.895478
+anchor_top = 0.37643
+anchor_right = 0.895478
+anchor_bottom = 0.376968
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Biotech"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_MechVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.902816
+anchor_top = 0.607889
+anchor_right = 0.902816
+anchor_bottom = 0.608427
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Pronouns"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_QuantumVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.506546
+anchor_top = 0.49394
+anchor_right = 0.506546
+anchor_bottom = 0.494478
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Quantum"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_DystopianVariant" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.535899
+anchor_top = 0.379991
+anchor_right = 0.535899
+anchor_bottom = 0.380529
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Dystopian"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_NewVariant1" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.902815
+anchor_top = 0.714716
+anchor_right = 0.902815
+anchor_bottom = 0.715254
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Articles"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_NewVariant2" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.502877
+anchor_top = 0.718278
+anchor_right = 0.502877
+anchor_bottom = 0.718815
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Symbols"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_NewVariant3" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.150637
+anchor_top = 0.718277
+anchor_right = 0.150637
+anchor_bottom = 0.718815
+offset_left = -35.983
+offset_top = -15.8891
+offset_right = 40.017
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Mech"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button_ResetSelection" type="Button" parent="SelectionMenu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.339752
+anchor_top = 0.932252
+anchor_right = 0.435341
+anchor_bottom = 0.932252
+offset_left = -84.4285
+offset_top = -16.0419
+offset_right = 84.5715
+offset_bottom = 16.02
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_disabled_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.0687983, 0.0687983, 0.0687982, 1)
+theme_override_colors/font_hover_color = Color(0.237539, 0.237539, 0.237539, 1)
+theme_override_colors/font_pressed_color = Color(0.216173, 0.194576, 0.73365, 1)
+theme_override_colors/font_focus_color = Color(0.215686, 0.196078, 0.733333, 1)
+theme_override_colors/font_color = Color(0.0196078, 0.0196078, 0.0196078, 1)
+theme_override_fonts/font = ExtResource("7_bp8pp")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2n66")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_whac3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_eomdc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ahcxh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_iuhe7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_3iy5q")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_onuab")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_p1ld2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_0rhhh")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_7yobl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lg5s0")
+text = "Confirm variant list"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.763
+anchor_top = 0.667
+anchor_right = 0.763
+anchor_bottom = 0.667
+offset_left = -508.976
+offset_top = -382.216
+offset_right = -390.976
+offset_bottom = -56.216
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_8rvea")
+expand_mode = 1
+script = ExtResource("13_xgigl")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.802
+anchor_top = 0.653
+anchor_right = 0.802
+anchor_bottom = 0.653
+offset_left = -76.9041
+offset_top = -83.144
+offset_right = 111.096
+offset_bottom = 13.856
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_0lcfr")
+expand_mode = 1
+script = ExtResource("15_e3jhf")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.802
+anchor_top = 0.653
+anchor_right = 0.802
+anchor_bottom = 0.653
+offset_left = -232.904
+offset_top = 34.856
+offset_right = -119.904
+offset_bottom = 147.856
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_37b1w")
+expand_mode = 1
+script = ExtResource("15_e3jhf")
+
+[node name="TextureRect7" type="TextureRect" parent="TextureRect7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.447
+anchor_top = 0.671
+anchor_right = -0.447
+anchor_bottom = 0.671
+offset_left = -53.489
+offset_top = -75.823
+offset_right = 59.511
+offset_bottom = 37.177
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_37b1w")
+expand_mode = 1
+script = ExtResource("15_e3jhf")
+
+[node name="TextureRect7" type="TextureRect" parent="TextureRect7/TextureRect7"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.447
+anchor_top = 0.671
+anchor_right = -0.447
+anchor_bottom = 0.671
+offset_left = -47.489
+offset_top = -75.823
+offset_right = 65.511
+offset_bottom = 37.177
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_37b1w")
+expand_mode = 1
+script = ExtResource("15_e3jhf")
+
+[connection signal="meta_clicked" from="RichTextLabel" to="." method="_on_RichTextLabel_meta_clicked"]
+[connection signal="pressed" from="Button3" to="." method="_on_Button3_pressed"]
+[connection signal="pressed" from="SaveButton" to="." method="_on_SaveButton_pressed"]
+[connection signal="file_selected" from="FileDialog" to="." method="_on_FileDialog_file_selected"]
+[connection signal="pressed" from="SelectionMenu/Button_WordVariant" to="." method="_on_Button_WordVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_EmojiVariant" to="." method="_on_Button_EmojiVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_EffectVariant" to="." method="_on_Button_EffectVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_FuturisticVariant" to="." method="_on_Button_FuturisticVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_CosmicVariant" to="." method="_on_Button_CosmicVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_AlienVariant" to="." method="_on_Button_AlienVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_AbstractVariant" to="." method="_on_Button_AbstractVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_CyberVariant" to="." method="_on_Button_CyberVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_BiotechVariant" to="." method="_on_Button_BiotechVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_MechVariant" to="." method="_on_Button_MechVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_QuantumVariant" to="." method="_on_Button_QuantumVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_DystopianVariant" to="." method="_on_Button_DystopianVariant_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_NewVariant1" to="." method="_on_Button_NewVariant1_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_NewVariant2" to="." method="_on_Button_NewVariant2_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_NewVariant3" to="." method="_on_Button_NewVariant3_pressed"]
+[connection signal="pressed" from="SelectionMenu/Button_ResetSelection" to="." method="_on_Button_ResetSelection_pressed"]

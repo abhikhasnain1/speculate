@@ -1,0 +1,16 @@
+# Default owner. Keep this file on the protected default branch.
+* @abhikhasnain1
+
+# Governance and source-of-truth documents require owner review.
+/.github/ @abhikhasnain1
+/docs/domain-spec.md @abhikhasnain1
+/docs/architecture-decisions/ @abhikhasnain1
+/SECURITY.md @abhikhasnain1
+/CONTRIBUTING.md @abhikhasnain1
+
+# High-risk architectural boundaries.
+/contracts/ @abhikhasnain1
+/engine/ @abhikhasnain1
+/godot/ @abhikhasnain1
+/packaging/ @abhikhasnain1
+/tests/ @abhikhasnain1

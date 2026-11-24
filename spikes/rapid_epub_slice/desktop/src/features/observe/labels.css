@@ -1,0 +1,246 @@
+/* Observe saved labels (3B): the Labels section of the passages panel, the label dialog and the map legend. Tokens only. */
+
+.sp-lbl {
+  flex: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+}
+.sp-lbl__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sp-lbl__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.sp-lbl__select {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.sp-lbl__empty {
+  margin: 0;
+}
+.sp-lbl__active {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.sp-lbl__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.sp-lbl__name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-lbl__evidence {
+  margin: 0;
+}
+.sp-lbl__sure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.sp-lbl__sure[data-level='few'] {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.sp-lbl__sure[data-level='few'] .t-meta {
+  color: inherit;
+}
+.sp-lbl__sure p {
+  margin: 0;
+}
+.sp-lbl__thr {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-lbl__thr p {
+  margin: 0;
+}
+.sp-lbl__wait {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sp-lbl__which {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.sp-lbl__rows,
+.sp-lbl__exlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-lbl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--paper, var(--sheet));
+}
+.sp-lbl-row[data-selected] {
+  border-color: var(--accent);
+}
+.sp-lbl-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px 2px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sp-lbl-row__main:hover {
+  background: var(--hover);
+}
+.sp-lbl-row__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.sp-lbl-row__pct {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sp-lbl-row__source {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-lbl-row__text {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sp-lbl-row__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+.sp-lbl__edit {
+  display: flex;
+}
+.sp-lbl__examples {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-lbl__sidehead {
+  margin: 0 0 4px;
+}
+.sp-lbl__side p {
+  margin: 0;
+}
+.sp-lbl-ex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.sp-lbl-ex__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sp-lbl-ex__source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-lbl-ex__text {
+  font-size: 13px;
+}
+.sp-lbl-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  min-width: 0;
+}
+
+/* The save dialog */
+.sp-lbl-dlg__counts p,
+.sp-lbl-dlg__note {
+  margin: 0 0 4px;
+}
+.sp-lbl-dlg__switch {
+  margin-top: 4px;
+}
+
+/* The map legend of a label's bands */
+.sp-lbl-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.sp-lbl-legend__title,
+.sp-lbl-legend__note {
+  margin: 0;
+}
+.sp-lbl-legend__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-lbl-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.sp-lbl-legend__sw {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+}
+.sp-lbl-legend__n {
+  color: var(--ink-3);
+  font-size: 12px;
+}

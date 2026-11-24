@@ -1,0 +1,1892 @@
+/* Zine studio. Chrome uses the design-system tokens; pages themselves always use the zine's own paper. */
+.studio {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+.studio-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.studio-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+/* the selection's tools sit in this row, always in the same place, so the text bar never floats over the page */
+.studio-ctxrow {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--hairline-strong);
+  overflow: hidden;
+}
+/* the stage holds the canvas and everything that floats over it */
+.studio-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.studio-loading {
+  padding: 24px;
+}
+.studio-headx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.studio-title {
+  min-width: 160px;
+  max-width: 280px;
+}
+.studio-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline: 4px;
+}
+.studio-divider {
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  background: var(--hairline-strong);
+  margin-inline: 4px;
+}
+.studio-float {
+  position: absolute;
+  z-index: 20;
+}
+
+/* ---- canvas ---- */
+.studio-canvas {
+  position: absolute;
+  inset: 0;
+  background: var(--sunken);
+  overflow: hidden;
+}
+.studio-canvas__block {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  cursor: progress;
+  background: color-mix(in srgb, var(--sunken) 55%, transparent);
+}
+.studio-desk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.studio-desk.has-rulers {
+  inset: 20px 0 0 20px;
+}
+.studio-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  transform-origin: 0 0;
+}
+.studio-page {
+  position: relative;
+  flex: none;
+  box-shadow:
+    0 0 0 1px var(--hairline-strong),
+    0 6px 24px rgb(0 0 0 / 16%);
+}
+/* The current page is told by its label and a deeper shadow, not by an outline: an outline reads as "this page is
+   selected" and makes you click again to reach what is on it. Frames are what gets selected. */
+.studio-page.is-active {
+  box-shadow:
+    0 0 0 1px var(--hairline-strong),
+    0 8px 28px rgb(0 0 0 / 22%);
+}
+.studio-page.is-active .studio-page__label {
+  color: var(--ink);
+}
+.studio-page.is-active .studio-page__label::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* Two pages open flat: edge to edge, with a soft shade falling away from the spine. */
+.studio-page[data-paired='true']::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  z-index: 4;
+  pointer-events: none;
+}
+.studio-page[data-paired='true'][data-slot='left']::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(0 0 0 / 13%), transparent);
+}
+.studio-page[data-paired='true'][data-slot='right']::after {
+  left: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / 13%), transparent);
+}
+.studio-spacer {
+  flex: none;
+}
+.studio-page__label {
+  position: absolute;
+  left: 0;
+  color: var(--ink-2);
+  font:
+    600 11px/1 'Inter',
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.studio-page .zp {
+  position: absolute;
+  inset: 0;
+}
+.studio-page .zf {
+  cursor: default;
+}
+.studio-page .zf[data-locked] {
+  cursor: not-allowed;
+}
+.studio-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.ov-trim {
+  position: absolute;
+  inset: 0;
+  outline: 1px solid rgb(120 113 108 / 55%);
+  outline-offset: 0;
+}
+.ov-bleed,
+.ov-safe,
+.ov-margin {
+  position: absolute;
+  border: 1px dashed;
+  box-sizing: border-box;
+}
+.ov-bleed {
+  border-color: rgb(220 38 38 / 70%);
+}
+.ov-safe {
+  border-color: rgb(37 99 235 / 60%);
+}
+.ov-margin {
+  border-color: rgb(120 113 108 / 50%);
+}
+.ov-fold {
+  position: absolute;
+  border: 0 dashed rgb(37 99 235 / 75%);
+}
+.ov-fold--cut {
+  border-style: solid;
+  border-color: rgb(220 38 38 / 85%);
+}
+.ov-fold--top {
+  left: 0;
+  right: 0;
+  top: 0;
+  border-top-width: 1px;
+}
+.ov-fold--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom-width: 1px;
+}
+.ov-fold--left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left-width: 1px;
+}
+.ov-fold--right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  border-right-width: 1px;
+}
+.ov-guide {
+  position: absolute;
+  background: rgb(0 168 232 / 85%);
+}
+.ov-guide.is-live {
+  z-index: 6;
+}
+.ov-guide--x {
+  top: -4mm;
+  bottom: -4mm;
+}
+.ov-guide--y {
+  left: -4mm;
+  right: -4mm;
+}
+.ov-guide__hit {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+}
+.ov-guide--x .ov-guide__hit {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ov-guide--y .ov-guide__hit {
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+/* snapping feedback: pink lines with distance labels */
+.ov-snap {
+  position: absolute;
+  background: var(--accent);
+  z-index: 8;
+}
+.ov-gap {
+  position: absolute;
+  z-index: 8;
+  background: var(--accent);
+}
+.ov-gap--x {
+  height: 0.28mm;
+  transform: translateY(-50%);
+}
+.ov-gap--y {
+  width: 0.28mm;
+  transform: translateX(-50%);
+}
+.ov-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent);
+  color: #1c1a17;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.35em 0.6em;
+  border-radius: 1em;
+  white-space: nowrap;
+}
+.ov-size {
+  position: absolute;
+  border: 1px dashed var(--accent);
+  z-index: 8;
+}
+.studio-draft {
+  position: absolute;
+  z-index: 9;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.studio-editor,
+.studio-editor .ProseMirror {
+  outline: none;
+  min-height: 1em;
+  caret-color: var(--accent);
+}
+.studio-editor .ProseMirror p {
+  margin: 0;
+  min-height: 1em;
+}
+.studio-editor .ProseMirror p + p {
+  margin-top: 0.35em;
+}
+
+/* Moveable chrome in the accent colour */
+.moveable-control-box {
+  --moveable-color: var(--accent) !important;
+}
+.moveable-control {
+  background: var(--sheet) !important;
+  border: 2px solid var(--accent) !important;
+}
+.moveable-line {
+  background: var(--accent) !important;
+}
+.moveable-rotation-line {
+  background: var(--accent) !important;
+}
+
+/* ---- rulers ---- */
+.studio-ruler-corner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--sheet);
+  z-index: 15;
+  border-right: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.studio-ruler {
+  position: absolute;
+  background: var(--sheet);
+  z-index: 14;
+  overflow: hidden;
+  color: var(--ink-3);
+  font:
+    500 10px/1 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: copy;
+}
+.studio-ruler--h {
+  left: 20px;
+  right: 0;
+  top: 0;
+  height: 20px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.studio-ruler--v {
+  top: 20px;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  border-right: 1px solid var(--hairline-strong);
+}
+.studio-ruler__tick {
+  position: absolute;
+}
+.studio-ruler--h .studio-ruler__tick {
+  top: 0;
+  height: 100%;
+  border-left: 1px solid var(--hairline-strong);
+  padding-left: 3px;
+}
+.studio-ruler--v .studio-ruler__tick {
+  left: 0;
+  width: 100%;
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: 2px;
+}
+.studio-ruler--v .studio-ruler__tick i {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.studio-ruler__tick i {
+  font-style: normal;
+}
+
+/* ---- floating chrome ---- */
+.studio-zoom {
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.studio-zoom button {
+  min-width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font:
+    600 14px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-zoom button:hover {
+  background: var(--hover);
+}
+.studio-zoom__val {
+  min-width: 56px !important;
+  font-size: 12px !important;
+}
+.studio-tools {
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+}
+.studio-tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font:
+    600 12px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-tbtn:hover {
+  background: var(--hover);
+}
+.studio-tbtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.studio-tbtn.is-pressed {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.studio-tbtn.is-disabled {
+  color: var(--ink-disabled);
+  cursor: not-allowed;
+}
+.studio-shapes {
+  display: flex;
+  gap: 2px;
+}
+.studio-ctx {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  width: max-content;
+  max-width: 100%;
+  /* One line, always: a second row would sit on top of the page. What does not fit lives in the "Frame" menu. */
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  /* Last resort for a row that is still too wide (it is clamped to the canvas): scroll it, never spill over the panels. */
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.studio-ctx > * {
+  flex: 0 0 auto;
+}
+/* The shared text bar, folded into the toolbar's own row. It keeps its width: when the canvas is narrower the toolbar
+   scrolls (above), it does not squeeze the buttons on top of one another. */
+.studio-ctx .sp-format {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.studio-ctx__hint {
+  margin: 0;
+}
+.studio-pop.studio-pop--more {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+}
+.studio-pop--more .sp-btn {
+  justify-content: flex-start;
+}
+.studio-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 220px;
+}
+.studio-hint {
+  margin: 0;
+  color: var(--ink-3);
+  font:
+    400 12px/1.4 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent-text);
+  font:
+    500 12px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.studio-link:disabled {
+  color: var(--ink-disabled);
+  cursor: default;
+  text-decoration: none;
+}
+.studio-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.studio-ink {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.studio-ink__row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.studio-ink__sw {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 25%);
+  cursor: pointer;
+}
+.studio-ink__sw--none {
+  background: repeating-linear-gradient(45deg, transparent 0 4px, var(--hairline-strong) 4px 5px);
+}
+.studio-ink__sw.is-on {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.studio-filters {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 8px;
+}
+.studio-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font:
+    500 11px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-filter.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.studio-filter__img {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f7f3ea;
+  display: grid;
+}
+.studio-filter__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.studio-pick {
+  min-width: 240px;
+  max-height: 300px;
+  overflow: auto;
+}
+.studio-pick ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.studio-pick li button {
+  width: 100%;
+  text-align: left;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font:
+    500 13px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-pick li button:hover {
+  background: var(--hover);
+}
+.studio-pick__title {
+  margin: 0;
+  font:
+    600 11px 'Inter',
+    system-ui,
+    sans-serif;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.studio-ghost {
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--sheet);
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+}
+.studio-ghost button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font:
+    600 13px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-ghost button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.studio-coach {
+  max-width: 280px;
+  padding: 14px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+}
+.studio-coach h2 {
+  margin: 2px 0 4px;
+  font:
+    600 14px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-coach p {
+  margin: 0 0 10px;
+  font:
+    400 12.5px/1.45 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-coach .studio-coach__n {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 11px;
+}
+/* Along the bottom edge: the frame toolbar floats above the selection, so the tips must never be up there. */
+.studio-coach--left {
+  left: 72px;
+  bottom: 24px;
+}
+.studio-coach--centre {
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+}
+.studio-coach--right {
+  right: 144px;
+  bottom: 24px;
+}
+.studio-risonote {
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+}
+
+/* ---- crop mode ---- */
+.studio-crop {
+  pointer-events: none;
+  z-index: 30;
+}
+.studio-crop__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.studio-crop__ghost {
+  position: absolute;
+  opacity: 0.32;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.studio-crop__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 25%);
+}
+.studio-crop__clip img {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.studio-crop__bar {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 14px);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-2);
+  pointer-events: auto;
+  min-width: 320px;
+}
+
+/* ---- side panel ---- */
+.studio-side {
+  width: 288px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--sheet);
+  border-left: 1px solid var(--hairline-strong);
+  min-height: 0;
+}
+.studio-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 8px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.studio-tabs button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font:
+    600 13px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-tabs button.is-on {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.studio-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+.studio-h {
+  margin: 12px 0 6px;
+  font:
+    600 12px 'Inter',
+    system-ui,
+    sans-serif;
+  color: var(--ink-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.studio-h:first-child {
+  margin-top: 0;
+}
+.studio-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.studio-num {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  font:
+    600 11px 'Inter',
+    system-ui,
+    sans-serif;
+  color: var(--ink-3);
+}
+.studio-num input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font:
+    500 13px 'Inter',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+.studio-num:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.studio-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.studio-layers ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.studio-layer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.studio-layer:hover {
+  background: var(--hover);
+}
+.studio-layer.is-on {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.studio-layer.is-hidden {
+  opacity: 0.5;
+}
+.studio-layer.is-over {
+  box-shadow: 0 -2px 0 var(--accent);
+}
+.studio-layer__name {
+  flex: 1;
+  min-width: 0;
+  font:
+    500 13px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-layer__grip,
+.studio-layer__icon {
+  display: grid;
+  place-items: center;
+  width: var(--bar-icon, 18px);
+  opacity: 0.7;
+}
+/* the hide and lock buttons are the bar's own (TBtn): size, icon, hover, pressed and focus come from the shared rules */
+
+/* riso panel */
+.studio-riso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* inks being tried: what is pending, and the one place to apply or drop it */
+.studio-riso__apply {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.studio-riso__apply .studio-hint {
+  margin: 0;
+}
+.studio-inks {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.studio-inkgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.studio-inkchip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-align: left;
+}
+.studio-inkchip span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex: none;
+  border: 1px solid rgb(0 0 0 / 20%);
+}
+.studio-inkchip em {
+  font:
+    500 11.5px 'Inter',
+    system-ui,
+    sans-serif;
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-inkchip.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.studio-inkchip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.studio-paper {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-strong);
+  cursor: pointer;
+}
+.studio-paper.is-on {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.studio-riso__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---- pages strip ---- */
+.studio-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  min-height: 112px;
+  background: var(--sheet);
+  border-top: 1px solid var(--hairline-strong);
+}
+.studio-strip > ol {
+  flex: 1;
+  /* a flex item never shrinks below its content: without this, 16 thumbnails make the whole page wider than the window */
+  min-width: 0;
+  /* the visually hidden page names inside are absolutely positioned: without a box of their own to sit in, the list
+     does not clip them and the page scrolls sideways by the width of the whole strip */
+  position: relative;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 4px 2px;
+  list-style: none;
+  overflow-x: auto;
+}
+.studio-strip__item.is-over {
+  box-shadow: -3px 0 0 var(--accent);
+}
+.studio-strip__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink-3);
+  font:
+    600 11px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-strip__item.is-on .studio-strip__btn {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.thumb {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+  background: #fff;
+}
+.thumb__scale {
+  transform-origin: 0 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.thumb__empty {
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--ink-3);
+  border-radius: 4px;
+  color: var(--ink-3);
+  font:
+    600 11px 'Inter',
+    system-ui,
+    sans-serif;
+  background: rgb(255 255 255 / 70%);
+}
+.studio-strip__actions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.studio-layouts {
+  display: grid;
+  grid-template-columns: repeat(4, 76px);
+  gap: 6px;
+}
+.studio-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font:
+    500 11px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.studio-layout:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* ---- print preview ---- */
+.studio-print {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--sunken);
+  padding: 20px 28px 40px;
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.preview__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preview__sheet {
+  position: relative;
+  background: #fff;
+  box-shadow: var(--shadow-2);
+  flex: none;
+}
+.preview__panel {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+}
+.preview__panel > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.preview__n {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: rgb(28 26 23 / 75%);
+  color: #fff;
+  font:
+    600 10px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.preview__panel[data-rot='180'] .preview__n {
+  transform: rotate(180deg);
+}
+.preview__marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mk {
+  stroke-width: 0.35;
+}
+.mk--cut {
+  stroke: #111;
+  stroke-width: 0.6;
+}
+.mk--fold {
+  stroke: #2563eb;
+}
+.mk--crop {
+  stroke: #111;
+}
+.preview__instr {
+  white-space: nowrap;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  margin: 0;
+  text-align: center;
+  font:
+    500 10px 'Inter',
+    system-ui,
+    sans-serif;
+  color: #4b5563;
+}
+.preview__reader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.preview__page {
+  position: relative;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+  background: #fff;
+  overflow: hidden;
+}
+.preview__page > span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font:
+    600 10px 'Inter',
+    system-ui,
+    sans-serif;
+  color: var(--ink-3);
+}
+.fold {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--sheet);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  max-width: 720px;
+}
+.fold ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font:
+    400 13px/1.5 'Inter',
+    system-ui,
+    sans-serif;
+}
+.fold__stage {
+  width: 112px;
+  height: 84px;
+  perspective: 400px;
+  flex: none;
+}
+.fold__sheet {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr 1fr;
+  border: 1.5px solid var(--ink-2);
+  transform-origin: 50% 50%;
+  animation: fold-flat 5s ease-in-out infinite;
+}
+.fold__sheet i {
+  border: 1px dashed var(--ink-3);
+}
+@keyframes fold-flat {
+  0%,
+  15% {
+    transform: rotateX(0) scale(1, 1);
+  }
+  45%,
+  70% {
+    transform: rotateX(70deg) scale(1, 0.55);
+  }
+  100% {
+    transform: rotateX(0) scale(1, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold__sheet {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .fold__sheet {
+  animation: none;
+}
+
+/* export dialog */
+.export {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.export__warn {
+  margin: 0;
+  color: var(--warning-fg);
+  font:
+    400 13px/1.4 'Inter',
+    system-ui,
+    sans-serif;
+}
+.export__error {
+  margin: 0;
+  color: var(--danger-fg);
+  font:
+    500 13px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.export__done {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.export__done p {
+  margin: 0 0 6px;
+}
+.export__path {
+  font:
+    400 11px 'JetBrains Mono',
+    monospace;
+  word-break: break-all;
+}
+.export__note {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.studio-grid2 > * {
+  min-width: 0;
+}
+.studio-num input {
+  width: 100%;
+}
+.studio-bgbtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font:
+    500 13px 'Inter',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  text-align: left;
+}
+.studio-bgbtn__sw {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline-strong);
+  background: repeating-linear-gradient(45deg, transparent 0 3px, var(--hairline-strong) 3px 4px);
+}
+.studio-riso__preview .sp-badge {
+  white-space: normal;
+  height: auto;
+  padding-block: 4px;
+}
+/* Moveable's default z-index (3000) would sit above popovers and menus. */
+.studio-desk .moveable-control-box {
+  z-index: 8 !important;
+}
+
+.studio-inspector > section {
+  padding-bottom: 14px;
+}
+.studio-version {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+/* ---- filling picture frames ---- */
+.studio-fill {
+  position: absolute;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.studio-fill .sp-btn {
+  pointer-events: auto;
+  max-width: calc(100% - 8px);
+  background: var(--sheet);
+  box-shadow: var(--shadow-1);
+}
+.studio-fill .sp-btn__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-fill__busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--sheet);
+  box-shadow: var(--shadow-1);
+  color: var(--ink-2);
+  font:
+    600 12px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-fill__spin {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--hairline-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: studio-spin 0.8s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-fill__spin {
+    animation-duration: 3s;
+  }
+}
+.studio-fill__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-1);
+  color: var(--ink-2);
+  font:
+    600 12px 'Inter',
+    system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+.studio-fill__hint {
+  position: absolute;
+  z-index: 9;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 2px dashed var(--accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.studio-num__unit {
+  color: var(--ink-3);
+  font:
+    500 11px 'Inter',
+    system-ui,
+    sans-serif;
+}
+.studio-num input:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+/* ---- small windows ---- */
+/* The header's grid track must be allowed to shrink, or a long subtitle pushes Export off the right edge. */
+.sp-pageheader--studio {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sp-pageheader--studio .sp-pageheader__titles {
+  flex: 1 1 0;
+}
+
+/* ---- keyboard focus on the layer rows and the page thumbnails ---- */
+.studio-layer:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.studio-strip__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* The font size control of the text and composition toolbars: minus, the number and plus, one --bar-h tall each. The
+   number sits in the middle of its own box (the unit is in the label, not beside the digits), so nothing pulls it off
+   centre; a fitted size adds a quiet note after the control. One width rule, here. The row has to fit 960 px. */
+.studio-size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bar-gap, 2px);
+  margin: 0;
+  height: var(--bar-h, 32px);
+}
+.studio-size__field {
+  display: inline-flex;
+  width: 52px;
+  height: var(--bar-h, 32px);
+}
+/* The box is the input itself, so the control the person sees and the control that is measured are one. */
+.studio-size__input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--bar-r, 8px);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 500 13px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.studio-size__input:hover {
+  background: var(--hover);
+}
+.studio-size__input:focus {
+  border-color: var(--focus);
+  background: var(--sheet);
+  outline: none;
+}
+.studio-size__note {
+  margin: 0 4px 0 6px;
+  color: var(--ink-3);
+  font: 400 11px/1 var(--font-ui);
+  white-space: nowrap;
+}
+.studio-ctx .sp-format {
+  gap: 2px;
+}
+.studio-ctx .sp-format__family {
+  min-width: 112px;
+}
+
+/* The page turn: a leaf hinged at the spine. Only transform and opacity animate. */
+.studio-turn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.studio-turn__under,
+.studio-turn__leaf {
+  position: absolute;
+  top: 0;
+}
+.studio-turn__leaf {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  animation-fill-mode: forwards;
+}
+.studio-turn--next .studio-turn__leaf {
+  transform-origin: left center;
+  animation-name: studio-turn-next;
+}
+.studio-turn--prev .studio-turn__leaf {
+  transform-origin: right center;
+  animation-name: studio-turn-prev;
+}
+.studio-turn__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hairline-strong);
+}
+.studio-turn__under .studio-turn__face {
+  backface-visibility: visible;
+}
+.studio-turn__face--back {
+  transform: rotateY(180deg);
+}
+.studio-turn__face .zp {
+  position: absolute;
+  inset: 0;
+}
+.studio-turn__void {
+  position: absolute;
+  inset: 0;
+  background: var(--sunken);
+}
+/* The shade of the leaf as it lifts: darkest when it stands up edge on. */
+.studio-turn__leaf .studio-turn__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  animation: studio-turn-shade 450ms ease-in-out forwards;
+}
+@keyframes studio-turn-next {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+@keyframes studio-turn-prev {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(180deg);
+  }
+}
+@keyframes studio-turn-shade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-turn {
+    display: none;
+  }
+}
+:root[data-motion='reduced'] .studio-turn {
+  display: none;
+}
+
+/* ---- one design for every bar: the context toolbar, the text bar, the tool palette and the inspector's icon rows ----
+   Every control is --bar-h tall with an --bar-icon icon (studio/ui.tsx has the same numbers); the gap, the radius and
+   the hover, pressed and focus looks are the .studio-tbtn ones. A test measures them (tests/e2e/zines/bars.spec.ts). */
+.studio-ctx,
+.studio-tools,
+.studio-inspector,
+.studio-layers,
+.studio-bar-pop {
+  --bar-h: 32px;
+  --bar-icon: 18px;
+  --bar-gap: 2px;
+  --bar-r: 8px;
+}
+.studio-ctx {
+  gap: var(--bar-gap);
+}
+.studio-ctx .sp-format {
+  gap: var(--bar-gap);
+}
+.studio-ctx .sp-select,
+.studio-ctx .sp-btn,
+.studio-tools .studio-tbtn,
+.studio-layers .studio-tbtn,
+.studio-inspector .studio-tbtn {
+  height: var(--bar-h);
+  border-radius: var(--bar-r);
+}
+.studio-ctx .sp-select {
+  min-width: 96px;
+}
+.studio-ctx .sp-icon,
+.studio-tools .sp-icon,
+.studio-inspector .studio-row .sp-icon,
+.studio-layers .sp-icon,
+.studio-tbtn .sp-icon {
+  flex: none;
+  width: var(--bar-icon);
+  height: var(--bar-icon);
+}
+/* A button with a label next to its icon keeps the same height. */
+.studio-tbtn__text {
+  white-space: nowrap;
+}
+.studio-ctx .studio-divider {
+  align-self: center;
+  height: 20px;
+  min-height: 20px;
+  margin-inline: 4px;
+}
+/* The ruled-in "sep" of the shared text bar is the same hairline as the studio's divider. */
+.studio-ctx .sp-format__sep {
+  height: 20px;
+  margin: 0 4px;
+}
+
+/* ---- the panels: Colour, Alignment, Properties, Show, Word style ----
+   Anchored to their button by the shared popover, which flips and shifts to stay on the screen. The width is fixed
+   (the popover is outside the scaled page, so the zoom never changes it) and the height is what is left on the screen,
+   with the body scrolling inside. */
+.sp-popover.studio-bar-pop {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 296px;
+  max-width: calc(100vw - 16px);
+  max-height: min(var(--radix-popover-content-available-height, 80vh), 560px);
+  padding: 0;
+  overflow: hidden;
+}
+.sp-popover.studio-bar-pop--wide {
+  width: 360px;
+}
+.studio-bar-pop__body {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.studio-bar-pop__sec {
+  display: grid;
+  gap: 8px;
+}
+.studio-bar-pop__h {
+  margin: 0;
+  color: var(--ink-3);
+  font:
+    600 11px/1.2 'Inter',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.studio-bar-pop__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bar-gap);
+}
+.studio-bar-pop .studio-num {
+  min-width: 0;
+}
+
+/* ---- Effects (the shared effects editor beside the canvas) ---- */
+.zfx {
+  display: grid;
+  gap: 16px;
+}
+.zfx__origin {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.zfx__origin .studio-hint {
+  margin: 0;
+}
+
+/* ---- the Export dialog: the options on the left, the sheet as it will print on the right ---------------------------- */
+.sp-dialog.export-dialog {
+  width: min(96vw, 1180px);
+  height: min(90vh, 820px);
+  max-height: none;
+}
+.export-dialog .sp-dialog__body {
+  display: flex;
+}
+.export-dialog .export {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(340px, 380px) minmax(0, 1fr);
+  gap: 20px;
+  min-height: 0;
+  width: 100%;
+}
+/* The format switch is the app's own segmented control (28 px items, 12 px padding, 13 px type): it spans the column,
+   and its labels stay on one line, so nothing is squeezed inside the white pill. */
+.export__options .export__format {
+  display: flex;
+  width: 100%;
+}
+.export__options .export__format .sp-seg__item {
+  flex: 1 1 auto;
+  white-space: nowrap;
+}
+.export__options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 4px 4px 0;
+}
+.export__preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--sunken);
+}
+.export__previewbar {
+  display: flex;
+  justify-content: center;
+}
+.export__pane {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+}
+.export__pane .preview__reader {
+  align-content: flex-start;
+  justify-content: center;
+  max-height: 100%;
+}
+.export__caption {
+  margin: 0;
+  text-align: center;
+}
+
+/* Context menus: the composition menu, the link menu and the part-style panel */
+.studio-pick__name {
+  display: inline-block;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.studio-pick li button.is-on {
+  font-weight: 600;
+}
+.zctx-pop {
+  display: grid;
+  gap: 12px;
+  min-width: 240px;
+  max-width: 320px;
+}
+.zctx-pop__sec {
+  display: grid;
+  gap: 8px;
+}
+.zctx-pop__h {
+  margin: 0;
+  color: var(--ink-3);
+  font:
+    600 11px/1.2 'Inter',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.zctx-pop__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zctx-pop__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.zctx-pop__num {
+  display: grid;
+  gap: 6px;
+}
+.zctx-look {
+  display: grid;
+  gap: 8px;
+}
+.zctx-look__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.zctx-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 1px solid var(--hairline-strong, currentColor);
+  border-radius: 4px;
+  background: transparent;
+}
+.zctx-swatch[data-empty] {
+  background:
+    linear-gradient(135deg, transparent 45%, currentColor 46% 54%, transparent 55%), transparent;
+}

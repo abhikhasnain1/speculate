@@ -1,0 +1,134 @@
+# Godot generated state. Keep source-side *.import files under version control.
+/.godot/
+/.import/
+/android/
+/ios/
+
+# Temporary local hold used while repository metadata is bootstrapped.
+/.git.bootstrap-hold/
+
+# Python environments and generated state
+__pycache__/
+*.py[cod]
+*.pyd
+/.venv/
+/venv/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# Build, package, and release products
+/build/
+/dist/
+/artifacts/
+/release/
+/output/
+/WISP.exe
+/WISP.pck
+*.pck
+
+# Wisp development and runtime data. These files may contain books or poems.
+/.devdata/
+**/.devdata/
+/.wisp-data/
+/data/
+/cache/
+/runtime/
+/staging/
+/exports/
+/backups/
+/logs/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.npy
+*.npz
+*.faiss
+*.index
+*.gguf
+*.wispbundle
+*.epub
+
+# Local configuration, credentials, and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+credentials.local.*
+secrets.local.*
+settings.local.*
+
+# Editors and operating systems
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+*~
+
+# Generated diagnostics
+/crash_dumps/
+/diagnostics/
+
+# Local prototype text/output. These are not application source fixtures.
+# 12345.txt contains a modified excerpt of a copyrighted contemporary poem.
+/123.txt
+/12345.txt
+/3456456456546.txt
+/My Poem.txt
+/My POme.txt
+
+# Unreferenced root media with unresolved provenance. Keep the local files until
+# I decide on them, but do not place them in repository history.
+/18483451_Background_Abstract.jpg*
+/Asset 3.png*
+/Asset 4.png*
+/Asset 5.png*
+/Asset 6.png*
+/Asset 7.png*
+/Asset 8.png*
+/Asset 10.png*
+/Untitled.png*
+/Untitled1.png*
+/Untitled3.png*
+/Untitled 4.png*
+/JetBrainsMono-ExtraBold.ttf*
+
+# Unreferenced asset collections whose source/license evidence is unresolved.
+# The currently referenced root Asset PNGs are intentionally not ignored so the
+# prototype scene still opens; they are blocked for public release in the asset
+# manifest until provenance is supplied.
+/Assets/Backgound/
+/Assets/Bar/
+/Assets/Butterfly/
+/Assets/Buttons/
+/Assets/Collectibles/
+/Assets/Icons/
+/Assets/Menu Buttons/
+/Assets/Reward/
+
+# Files adjacent to the documented EXE UI pack that are not established as
+# part of that pack. The credited pack itself remains trackable.
+/Assets/EXE - Mini Scifi UI Pack/13187503_1601.m10.i307.n008.F.c05.205439527 Vector grid marking for user HUD interface.svg*
+/Assets/EXE - Mini Scifi UI Pack/26986927_v882-kul-35.jpg*
+/Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Normal Assets/buttons/30526493_popbg1_06.jpg*

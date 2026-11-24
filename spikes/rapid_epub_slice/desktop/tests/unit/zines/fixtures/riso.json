@@ -1,0 +1,300 @@
+{
+  "rgb": [
+    { "ink": "black", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "black", "tint": 25, "paper": "#F7F3EA", "rgb": [185, 182, 176] },
+    { "ink": "black", "tint": 35, "paper": "#F7F3EA", "rgb": [161, 158, 152] },
+    { "ink": "black", "tint": 50, "paper": "#F7F3EA", "rgb": [124, 122, 117] },
+    { "ink": "black", "tint": 65, "paper": "#F7F3EA", "rgb": [86, 85, 82] },
+    { "ink": "black", "tint": 100, "paper": "#F7F3EA", "rgb": [0, 0, 0] },
+    { "ink": "burgundy", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "burgundy", "tint": 25, "paper": "#F7F3EA", "rgb": [222, 202, 204] },
+    { "ink": "burgundy", "tint": 35, "paper": "#F7F3EA", "rgb": [211, 185, 192] },
+    { "ink": "burgundy", "tint": 50, "paper": "#F7F3EA", "rgb": [196, 160, 174] },
+    { "ink": "burgundy", "tint": 65, "paper": "#F7F3EA", "rgb": [181, 136, 156] },
+    { "ink": "burgundy", "tint": 100, "paper": "#F7F3EA", "rgb": [145, 78, 114] },
+    { "ink": "blue", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "blue", "tint": 25, "paper": "#F7F3EA", "rgb": [185, 212, 223] },
+    { "ink": "blue", "tint": 35, "paper": "#F7F3EA", "rgb": [161, 200, 219] },
+    { "ink": "blue", "tint": 50, "paper": "#F7F3EA", "rgb": [124, 182, 212] },
+    { "ink": "blue", "tint": 65, "paper": "#F7F3EA", "rgb": [86, 163, 206] },
+    { "ink": "blue", "tint": 100, "paper": "#F7F3EA", "rgb": [0, 120, 191] },
+    { "ink": "green", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "green", "tint": 25, "paper": "#F7F3EA", "rgb": [185, 224, 198] },
+    { "ink": "green", "tint": 35, "paper": "#F7F3EA", "rgb": [161, 217, 184] },
+    { "ink": "green", "tint": 50, "paper": "#F7F3EA", "rgb": [124, 206, 163] },
+    { "ink": "green", "tint": 65, "paper": "#F7F3EA", "rgb": [86, 195, 142] },
+    { "ink": "green", "tint": 100, "paper": "#F7F3EA", "rgb": [0, 169, 92] },
+    { "ink": "medium_blue", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "medium_blue", "tint": 25, "paper": "#F7F3EA", "rgb": [198, 204, 216] },
+    { "ink": "medium_blue", "tint": 35, "paper": "#F7F3EA", "rgb": [178, 188, 210] },
+    { "ink": "medium_blue", "tint": 50, "paper": "#F7F3EA", "rgb": [148, 164, 199] },
+    { "ink": "medium_blue", "tint": 65, "paper": "#F7F3EA", "rgb": [119, 140, 188] },
+    { "ink": "medium_blue", "tint": 100, "paper": "#F7F3EA", "rgb": [50, 85, 164] },
+    { "ink": "bright_red", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "bright_red", "tint": 25, "paper": "#F7F3EA", "rgb": [246, 202, 200] },
+    { "ink": "bright_red", "tint": 35, "paper": "#F7F3EA", "rgb": [245, 186, 186] },
+    { "ink": "bright_red", "tint": 50, "paper": "#F7F3EA", "rgb": [244, 162, 165] },
+    { "ink": "bright_red", "tint": 65, "paper": "#F7F3EA", "rgb": [243, 137, 144] },
+    { "ink": "bright_red", "tint": 100, "paper": "#F7F3EA", "rgb": [241, 80, 96] },
+    { "ink": "federal_blue", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "federal_blue", "tint": 25, "paper": "#F7F3EA", "rgb": [200, 204, 210] },
+    { "ink": "federal_blue", "tint": 35, "paper": "#F7F3EA", "rgb": [182, 188, 200] },
+    { "ink": "federal_blue", "tint": 50, "paper": "#F7F3EA", "rgb": [154, 164, 185] },
+    { "ink": "federal_blue", "tint": 65, "paper": "#F7F3EA", "rgb": [126, 140, 170] },
+    { "ink": "federal_blue", "tint": 100, "paper": "#F7F3EA", "rgb": [61, 85, 136] },
+    { "ink": "purple", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "purple", "tint": 25, "paper": "#F7F3EA", "rgb": [215, 205, 217] },
+    { "ink": "purple", "tint": 35, "paper": "#F7F3EA", "rgb": [202, 190, 211] },
+    { "ink": "purple", "tint": 50, "paper": "#F7F3EA", "rgb": [182, 167, 200] },
+    { "ink": "purple", "tint": 65, "paper": "#F7F3EA", "rgb": [163, 144, 190] },
+    { "ink": "purple", "tint": 100, "paper": "#F7F3EA", "rgb": [118, 91, 167] },
+    { "ink": "teal", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "teal", "tint": 25, "paper": "#F7F3EA", "rgb": [185, 215, 210] },
+    { "ink": "teal", "tint": 35, "paper": "#F7F3EA", "rgb": [161, 204, 200] },
+    { "ink": "teal", "tint": 50, "paper": "#F7F3EA", "rgb": [124, 187, 186] },
+    { "ink": "teal", "tint": 65, "paper": "#F7F3EA", "rgb": [86, 170, 172] },
+    { "ink": "teal", "tint": 100, "paper": "#F7F3EA", "rgb": [0, 131, 138] },
+    { "ink": "flat_gold", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "flat_gold", "tint": 25, "paper": "#F7F3EA", "rgb": [232, 217, 192] },
+    { "ink": "flat_gold", "tint": 35, "paper": "#F7F3EA", "rgb": [226, 207, 175] },
+    { "ink": "flat_gold", "tint": 50, "paper": "#F7F3EA", "rgb": [217, 191, 150] },
+    { "ink": "flat_gold", "tint": 65, "paper": "#F7F3EA", "rgb": [208, 175, 124] },
+    { "ink": "flat_gold", "tint": 100, "paper": "#F7F3EA", "rgb": [187, 139, 65] },
+    { "ink": "hunter_green", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "hunter_green", "tint": 25, "paper": "#F7F3EA", "rgb": [201, 210, 200] },
+    { "ink": "hunter_green", "tint": 35, "paper": "#F7F3EA", "rgb": [183, 197, 186] },
+    { "ink": "hunter_green", "tint": 50, "paper": "#F7F3EA", "rgb": [156, 178, 165] },
+    { "ink": "hunter_green", "tint": 65, "paper": "#F7F3EA", "rgb": [128, 158, 144] },
+    { "ink": "hunter_green", "tint": 100, "paper": "#F7F3EA", "rgb": [64, 112, 96] },
+    { "ink": "red", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "red", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 208, 199] },
+    { "ink": "red", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 194, 185] },
+    { "ink": "red", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 172, 164] },
+    { "ink": "red", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 151, 143] },
+    { "ink": "red", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 102, 94] },
+    { "ink": "brown", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "brown", "tint": 25, "paper": "#F7F3EA", "rgb": [222, 206, 196] },
+    { "ink": "brown", "tint": 35, "paper": "#F7F3EA", "rgb": [212, 191, 181] },
+    { "ink": "brown", "tint": 50, "paper": "#F7F3EA", "rgb": [196, 169, 158] },
+    { "ink": "brown", "tint": 65, "paper": "#F7F3EA", "rgb": [181, 147, 135] },
+    { "ink": "brown", "tint": 100, "paper": "#F7F3EA", "rgb": [146, 95, 82] },
+    { "ink": "yellow", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "yellow", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 240, 176] },
+    { "ink": "yellow", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 239, 152] },
+    { "ink": "yellow", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 238, 117] },
+    { "ink": "yellow", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 236, 82] },
+    { "ink": "yellow", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 232, 0] },
+    { "ink": "marine_red", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "marine_red", "tint": 25, "paper": "#F7F3EA", "rgb": [238, 202, 199] },
+    { "ink": "marine_red", "tint": 35, "paper": "#F7F3EA", "rgb": [234, 186, 185] },
+    { "ink": "marine_red", "tint": 50, "paper": "#F7F3EA", "rgb": [228, 162, 164] },
+    { "ink": "marine_red", "tint": 65, "paper": "#F7F3EA", "rgb": [223, 138, 143] },
+    { "ink": "marine_red", "tint": 100, "paper": "#F7F3EA", "rgb": [210, 81, 94] },
+    { "ink": "orange", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "orange", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 209, 187] },
+    { "ink": "orange", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 196, 169] },
+    { "ink": "orange", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 176, 140] },
+    { "ink": "orange", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 155, 112] },
+    { "ink": "orange", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 108, 47] },
+    { "ink": "fluorescent_pink", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "fluorescent_pink", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 200, 220] },
+    { "ink": "fluorescent_pink", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 183, 214] },
+    { "ink": "fluorescent_pink", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 158, 205] },
+    { "ink": "fluorescent_pink", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 132, 196] },
+    { "ink": "fluorescent_pink", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 72, 176] },
+    { "ink": "light_gray", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "light_gray", "tint": 25, "paper": "#F7F3EA", "rgb": [219, 216, 210] },
+    { "ink": "light_gray", "tint": 35, "paper": "#F7F3EA", "rgb": [208, 206, 200] },
+    { "ink": "light_gray", "tint": 50, "paper": "#F7F3EA", "rgb": [192, 190, 186] },
+    { "ink": "light_gray", "tint": 65, "paper": "#F7F3EA", "rgb": [175, 174, 172] },
+    { "ink": "light_gray", "tint": 100, "paper": "#F7F3EA", "rgb": [136, 137, 138] },
+    { "ink": "sunflower", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "sunflower", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 228, 180] },
+    { "ink": "sunflower", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 221, 158] },
+    { "ink": "sunflower", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 212, 126] },
+    { "ink": "sunflower", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 203, 93] },
+    { "ink": "sunflower", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 181, 17] },
+    { "ink": "aqua", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "aqua", "tint": 25, "paper": "#F7F3EA", "rgb": [209, 232, 233] },
+    { "ink": "aqua", "tint": 35, "paper": "#F7F3EA", "rgb": [193, 228, 232] },
+    { "ink": "aqua", "tint": 50, "paper": "#F7F3EA", "rgb": [170, 222, 232] },
+    { "ink": "aqua", "tint": 65, "paper": "#F7F3EA", "rgb": [148, 215, 231] },
+    { "ink": "aqua", "tint": 100, "paper": "#F7F3EA", "rgb": [94, 200, 229] },
+    { "ink": "fluorescent_orange", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "fluorescent_orange", "tint": 25, "paper": "#F7F3EA", "rgb": [249, 211, 205] },
+    { "ink": "fluorescent_orange", "tint": 35, "paper": "#F7F3EA", "rgb": [250, 199, 194] },
+    { "ink": "fluorescent_orange", "tint": 50, "paper": "#F7F3EA", "rgb": [251, 180, 176] },
+    { "ink": "fluorescent_orange", "tint": 65, "paper": "#F7F3EA", "rgb": [252, 160, 159] },
+    { "ink": "fluorescent_orange", "tint": 100, "paper": "#F7F3EA", "rgb": [255, 116, 119] },
+    { "ink": "mint", "tint": 0, "paper": "#F7F3EA", "rgb": [247, 243, 234] },
+    { "ink": "mint", "tint": 25, "paper": "#F7F3EA", "rgb": [218, 236, 229] },
+    { "ink": "mint", "tint": 35, "paper": "#F7F3EA", "rgb": [206, 234, 227] },
+    { "ink": "mint", "tint": 50, "paper": "#F7F3EA", "rgb": [188, 230, 224] },
+    { "ink": "mint", "tint": 65, "paper": "#F7F3EA", "rgb": [171, 225, 220] },
+    { "ink": "mint", "tint": 100, "paper": "#F7F3EA", "rgb": [130, 216, 213] }
+  ],
+  "nearest": [
+    {
+      "colour": "#FF0000",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "fluorescent_pink", "tint": 100 }
+    },
+    {
+      "colour": "#FF0000",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 65 }
+    },
+    {
+      "colour": "#FF0000",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "red", "tint": 100 }
+    },
+    {
+      "colour": "#00FF00",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "blue", "tint": 90 }
+    },
+    {
+      "colour": "#00FF00",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 65 }
+    },
+    {
+      "colour": "#00FF00",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "teal", "tint": 100 }
+    },
+    {
+      "colour": "#123456",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "blue", "tint": 100 }
+    },
+    {
+      "colour": "#123456",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 80 }
+    },
+    {
+      "colour": "#123456",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "teal", "tint": 100 }
+    },
+    {
+      "colour": "#F7F3EA",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "fluorescent_pink", "tint": 0 }
+    },
+    {
+      "colour": "#F7F3EA",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 0 }
+    },
+    {
+      "colour": "#F7F3EA",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "yellow", "tint": 0 }
+    },
+    {
+      "colour": "#888888",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "blue", "tint": 55 }
+    },
+    {
+      "colour": "#888888",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 45 }
+    },
+    {
+      "colour": "#888888",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "teal", "tint": 60 }
+    },
+    {
+      "colour": "#FFE800",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "fluorescent_pink", "tint": 50 }
+    },
+    {
+      "colour": "#FFE800",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 35 }
+    },
+    {
+      "colour": "#FFE800",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "yellow", "tint": 100 }
+    },
+    {
+      "colour": "#FFFFFF",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "fluorescent_pink", "tint": 0 }
+    },
+    {
+      "colour": "#FFFFFF",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 0 }
+    },
+    {
+      "colour": "#FFFFFF",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "yellow", "tint": 0 }
+    },
+    {
+      "colour": "#000000",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "blue", "tint": 100 }
+    },
+    {
+      "colour": "#000000",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 100 }
+    },
+    {
+      "colour": "#000000",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "teal", "tint": 100 }
+    },
+    {
+      "colour": "#C0A0FF",
+      "inks": ["fluorescent_pink", "blue"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "blue", "tint": 30 }
+    },
+    {
+      "colour": "#C0A0FF",
+      "inks": ["black"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "black", "tint": 15 }
+    },
+    {
+      "colour": "#C0A0FF",
+      "inks": ["yellow", "teal", "red"],
+      "paper": "#F7F3EA",
+      "result": { "ink": "teal", "tint": 25 }
+    }
+  ]
+}

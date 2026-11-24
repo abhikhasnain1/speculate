@@ -1,0 +1,408 @@
+version: 1
+
+# Status vocabulary is fixed for CI:
+# verified, review-required, replace, remove, generated, original.
+# A verified license does not imply that every local file has been compared
+# byte-for-byte with the publisher's original archive.
+
+assets:
+  - path: "spikes/rapid_epub_slice/desktop/assets/fonts/*.woff2"
+    path_kind: glob
+    status: verified
+    source: "https://raw.githubusercontent.com/google/fonts/main/ofl/ (newsreader, fraunces, jetbrainsmono), downloaded 2026-11-16 under the release-polish plan section 8; Inter variable TTFs from the google/fonts ofl/inter directory (also kept as engine/wisp_slice/resources/fonts/inter). TTF sha256 per plan section 8."
+    author: "The Newsreader Project Authors (Production Type); The Fraunces Project Authors (Undercase Type); The JetBrains Mono Project Authors; The Inter Project Authors"
+    license: "OFL-1.1"
+    usage: "Local @font-face files for the Electron desktop UI: Inter (UI), Newsreader (reading), Fraunces (display), JetBrains Mono (mono option). Embedded by Chromium when printing."
+    modifications: "Container conversion only: variable TTF to WOFF2 with fontTools (brotli); glyph data and axes unchanged."
+    redistribution: "May be bundled with the application under OFL-1.1 with the supplied notices; fonts must not be sold by themselves."
+    evidence: "spikes/rapid_epub_slice/desktop/assets/fonts/OFL-*.txt"
+    attribution_required: true
+
+  - path: "spikes/rapid_epub_slice/desktop/assets/fonts/OFL-*.txt"
+    path_kind: glob
+    status: verified
+    source: "Unmodified OFL notices from the google/fonts directories of each family (Inter from the google/fonts ofl/inter directory)."
+    author: "The font project authors named in each notice; SIL International"
+    license: "OFL-1.1"
+    usage: "Complete copyright and licence notices distributed with the bundled fonts."
+    modifications: "None."
+    redistribution: "Retain these notices with bundled fonts."
+    attribution_required: true
+
+  - path: "spikes/rapid_epub_slice/desktop/assets/sounds/{ambient,interact}.wav"
+    path_kind: grouped-glob
+    status: original
+    source: "Deterministic project-authored synthesis, 2026-10-27; no recordings, samples or generative audio models."
+    author: "Speculate project contributors"
+    license: "Project-authored original audio; the repository does not yet declare a project-wide distribution license."
+    usage: "A 16-second ambient loop using 55/82.5/110/165 Hz tones and a 160-millisecond 660/990 Hz interaction sound."
+    modifications: "Synthesized directly for the application; no external derivative source."
+    redistribution: "Subject to the project's eventual distribution license; no third-party sample license dependency."
+    attribution_required: false
+
+  - path: "packaging/windows/notices/PYPDFIUM2_BSD_3_CLAUSE.txt"
+    status: verified
+    source: "https://raw.githubusercontent.com/pypdfium2-team/pypdfium2/5.14.0/LICENSES/BSD-3-Clause.txt"
+    author: "pypdfium2 contributors"
+    license: "BSD-3-Clause"
+    usage: "Unmodified upstream wrapper license; retained copyright declarations are in PYPDFIUM2_ATTRIBUTION.txt. PDFium third-party notices are copied from the pinned installed wheel."
+    sha256: "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39"
+    attribution_required: true
+
+  - path: "packaging/windows/notices/PYPDFIUM2_ATTRIBUTION.txt"
+    status: original
+    source: "pypdfium2 5.14.0 installed source SPDX headers and upstream licensing metadata"
+    author: "Wisp project contributors; quoted declarations identify geisserml"
+    license: "Project-authored attribution compilation; upstream declarations retain their original licensing"
+    usage: "Carries the wrapper copyright declarations and locates bundled PDFium dependency notices."
+    attribution_required: true
+
+  - path: "packaging/windows/constraints.txt"
+    status: original
+    source: "Validated candidate build environment, issue #86"
+    author: "Wisp project contributors"
+    license: "Project-authored dependency configuration; individual packages retain their own licenses"
+    usage: "Version constraints for reproducing the private application, test and packaging environment."
+    attribution_required: false
+
+  - path: "packaging/windows/START_HERE.txt"
+    status: original
+    source: "Windows candidate documentation, issue #86"
+    author: "Wisp project contributors"
+    license: "Project-authored documentation; follows the project's distribution policy"
+    usage: "Concise local launch and workspace instructions for the private candidate."
+    attribution_required: false
+
+  - path: "packaging/windows/notices/ASSET_CREDITS.txt"
+    status: original
+    source: "ASSET_LICENSES.yml and the cited upstream sources"
+    author: "Wisp project contributors"
+    license: "Project-authored attribution compilation; individual assets retain their recorded licenses"
+    usage: "Carries source attribution and unresolved provenance status into the private package."
+    attribution_required: false
+
+  - path: "packaging/windows/notices/JETBRAINS_MONO_OFL.txt"
+    status: verified
+    source: "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/master/OFL.txt"
+    author: "JetBrains"
+    license: "OFL-1.1"
+    usage: "Official license notice with trailing whitespace normalized; this does not verify the local font's byte provenance."
+    attribution_required: true
+
+  - path: "spikes/rapid_epub_slice/desktop/assets/icons/*.svg"
+    path_kind: glob
+    status: original
+    source: "Project-authored in S1 of the release-polish plan (24 px grid, 1.75 stroke, currentColor); recentred by desktop/scripts/icons."
+    author: "Speculate project contributors"
+    license: "Project-authored original artwork; the repository does not yet declare a project-wide distribution license."
+    usage: "Interface icons for the Electron desktop app."
+    modifications: "None."
+    redistribution: "Subject to the project's eventual distribution license; no third-party icon set is included."
+    attribution_required: false
+
+  - path: "spikes/rapid_epub_slice/engine/wisp_slice/resources/fonts/inter/*"
+    path_kind: glob
+    status: verified
+    source: "https://github.com/google/fonts (ofl/inter), downloaded 2026-11-16 for the Figma redesign; moved here from the retired Godot theme folder in S9"
+    author: "The Inter Project Authors"
+    license: "OFL-1.1"
+    usage: "Inter variable TTFs that the engine instances in memory (fontTools) to draw reader-zine and riso-plate PDFs; the OFL notice travels with them."
+    modifications: "None; the variable TTFs are unchanged (the desktop UI uses woff2 conversions of the same files)."
+    redistribution: "May be bundled with the application under OFL-1.1 with the supplied notice; fonts must not be sold by themselves."
+    evidence: "spikes/rapid_epub_slice/engine/wisp_slice/resources/fonts/inter/OFL-Inter.txt"
+    attribution_required: true
+
+  - path: "spikes/rapid_epub_slice/engine/wisp_slice/resources/fonts/DejaVuSansMono.ttf"
+    status: verified
+    source: "https://github.com/matplotlib/matplotlib/tree/main/lib/matplotlib/mpl-data/fonts/ttf"
+    author: "Bitstream, DejaVu contributors; Arev additions by Tavmjong Bah"
+    license: "Bitstream Vera / DejaVu font license"
+    usage: "Unmodified monospaced font for the Python print renderer only; does not replace original Godot UI typography. Font subset is embedded in PDF exports with bundled notices."
+    evidence: "spikes/rapid_epub_slice/engine/wisp_slice/resources/fonts/LICENSE_DEJAVU"
+    sha256: "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+    attribution_required: true
+
+  - path: "636989__rorschakk__rorschakk-130bpm-dark-ambient-sci-fi-suspenseful-beat-loop.wav"
+    status: verified
+    source: "https://freesound.org/people/Rorschakk/sounds/636989/"
+    author: "Rorschakk"
+    license: "CC-BY-4.0"
+    usage: "Looping ambient soundtrack referenced by whatsinascifipoem.tscn and loaded from the repository root by the private rapid EPUB slice. Stored through Git LFS."
+    title: "Rorschakk - 130bpm dark ambient sci-fi suspenseful beat loop.wav"
+    sha256: "75c39bafd208cb95f9c2b892ef6b6cd046494863a61f05ab83d493ffe1418c67"
+    attribution_required: true
+    modification_status: "Not yet independently verified; do not claim that the local copy is unmodified."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Normal Assets/**"
+    path_kind: glob
+    status: review-required
+    source: "https://cjlaserna.itch.io/exe"
+    author: "cjlaserna / Catherine Laserna"
+    license: "CC-BY-4.0"
+    usage: "Unreferenced prototype UI-pack source assets retained for design reference."
+    review_note: "Compare the retained files with a fresh official archive before public distribution. The unrelated 30526493_popbg1_06.jpg file is explicitly ignored."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Upsized Assets/**"
+    path_kind: glob
+    status: review-required
+    source: "https://cjlaserna.itch.io/exe"
+    author: "cjlaserna / Catherine Laserna"
+    license: "CC-BY-4.0"
+    usage: "Unreferenced prototype UI-pack source assets retained for design reference."
+    review_note: "Compare the retained files with a fresh official archive before public distribution."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Cover.jpg"
+    status: review-required
+    source: "https://cjlaserna.itch.io/exe"
+    author: "cjlaserna / Catherine Laserna"
+    license: "CC-BY-4.0"
+    usage: "Asset-pack cover retained as provenance evidence; not referenced by the application."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Sample.jpg"
+    status: review-required
+    source: "https://cjlaserna.itch.io/exe"
+    author: "cjlaserna / Catherine Laserna"
+    license: "CC-BY-4.0"
+    usage: "Asset-pack sample retained as provenance evidence; not referenced by the application."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/crediting_guide.pdf"
+    status: review-required
+    source: "https://cjlaserna.itch.io/exe"
+    author: "cjlaserna / Catherine Laserna"
+    license: "CC-BY-4.0"
+    usage: "Local crediting guide retained as evidence; not referenced by the application."
+    sha256: "cd24f2f862089ac2bc7fccc93763444346c1875cdadfcbee717be01511fb9bb5"
+    review_note: "The PDF contains the placeholder 'Asset & Link Here' and is a deed summary, so it is not sufficient attribution or the full legal code by itself."
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Fonts/Nunito/**"
+    path_kind: glob
+    status: verified
+    source: "https://fonts.google.com/specimen/Nunito"
+    author: "Nunito project contributors"
+    license: "OFL-1.1"
+    usage: "Font files bundled with the EXE UI pack; not currently referenced by the prototype scene."
+    evidence: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Fonts/Nunito/OFL.txt"
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Fonts/Zen_Dots/**"
+    path_kind: glob
+    status: verified
+    source: "https://fonts.google.com/specimen/Zen+Dots"
+    author: "Zen Dots project contributors"
+    license: "OFL-1.1"
+    usage: "Font files bundled with the EXE UI pack; not currently referenced by the prototype scene."
+    evidence: "Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Fonts/Zen_Dots/OFL.txt"
+
+  - path: "JetBrainsMono-VariableFont_wght.ttf"
+    status: review-required
+    source: "https://github.com/JetBrains/JetBrainsMono"
+    author: "JetBrains"
+    license: "OFL-1.1 official text recorded; local font-byte provenance remains unverified"
+    usage: "Primary monospaced font referenced by whatsinascifipoem.tscn and loaded from the repository root by the private rapid EPUB slice to preserve the original interface."
+    sha256: "9c9a6fde8b2c00830719eeba1db1b7f3d8e4160a97aea314571aefeed4bf73a0"
+    evidence: "packaging/windows/notices/JETBRAINS_MONO_OFL.txt"
+    public_release: "blocked until local font-file provenance is verified"
+
+  - path: "JumpersCondensed-5yyxL.otf"
+    status: replace
+    source: "Unknown local download source; upstream foundry evidence required"
+    author: "Daniel Zadorozny / Iconian Fonts, according to embedded/public font metadata"
+    license: "Unresolved; available notices indicate personal/noncommercial or donationware terms"
+    usage: "Display font referenced by whatsinascifipoem.tscn and loaded from the repository root by the private rapid EPUB slice to preserve the original interface. Public-release restrictions remain unchanged."
+    sha256: "0ae56b8609d318110fff8835968728cea34745a923c0d6183b57c5312d38ef22"
+    public_release: "replace with a verified redistributable font or obtain authoritative permission"
+
+  - path: "Asset 1.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "3862b84408831a3f75b22ed640a237a150b103f1daeeca86651968776f4f73f5"
+    public_release: "blocked"
+
+  - path: "Asset 2.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "f34c87edf8519680468f9ec6a7da5814143aec325991f1b68781f47ba12aa7c8"
+    public_release: "blocked"
+
+  - path: "Asset 9.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "adf05e7af6d5317aa1637a73fa747d14941d2ede3a43ff9b5d532ff93f9f2f2c"
+    public_release: "blocked"
+
+  - path: "Asset 11.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "eefe9684b917c81e01f95883c6a63bf420848b2c96c61468e1ce2f775a936948"
+    public_release: "blocked"
+
+  - path: "Asset 20.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "753760ac3cd479ef243909ae9acfa48cb7f129d7ab8b2ea45354c98232690a0c"
+    public_release: "blocked"
+
+  - path: "Asset 22.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "6e3afb89b5f9da37a7156047cd091290d8de35c4484f9e5cac8d7572d6d2a47c"
+    public_release: "blocked"
+
+  - path: "Asset 23.png"
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Original scene texture, also available to the private rapid EPUB slice's root-asset loader. No binary copy or public-release clearance."
+    sha256: "acb8fda085343b17ea5b7213cd2a02fd1b732d05708a2e34af0b00fb89579489"
+    public_release: "blocked"
+
+  - path: "icon.svg"
+    status: generated
+    source: "Godot project template"
+    author: "Godot Engine contributors"
+    license: "License/trademark evidence not yet recorded locally"
+    usage: "Current application icon referenced by project.godot; replace with an original Wisp icon before public release."
+    sha256: "f6369bae7e12e6d16019cd6214cf27a2fdb6f3f6d024bd6f23c322be4804474f"
+
+  - path: "12345.txt"
+    status: remove
+    source: "https://www.poetryfoundation.org/poems/1647350/power-bottom"
+    author: "Malcolm Tariq"
+    license: "Copyrighted; no repository redistribution permission recorded"
+    usage: "Local transformed sample excerpt; explicitly ignored and not required by the application."
+    title: "Power Bottom (modified excerpt)"
+    public_release: "must not enter repository history without explicit permission"
+
+  - path: "123.txt"
+    status: remove
+    source: "Local prototype output; provenance not recorded"
+    author: "Unknown"
+    license: "Unknown"
+    usage: "Ignored local test/output text; not required by the application."
+
+  - path: "3456456456546.txt"
+    status: remove
+    source: "Local prototype output; provenance not recorded"
+    author: "Unknown"
+    license: "Unknown"
+    usage: "Ignored local test/output text; not required by the application."
+
+  - path: "My Poem.txt"
+    status: remove
+    source: "Local transformed sample based on Ozymandias; exact source/edition not recorded"
+    author: "Percy Bysshe Shelley; local modifications unknown"
+    license: "Public-domain source poem, but local fixture provenance is incomplete"
+    usage: "Ignored local output; not required by the application."
+
+  - path: "My POme.txt"
+    status: remove
+    source: "Local sample based on Ozymandias; exact source/edition not recorded"
+    author: "Percy Bysshe Shelley"
+    license: "Public-domain source poem, but local fixture provenance is incomplete"
+    usage: "Ignored local output; not required by the application."
+
+  - path: "Assets/{Backgound,Bar,Butterfly,Buttons,Collectibles,Icons,Menu Buttons,Reward}/**"
+    path_kind: grouped-glob
+    status: review-required
+    source: "Unknown"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Unreferenced local asset collections; directories are explicitly ignored without deleting local files."
+    public_release: "blocked"
+
+  - path: "18483451_Background_Abstract.jpg; Asset 3.png through Asset 8.png; Asset 10.png; Untitled*.png; JetBrainsMono-ExtraBold.ttf"
+    path_kind: descriptive-group
+    status: review-required
+    source: "Unknown or locally undocumented"
+    author: "Unknown"
+    license: "No sufficient evidence recorded"
+    usage: "Unreferenced local files explicitly ignored without deleting them."
+    public_release: "blocked"
+
+  - path: "Assets/EXE - Mini Scifi UI Pack/13187503_*.svg; Assets/EXE - Mini Scifi UI Pack/26986927_*.jpg; Assets/EXE - Mini Scifi UI Pack/EXE - Mini Scifi UI Pack/Normal Assets/buttons/30526493_*.jpg"
+    path_kind: descriptive-group
+    status: review-required
+    source: "Unknown; placement near the credited pack does not prove that the files belong to it"
+    author: "Unknown"
+    license: "No evidence recorded"
+    usage: "Unreferenced local files explicitly ignored without deleting them."
+    public_release: "blocked"
+
+  # ---- S8 packaging tools (build-time downloads; not part of the app's own sources) ----
+  - path: "%LOCALAPPDATA%/electron-builder/Cache (nsis-3.0.4.1, nsis-resources-3.4.1, 7zip-win-x64, icons-bundle)"
+    path_kind: descriptive-group
+    status: verified
+    source: "https://github.com/electron-userland/electron-builder-binaries/releases (fetched by electron-builder 26.18.0 on 2026-11-16)"
+    author: "electron-builder contributors; NSIS (Nullsoft Scriptable Install System); 7-Zip (Igor Pavlov)"
+    license: "MIT (electron-builder-binaries); zlib/libpng and bzip2/LZMA terms (NSIS); LGPL-2.1 and BSD (7-Zip)"
+    usage: "Build-time only: creates the zip and NSIS installer. The NSIS stub is embedded in the installer; no GPL code is linked into the app."
+    modifications: "None"
+    redistribution: "Build tools are not redistributed; the generated installer contains only the NSIS runtime stub, which NSIS's licence permits."
+    public_release: "allowed"
+
+  - path: "desktop/build/icon.png"
+    status: original
+    source: "the Speculate window icon from the retired Godot app (godot/speculate/theme/app_icon.png, removed in S9), copied unchanged"
+    license: "Project-authored"
+    usage: "Speculate.exe and installer icon."
+
+  # ---- Observe similarity update (2026-11-19): engine Python packages, approved ----
+  - path: "Speculate-builds/venv-build (umap-learn 0.6.0, pynndescent 0.7.0, numba 0.68.1, llvmlite 0.50.0, scipy 1.16.3, scikit-learn 1.8.0, joblib 1.5.3, threadpoolctl 3.6.0)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheels pinned in packaging/windows/constraints.txt, installed 2026-11-19 into the isolated build venv (no system site-packages)"
+    author: "The UMAP, PyNNDescent, Numba, llvmlite, SciPy, scikit-learn, joblib and threadpoolctl developers; the LLVM Project; the OpenBLAS Project"
+    license: "BSD-2-Clause / BSD-3-Clause; llvmlite: BSD-2-Clause AND Apache-2.0 WITH LLVM-exception; SciPy's bundled GCC runtime: GPL-3.0-or-later WITH GCC-exception-3.1 (both exception variants approved 2026-11-19)"
+    usage: "Frozen into the engine for the Observe similarity layout (UMAP), regions and neighbour graphs."
+    modifications: "None"
+    redistribution: "Licence texts ship in resources/notices.json (Python distributions plus packaging/windows/notices/OPENBLAS_GCC_RUNTIME.txt)."
+    public_release: "allowed"
+
+  - path: "packaging/windows/notices/OPENBLAS_GCC_RUNTIME.txt"
+    status: verified
+    source: "Copied unchanged from SciPy 1.16.3's LICENSE.txt (bundled-software section), with a four-line preface"
+    license: "BSD-3-Clause (OpenBLAS, LAPACK); GPL-3.0-or-later WITH GCC-exception-3.1 (GCC runtime)"
+    usage: "Notice for the OpenBLAS and GCC runtime DLLs inside the NumPy and SciPy wheels; also covers the previously unlisted NumPy copy."
+
+  # ---- R11 wave 2 (2026-11-21): Word import ----
+  - path: "Speculate-builds/venv-build (python-docx 1.2.0)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheel pinned in packaging/windows/constraints.txt, installed 2026-11-21 into the isolated build venv; dependencies (lxml, typing_extensions) were already present"
+    author: "Steve Canny and the python-docx contributors"
+    license: "MIT"
+    usage: "Frozen into the engine to read Word (.docx) sources and texts."
+    modifications: "None"
+    redistribution: "Licence text ships in resources/notices.json (Python distributions)."
+    public_release: "allowed"
+
+  # ---- R11 wave 2 (2026-11-21): word forms in Compose, approved 2026-11-21 ----
+  - path: "Speculate-builds/venv-build (lemminflect 0.2.3)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheel pinned in packaging/windows/constraints.txt, installed 2026-11-21 into the isolated build venv; its only dependency (numpy) was already present"
+    author: "Brad Jascob (code); Lexical Systems Group, U.S. National Library of Medicine (SPECIALIST Lexicon data)"
+    license: "MIT (code); data derived from the SPECIALIST Lexicon under the 'Terms and Conditions for Use of the SPECIALIST NLP Tools' (free redistribution with attribution, statement of modifications, no endorsement or proprietary claim; not on the standard allowlist, accepted 2026-11-21)"
+    usage: "Frozen into the engine: every inflected form of a word in Compose (notes 2.6)."
+    modifications: "None"
+    redistribution: "MIT text ships in resources/notices.json (Python distributions); the attribution and terms pointer ship as packaging/windows/notices/LEMMINFLECT_SPECIALIST.txt. Before a public release, add the full list of conditions from the terms page to that notice (the terms require it in redistributed documentation)."
+    public_release: "allowed after the conditions text is added to the notice"
+

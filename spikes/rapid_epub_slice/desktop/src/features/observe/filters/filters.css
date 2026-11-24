@@ -1,0 +1,329 @@
+/* Observe Filters: the panel of bar charts, the Must contain row and the chips. Tokens only. */
+
+.sp-flt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+}
+.sp-flt__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 8px 4px 4px;
+}
+.sp-flt__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.sp-flt__toggle:hover {
+  background: var(--hover);
+}
+.sp-flt__count {
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.sp-flt__summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-flt__extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 0 12px 6px;
+}
+.sp-flt__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(210px, 26vh);
+  padding: 4px 12px 12px;
+  overflow-y: auto;
+  border-top: 1px solid var(--hairline);
+}
+.sp-flt__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 16px;
+}
+.sp-flt__state,
+.sp-flt__empty,
+.sp-flt__sel {
+  margin: 8px 0 0;
+}
+.sp-flt-field {
+  min-width: 0;
+}
+.sp-flt-field__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+.sp-flt-field__title {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-flt-field__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sp-flt-row {
+  display: grid;
+  grid-template-columns: minmax(48px, 40%) minmax(0, 1fr) 2.5ch;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 24px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.sp-flt-row:hover {
+  background: var(--hover);
+}
+.sp-flt-row[aria-pressed='true'] {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.sp-flt-row__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-flt-row__track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+}
+/* The faint bar is every passage with the value; the solid bar sits over it: what passes the other fields' filters. */
+.sp-flt-row__total,
+.sp-flt-row__match {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+}
+.sp-flt-row__total {
+  background: var(--hairline-strong);
+}
+.sp-flt-row__match {
+  background: var(--ink-3);
+}
+.sp-flt-row[aria-pressed='true'] .sp-flt-row__match {
+  background: var(--accent-text);
+}
+.sp-flt-row[data-role='other'] .sp-flt-row__match,
+.sp-flt-row[data-role='missing'] .sp-flt-row__match {
+  background: var(--ink-disabled);
+}
+.sp-flt-row__share {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 2px;
+  background: var(--accent-text);
+}
+.sp-flt-row__n {
+  color: var(--ink-3);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Must contain and the chips, under the query bar. */
+.sp-flt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+.sp-flt-must {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sp-flt-must__field {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 240px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 4px 0 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+}
+.sp-flt-must__field:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.sp-flt-must__field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 24px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+}
+.sp-flt-chips {
+  display: contents;
+}
+.sp-flt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0 2px 0 10px;
+  border: 1px solid var(--accent-text);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13px;
+}
+.sp-flt-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-flt-chip--must {
+  border-color: var(--info);
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* Legend: a field's values with counts; a click turns one into a filter. */
+.sp-flt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-height: 4.4em;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.sp-flt-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  min-height: 22px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sp-flt-legend__item:hover:not(:disabled) {
+  background: var(--hover);
+}
+.sp-flt-legend__item:disabled {
+  cursor: default;
+}
+.sp-flt-legend__item[aria-pressed='true'] {
+  border-color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.sp-flt-legend__sw {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+.sp-flt-legend__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-flt-legend__n {
+  color: var(--ink-3);
+}
+
+/* The key's name above its values. */
+.sp-flt-legend__title {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+/* Position chart: a lane whose source the filters leave out. */
+.sp-obs-lane[data-dim='true'] {
+  opacity: 0.4;
+}
+
+/* A word the Must contain filter requires, in a result card. */
+.sp-obs-match[data-required] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/*
+ * Over the map: the open panel is drawn in the map stage's host layer instead of pushing the map down. The layer lets
+ * clicks through everywhere but on the panel, which scrolls inside and never grows past the stage.
+ */
+.sp-obs-flthost {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  padding: 6px;
+  pointer-events: none;
+}
+.sp-obs-flthost .sp-flt__body {
+  flex: 1;
+  min-width: 0;
+  max-height: min(100%, 260px);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+  box-shadow: var(--shadow-2);
+  pointer-events: auto;
+}

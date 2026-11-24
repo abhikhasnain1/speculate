@@ -1,0 +1,148 @@
+name: Bug report
+description: Report a reproducible defect without exposing private content or security details.
+title: "[BUG] "
+labels:
+  - "type:bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this public form for vulnerabilities or include real books, private poems, databases, tokens, credentials, or unredacted diagnostics. Follow `SECURITY.md` for sensitive reports.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Defect summary
+      description: State the broken behavior and its impact in a few sentences.
+      placeholder: Wisp ... instead of ..., which prevents/risks ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Affected commit or build
+      description: Provide the commit SHA, branch, release, or packaged build identifier.
+      placeholder: main @ abc1234, Wisp 0.x build ..., or unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, architecture, Godot build, engine build, and Ollama/model only when relevant.
+      placeholder: |
+        OS and architecture:
+        Godot/frontend:
+        wisp-engine:
+        Ollama/model:
+        Packaged or development:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Affected workstream
+      options:
+        - Godot frontend
+        - Poetry editor and transformation
+        - Engine, API, and persistence
+        - Corpus pipeline and retrieval
+        - Publishing and zines
+        - Packaging and release
+        - Documentation and governance
+        - Unknown or cross-cutting
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Use invented or synthetic content. Include prerequisites and the smallest repeatable sequence.
+      placeholder: |
+        Prerequisites:
+        1. ...
+        2. ...
+        3. ...
+        Reproduction rate:
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe the result required by the specification or ordinary invariant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Describe what happens, including user-visible errors and durable state after restart.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data-risk
+    attributes:
+      label: Data-loss or provenance risk
+      options:
+        - Unknown
+        - None observed
+        - Possible; recovery is available
+        - Possible; recovery is unclear
+        - Confirmed data loss or provenance corruption
+    validations:
+      required: true
+
+  - type: textarea
+    id: persistence
+    attributes:
+      label: Persistence, restart, and recovery observations
+      description: Say whether the defect survives restart, leaves partial jobs/artifacts, changes canonical state, or affects backup/restore. Write “Not applicable” when appropriate.
+      placeholder: |
+        State before restart:
+        State after restart:
+        Recovery attempted:
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Add minimal logs, screenshots, or fixtures with private content, tokens, usernames, and local paths removed.
+      placeholder: Paste sanitized evidence or state “None available.”
+    validations:
+      required: true
+
+  - type: input
+    id: regression
+    attributes:
+      label: Last known good build
+      description: Provide the last known working commit/build or write “Unknown.”
+      placeholder: Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: authority
+    attributes:
+      label: Relevant requirement or invariant
+      description: Cite a requirement, architecture section, ADR, test, or prior issue if known. “Unknown; needs triage” is acceptable.
+      placeholder: Requirement ID / docs/domain-spec.md §... / ADR-... / #...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: public-report-check
+    attributes:
+      label: Public-report safety
+      options:
+        - label: This report contains no vulnerability details, private text, copyrighted corpus excerpts, secrets, databases, embeddings, or unredacted diagnostics.
+          required: true

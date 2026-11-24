@@ -1,0 +1,95 @@
+name: Godot 4.3 validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The current prototype declares 4.3 in project.godot. Updating this value is
+  # an explicit migration step; CI must never select a newer engine implicitly.
+  GODOT_VERSION: "4.3"
+  GODOT_CHANNEL: stable
+
+jobs:
+  validate:
+    name: Import and parse with Godot 4.3-stable
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          # The main scene references the retained WAV, so validation needs the
+          # real LFS object rather than its repository pointer.
+          lfs: true
+
+      - name: Confirm the project and CI engine versions agree
+        shell: bash
+        run: |
+          set -euo pipefail
+          declared_version="$(sed -nE 's/^config\/features=PackedStringArray\("([0-9]+\.[0-9]+)".*$/\1/p' project.godot)"
+          if [[ -z "$declared_version" ]]; then
+            echo "::error file=project.godot::Could not read the Godot feature version from config/features."
+            exit 1
+          fi
+          if [[ "$declared_version" != "$GODOT_VERSION" ]]; then
+            echo "::error file=project.godot::project.godot declares Godot $declared_version, but CI is intentionally pinned to $GODOT_VERSION. Update both as part of an approved migration."
+            exit 1
+          fi
+
+      - name: Download the official Godot release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="Godot_v${GODOT_VERSION}-${GODOT_CHANNEL}_linux.x86_64.zip"
+          binary="Godot_v${GODOT_VERSION}-${GODOT_CHANNEL}_linux.x86_64"
+          # Official editor binaries are published from Godot's godot-builds
+          # repository; godotengine/godot contains the engine source.
+          release_url="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-${GODOT_CHANNEL}"
+          install_dir="$RUNNER_TEMP/godot-${GODOT_VERSION}-${GODOT_CHANNEL}"
+
+          mkdir -p "$install_dir"
+          cd "$install_dir"
+          curl --fail --location --retry 3 --retry-all-errors --output "$archive" "$release_url/$archive"
+          curl --fail --location --retry 3 --retry-all-errors --output SHA512-SUMS.txt "$release_url/SHA512-SUMS.txt"
+          grep -F " $archive" SHA512-SUMS.txt > SHA512-CHECK.txt
+          if [[ ! -s SHA512-CHECK.txt ]]; then
+            echo "::error::The official checksum manifest did not contain $archive."
+            exit 1
+          fi
+          sha512sum --check SHA512-CHECK.txt
+          unzip -q "$archive"
+          chmod +x "$binary"
+          mv "$binary" godot
+          echo "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Show validator version
+        shell: bash
+        run: godot --version
+
+      - name: Import resources and parse the project
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/godot-import.log"
+          godot --headless --path "$GITHUB_WORKSPACE" --import 2>&1 | tee "$log"
+
+          if grep -E -q 'SCRIPT ERROR:|Parse Error:|Failed to load script' "$log"; then
+            echo "::error::Godot reported a script parse or load failure during import."
+            exit 1
+          fi
+
+          echo "Godot imported all resources and parsed the current project without changing its declared engine version."

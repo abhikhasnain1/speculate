@@ -1,0 +1,163 @@
+name: Architecture decision
+description: Propose, evaluate, and record a technical decision or a justified baseline replacement.
+title: "[DECISION] "
+labels:
+  - "type:decision"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to govern a consequential technical choice. Changes to an **APPROVED** decision require explicit owner approval. Changes to a **BASELINE** require evidence, an accepted ADR, migration and rollback planning, and updated verification.
+
+        Closing this issue does not itself alter the architecture. The accepted result must be committed under `docs/architecture-decisions/` and reflected in the canonical architecture where required.
+
+  - type: input
+    id: decision-title
+    attributes:
+      label: Decision title
+      description: Use a concise statement of the choice, not a component name alone.
+      placeholder: Adopt ... for ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: decision-class
+    attributes:
+      label: Decision class
+      options:
+        - New reversible implementation choice
+        - New baseline decision
+        - Replacement of an existing baseline
+        - Change to an approved technical decision (owner approval required)
+        - Product-facing decision (owner approval and documentation update required)
+    validations:
+      required: true
+
+  - type: textarea
+    id: authority
+    attributes:
+      label: Authority and affected records
+      description: Cite relevant requirements, architecture sections, ADRs, issues, contracts, and owner decisions.
+      placeholder: |
+        Product requirement:
+        Engine contract (docs/domain-spec.md):
+        Supersedes or amends ADR:
+        Related issues:
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and problem
+      description: Explain the forces, constraints, and concrete problem. Separate observed facts from preferences.
+      placeholder: We need to decide ... because ... under these constraints ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or blocker
+      description: Link measurements, spike results, compatibility findings, failure traces, or a concrete blocker. Baseline replacement requires evidence.
+      placeholder: |
+        Evidence source:
+        Reproduction:
+        Results and limitations:
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Include the status quo and explain why each option does or does not satisfy the constraints.
+      placeholder: |
+        1. Status quo — benefits, costs, evidence
+        2. Alternative — benefits, costs, evidence
+        3. Alternative — benefits, costs, evidence
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed decision
+      description: State the exact proposed rule, its scope, and any deliberately deferred behavior.
+      placeholder: Wisp will ... for ...; it will not ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequences and trade-offs
+      description: Include positive, negative, operational, maintenance, accessibility, performance, and reversibility consequences.
+      placeholder: |
+        Positive:
+        Negative:
+        Risks:
+        Reversibility:
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Contract, data, migration, packaging, and rollback plan
+      description: Explain compatibility ranges, schema/artifact changes, user-data migration, packaged-build impact, staged rollout, and rollback. Write “None” only with a reason.
+      placeholder: |
+        API/contracts:
+        Schema/artifacts:
+        Migration:
+        Packaging/releases:
+        Rollback:
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Security, privacy, provenance, and rights impact
+      description: Explain effects on the local trust boundary, content handling, logs, historical inspectability, source rights, and attribution.
+      placeholder: |
+        Security/privacy:
+        Provenance/history:
+        Rights/redistribution:
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Acceptance and validation plan
+      description: State tests and evidence required before the decision is accepted and the implementation considered complete.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: documentation
+    attributes:
+      label: Documentation updates
+      description: List the ADR filename and canonical documents, contracts, diagrams, runbooks, or notices to update.
+      placeholder: |
+        ADR: docs/architecture-decisions/NNNN-....md
+        Canonical documents:
+        Contracts/runbooks/notices:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: decision-acknowledgement
+    attributes:
+      label: Change-control acknowledgement
+      options:
+        - label: I have not treated current code or convenience as authority over the confirmed product and approved architecture.
+          required: true
+        - label: I have identified whether owner approval is required.
+          required: true
+        - label: If accepted, this decision will be committed as an ADR and linked to its implementation work.
+          required: true
