@@ -49,7 +49,7 @@ jobs:
 
     steps:
       - name: Check out repository and retained identity assets
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 1
@@ -58,7 +58,7 @@ jobs:
 
       - name: Set up Python 3.12.10
         id: python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12.10'
           architecture: x64
@@ -72,7 +72,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Candidate test dependency installation failed.' }
 
       - name: Set up Node 24
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
