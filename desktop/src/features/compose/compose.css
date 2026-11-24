@@ -1,0 +1,2048 @@
+/* Compose (S5). Layout is flex and grid only: nothing is positioned by hand except floating cards anchored to a word. */
+.cmp {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--sunken);
+}
+
+/* The Effects drawer is not modal: the editor makes room for it (its width, as the drawer's own) so no control sits under it. */
+.cmp[data-fx-open] {
+  margin-right: min(400px, 94vw);
+}
+/* What is left is narrow: the toolbar wraps onto a second row rather than push controls out of reach. */
+.cmp[data-fx-open] .cmp-bar {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.cmp[data-fx-open] .cmp-bar > .cmp-variant,
+.cmp[data-fx-open] .cmp-bar > .cmp-groupbtn {
+  flex-shrink: 0;
+}
+
+/* tabs */
+.cmp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 20px 0;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cmp-tab {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  max-width: 260px;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  border-bottom: 2px solid transparent;
+}
+.cmp-tab.is-on {
+  border-bottom-color: var(--accent);
+  background: var(--sheet);
+}
+.cmp-tab__btn {
+  min-height: 32px;
+  padding: 0 8px 0 12px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+.cmp-tab.is-on .cmp-tab__btn {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cmp-tab__btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* control bar */
+.cmp-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  min-width: 0;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--hairline);
+}
+.cmp-bar > * {
+  flex-shrink: 0;
+}
+.cmp-bar__spacer {
+  flex: 1 1 8px;
+  min-width: 0;
+}
+/* the controls on the left give way first, so the toolbar stays on one line */
+.cmp-bar > .cmp-variant {
+  flex: 0 1 180px;
+  min-width: 110px;
+}
+.cmp-bar > .cmp-groupbtn {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+}
+.cmp-bar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.cmp-bar__group + .cmp-bar__group,
+.cmp-bar__spacer + .cmp-bar__group {
+  padding-left: 8px;
+  margin-left: 2px;
+  border-left: 1px solid var(--hairline);
+}
+.cmp-bar__spacer + .cmp-bar__group {
+  border-left: 0;
+  padding-left: 0;
+  margin-left: 0;
+}
+.cmp-tool.sp-btn {
+  padding-inline: 8px;
+  gap: 6px;
+  color: var(--ink-2);
+}
+.cmp-tool.sp-btn:hover:not([aria-disabled='true']) {
+  color: var(--ink);
+}
+.cmp-tool.is-on.sp-btn {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.cmp-notice {
+  position: absolute;
+  inset: 8px 16px auto;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+}
+.cmp-notice > span {
+  flex: 1;
+  min-width: 0;
+}
+.cmp-hint {
+  position: absolute;
+  inset: auto 0 16px;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 6px 14px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+}
+.cmp-groupbtn .sp-btn__label {
+  min-width: 0;
+  overflow: hidden;
+}
+.cmp-bar > .cmp-groupbtn {
+  overflow: hidden;
+}
+.cmp-groupbtn__in > svg,
+.cmp-groupbtn__lock {
+  flex: none;
+}
+.cmp-bar > .sp-seg {
+  flex-shrink: 0;
+}
+.cmp-groupbtn__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmp-groupbtn__lock {
+  font-size: 12px;
+  color: var(--ink-2);
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sunken);
+}
+.cmp-format {
+  display: flex;
+  padding: 6px 20px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--hairline);
+}
+.cmp-format .sp-format {
+  flex: 1;
+  min-width: 0;
+}
+.cmp-focusbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 12px;
+}
+.cmp-loading {
+  display: grid;
+  gap: 16px;
+  padding: 32px;
+  max-width: 720px;
+}
+
+/* body: SplitView fills it */
+.cmp-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  position: relative;
+}
+.cmp-body > .sp-split {
+  flex: 1;
+}
+.cmp-body > .cmp-scroll {
+  flex: 1;
+}
+.cmp-scroll {
+  height: 100%;
+  min-width: 0;
+  overflow: auto;
+  padding: 28px 24px 80px;
+  overscroll-behavior: contain;
+}
+/* The sheet is a page of paper: the paper token, a fine edge, a soft shadow, and a height that holds when the text is short. */
+/*
+ * The stage holds the sheet and the cards anchored to its words. The sheet itself is laid out at its zoom (the `zoom`
+ * property set from ComposeScreen), never scaled as a picture, so its text is drawn sharp at every level. The free
+ * width sheet (older compositions) fills the room up to 70ch; a paper size fixes its width and its height.
+ */
+.cmp-stage {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+.cmp-sheet {
+  position: relative;
+  width: min(var(--cmp-view-w, 100%), calc(70ch + 144px));
+  min-height: max(520px, var(--cmp-view-h, 0px));
+  margin: 0 auto;
+  padding: 56px 72px 64px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  box-shadow:
+    var(--shadow-1),
+    0 10px 28px -12px rgb(28 26 23 / 14%);
+  box-sizing: border-box;
+}
+:root[data-theme='night'] .cmp-sheet {
+  box-shadow:
+    var(--shadow-1),
+    0 10px 28px -12px rgb(0 0 0 / 55%);
+}
+.cmp--focus .cmp-sheet {
+  box-shadow: none;
+  background: transparent;
+  border-color: transparent;
+  min-height: 0;
+}
+.cmp--focus .cmp-scroll {
+  padding-top: 8vh;
+}
+
+/* a paper size: its real width and height (96 px to the inch), with margins in proportion to the page */
+.cmp-sheet[data-paper] {
+  width: var(--cmp-paper-w);
+  min-height: var(--cmp-paper-h);
+  padding: calc(var(--cmp-paper-w) * 0.075) calc(var(--cmp-paper-w) * 0.09);
+}
+.cmp--focus .cmp-sheet[data-paper] {
+  min-height: 0;
+}
+
+/* the editor surface */
+.cmp-sheet.fx-scope {
+  word-spacing: normal;
+}
+.cmp-prose {
+  position: relative;
+  --cmp-font: var(--font-read);
+  --cmp-size: 18px;
+  --cmp-leading: 1.5;
+  --cmp-tracking: 0em;
+  --cmp-align: left;
+}
+.cmp-prose .ProseMirror {
+  outline: none;
+  min-height: 12em;
+  font-family: var(--cmp-font);
+  font-size: var(--cmp-size);
+  line-height: calc(var(--cmp-leading) + var(--fx-leading-bump));
+  letter-spacing: var(--cmp-tracking);
+  color: var(--cmp-color, var(--ink));
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-feature-settings: 'liga', 'kern';
+  /* Room for the words: see --fx-word-gap and --fx-leading-bump in effects.css (shared with every composition view) */
+  word-spacing: var(--fx-word-gap, 0.14em);
+}
+.cmp-prose .ProseMirror p {
+  /* paragraph spacing and first-line indent come from the Effects drawer's Text section (effects.text) */
+  margin: 0 0 var(--fx-para-gap, 0);
+  text-indent: var(--fx-indent, 0);
+  min-height: calc(var(--cmp-size) * (var(--cmp-leading) + var(--fx-leading-bump)));
+}
+/* A blank line (empty or whitespace only; the BlankParagraphs plugin marks it) is one line high with no spacing of its own: the same rule as .fx-para--blank in the zine frames. */
+.cmp-prose .ProseMirror p.cmp-para--blank {
+  margin-bottom: 0;
+  min-height: 1lh;
+  max-height: 1lh;
+}
+.cmp-prose[data-mode='swap'] .ProseMirror {
+  caret-color: transparent;
+}
+.cmp-prose[data-mark-style='strike_ghost'] .ProseMirror p {
+  line-height: calc(var(--cmp-leading) + var(--fx-ghost-room, 0) + var(--fx-leading-bump));
+}
+/* Focus shows only for keyboard focus, and only as a quiet ring around the sheet itself: no inner frame. */
+.cmp-prose .ProseMirror:focus,
+.cmp-prose .ProseMirror:focus-visible {
+  outline: none;
+}
+.cmp-sheet:has(.ProseMirror:focus-visible) {
+  box-shadow:
+    var(--shadow-1),
+    0 0 0 2px color-mix(in srgb, var(--focus) 55%, transparent);
+}
+.cmp-prose .ProseMirror ::selection {
+  background: var(--accent-soft);
+}
+.cmp-prose .ProseMirror mark {
+  border-radius: 2px;
+  padding: 0 0.08em;
+}
+/*
+ * Word states: none of them changes the layout (a decoration, never padding, border or outline).
+ *  - a changed word:  its effect (effects.css), nothing added on top;
+ *  - hover (swappable): a quiet underline, and only on a plain word;
+ *  - the current word: no decoration of its own. The bounding box is an effect (Block), never the selection.
+ *    For keyboard navigation only (the sheet has :focus-visible) a small pointer sits under the word. It is not a box,
+ *    a ring or an underline, so it cannot be mistaken for an effect.
+ */
+.cmp-word--hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.cmp-prose .ProseMirror:focus-visible .cmp-word--focus {
+  position: relative;
+}
+.cmp-prose .ProseMirror:focus-visible .cmp-word--focus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.34em;
+  width: 0;
+  height: 0;
+  margin-left: -0.3em;
+  border-left: 0.3em solid transparent;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0.38em solid var(--focus);
+  pointer-events: none;
+}
+.cmp-word--pending {
+  opacity: 0.5;
+  animation: cmp-pending 0.7s ease-in-out infinite alternate;
+}
+@keyframes cmp-pending {
+  to {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-word--pending {
+    animation: none;
+  }
+}
+:root[data-motion='reduced'] .cmp-word--pending {
+  animation: none;
+}
+
+/*
+ * The word panel: one row of candidates and icons, fixed to the window, under the current word's line (over it when
+ * there is no room) so it never covers the line. Its position is computed in WordPanel.
+ */
+.cmp-wp {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 4px 6px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.cmp-wp__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cmp-wp__bar[hidden] {
+  display: none;
+}
+.cmp-wp__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* what the word was and where the replacement came from: wraps to the row above, never truncated, never widens the panel */
+.cmp-wp__was {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 2px 6px 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.cmp-wp__was strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.cmp-wp[hidden] {
+  display: none;
+}
+.cmp-wp__sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 4px;
+  background: var(--hairline-strong);
+}
+.cmp-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.cmp-strip__cands {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.cmp-strip__side {
+  color: var(--ink-3);
+  font-size: 13px;
+}
+.cmp-strip__cur {
+  font-family: var(--font-read);
+  font-size: 16px;
+  color: var(--ink);
+}
+.cmp-strip__count {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* passages */
+.cmp-passages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 20px 16px;
+  overflow: auto;
+  background: var(--bg);
+  box-sizing: border-box;
+}
+.cmp-passages__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+/* A long query or model name shortens with an ellipsis (its full text is the tooltip) instead of widening the panel. */
+.cmp-passages__head .sp-badge {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* One column as wide as the panel: a long source title shortens, it never pushes the cards past the right edge. */
+.cmp-passages__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.cmp-card {
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 4px 14px 12px;
+}
+.cmp-card[data-expanded] {
+  border-color: var(--hairline-strong);
+  box-shadow: var(--shadow-1);
+}
+.cmp-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 0;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.cmp-card__head:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+.cmp-card__src {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cmp-card__rank {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.cmp-card__meta {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cmp-card__text {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 15px;
+  line-height: calc(1.55 + var(--fx-leading-bump));
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+.cmp-card__ctx {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-read);
+  font-size: 14px;
+  line-height: calc(1.5 + var(--fx-leading-bump));
+  color: var(--ink-2);
+}
+.cmp-card__ctx p {
+  margin: 0;
+}
+.cmp-card__cap {
+  margin: 0 0 2px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cmp-card__note {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* group selector */
+.cmp-groups {
+  width: min(380px, calc(100vw - 24px));
+}
+.cmp-groups__body {
+  display: grid;
+  gap: 10px;
+}
+.cmp-groups__explain {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.cmp-link {
+  padding: 0;
+  font: inherit;
+  color: var(--accent-text);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cmp-groups__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  overflow: auto;
+}
+.cmp-groups__item {
+  display: grid;
+  width: 100%;
+  gap: 2px;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.cmp-groups__item:hover,
+.cmp-groups__item[aria-pressed='true'] {
+  background: var(--hover);
+}
+.cmp-groups__item[aria-pressed='true'] .cmp-groups__name {
+  color: var(--accent-text);
+}
+.cmp-groups__name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.cmp-groups__meta {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* the foot: pages on the left, paper size and zoom on the right */
+.cmp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 16px;
+  background: var(--sheet);
+  border-top: 1px solid var(--hairline);
+}
+.cmp-foot > .cmp-pages {
+  flex: 1 1 410px;
+  border-top: 0;
+  background: none;
+}
+.cmp-view {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  /* room for the 3px focus ring of the zoom box at the bottom edge of the screen */
+  padding: 3px 0;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-view__paper {
+  min-width: 0;
+  max-width: 220px;
+}
+@media (max-width: 1199px) {
+  .cmp-view__paper {
+    max-width: 150px;
+  }
+}
+.cmp-view__sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 4px 6px;
+  background: var(--hairline-strong);
+}
+.cmp-view__orient[data-orientation='landscape'] svg {
+  transform: rotate(90deg);
+}
+.cmp-view__zoom {
+  box-sizing: border-box;
+  width: 58px;
+  height: 28px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+.cmp-view__zoom:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* page strip */
+.cmp-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 20px;
+  background: var(--sheet);
+  border-top: 1px solid var(--hairline);
+  min-width: 0;
+}
+.cmp-pages__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.cmp-pages__item {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.cmp-pages__page {
+  min-height: 28px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.cmp-pages__page[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--accent-soft);
+}
+.cmp-pages__page:focus-visible,
+.cmp-pages__break:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-pages__break {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: context-menu;
+}
+.cmp-pages__break::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--hairline-strong);
+}
+.cmp-pages__break:hover::before {
+  background: var(--accent);
+}
+
+/* history */
+.cmp-history__body {
+  display: grid;
+  /* One column as wide as the sheet: a long query or database name shortens, it never widens the sheet sideways. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.cmp-history__name {
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.cmp-history__bound {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.cmp-history__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cmp-history__pills .sp-badge {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cmp-history__cap,
+.cmp-history__when {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cmp-history__list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.cmp-history__row {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sunken);
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.cmp-history__row:disabled {
+  cursor: default;
+}
+.cmp-history__row[data-undone] .cmp-history__change {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+.cmp-history__row:not(:disabled):hover {
+  background: var(--hover);
+}
+.cmp-history__before {
+  color: var(--ink-2);
+}
+.cmp-history__pos {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.cmp-history__meta {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* effects drawer */
+.cmp-fx__body {
+  display: grid;
+  gap: 22px;
+}
+/* the Composition / Context tabs under the presets */
+.cmp-fxtabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  background: var(--sunken);
+  border-radius: var(--r-md);
+}
+.cmp-fxtabs__tab {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.cmp-fxtabs__tab:hover {
+  color: var(--ink);
+}
+.cmp-fxtabs__tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-fxtabs__tab.is-on {
+  color: var(--ink);
+  background: var(--sheet);
+  border-color: var(--hairline-strong);
+}
+.cmp-fxtabs__name {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cmp-fxtabs__hint {
+  font-size: 11px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmp-fx__tabpanel {
+  display: grid;
+  gap: 14px;
+}
+.cmp-fx__h {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cmp-fx__sub {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.cmp-fx section {
+  display: grid;
+  gap: 8px;
+}
+.cmp-fx__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cmp-fx__preset {
+  display: inline-flex;
+  align-items: center;
+}
+.cmp-fx__presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cmp-fx__preset {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+.cmp-fx__chip {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--sunken);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.cmp-fx__chipname {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cmp-fx__chipsample {
+  display: block;
+  font-family: var(--font-read);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.cmp-fx__chip.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cmp-fx__save {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.cmp-fx__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+.cmp-fx__input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-fx__styles {
+  display: grid;
+  gap: 6px;
+}
+.cmp-fx__style {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.cmp-fx__style.is-on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.cmp-fx__style:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-fx__stylename {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cmp-fx__preview {
+  display: block;
+  font-family: var(--font-read);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  position: relative;
+  padding-right: 34px;
+}
+.cmp-fx__preview .fx-scope {
+  /* margin numbers sit inside the card's right padding, never past its edge */
+  --fx-margin-x: 0px;
+}
+.cmp-fx__palettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.cmp-fx__palette {
+  display: grid;
+  gap: 3px;
+}
+.cmp-fx__palname {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.cmp-fx__swatches {
+  display: inline-flex;
+  gap: 4px;
+}
+.cmp-fx__sw {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%);
+  cursor: pointer;
+}
+.cmp-fx__sw.is-on {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.cmp-fx__sw:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Treat as */
+.cmp-pos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.cmp-pos__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--sunken);
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.cmp-pos__item[aria-checked='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.cmp-pos__code {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+/* narrow windows: the passages sit in a narrower split beside the text; the page gives up some of its margins */
+@media (max-width: 1199px) {
+  .cmp-scroll {
+    padding: 16px 12px 64px;
+  }
+  .cmp-sheet:not([data-paper]) {
+    padding: 36px 36px 44px;
+    min-height: max(420px, var(--cmp-view-h, 0px));
+  }
+}
+
+.cmp-new {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  max-width: 640px;
+}
+.cmp-new__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-new__list--col {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.cmp-groupbtn.sp-btn,
+.cmp-groupbtn {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmp-groupbtn__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ---- Compose start page ---- */
+.cmp-home {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+  padding: 24px;
+  max-width: 760px;
+  width: 100%;
+}
+/* A first run: the empty state sits in the middle of the page, as in every library space, not in the list's column. */
+.cmp-home[data-empty] {
+  max-width: none;
+  min-height: 60vh;
+  align-content: center;
+}
+.cmp-home__sec {
+  display: grid;
+  gap: 8px;
+}
+.cmp-home__tabs,
+.cmp-home__recent,
+.cmp-home__picklist {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-home__tabs {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+.cmp-home__tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.cmp-home__tabbtn,
+.cmp-home__row,
+.cmp-home__pickrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.cmp-home__tabbtn:hover,
+.cmp-home__row:hover,
+.cmp-home__pickrow:hover {
+  background: var(--hover);
+}
+.cmp-home__tabbtn {
+  flex: 1;
+}
+.cmp-home__tabname,
+.cmp-home__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 560;
+}
+.cmp-home__tabname {
+  flex: 1;
+  min-width: 0;
+}
+.cmp-home__main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.cmp-home__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmp-home__pick {
+  display: grid;
+  gap: 10px;
+}
+.cmp-home__picklist {
+  /* One column that may shrink to the dialog: a long title or author truncates, it never makes the list scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 320px;
+  overflow-y: auto;
+}
+.cmp-home__pickrow {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.cmp-home__pickrow > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tight bars drop the "locked" word from the group button (the pin says it, and the tooltip and screen readers keep it). */
+.cmp-bar[data-tight] .cmp-groupbtn__lock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+
+/* Effects drawer: collapsible sections and numeric fields */
+.cmp-fxs {
+  border-top: 1px solid var(--hairline);
+  padding-top: 6px;
+}
+.cmp-fxs__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-fxs__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  text-align: left;
+}
+.cmp-fxs__toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-fxs__title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.cmp-fxs__summary {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmp-fxs__body {
+  display: grid;
+  gap: 10px;
+  padding: 6px 0 10px;
+}
+.cmp-fxs__body[hidden] {
+  display: none;
+}
+/* the controls of a section the host does not draw: shown, but off */
+.cmp-fxs__inert {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  opacity: 0.45;
+}
+.cmp-fx__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.cmp-fxf {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.cmp-fxf.is-disabled {
+  opacity: 0.5;
+}
+.cmp-fxf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.cmp-fxf__label {
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.cmp-fxf__num {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.cmp-fxf__special {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.cmp-fxf__input {
+  width: 58px;
+  min-height: 26px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+.cmp-fxf__input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.cmp-fxf__unit {
+  min-width: 16px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.cmp-fxf--select {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* focus mode: the side pane stays mounted (so the sheet is never remounted) but is collapsed and out of reach */
+.cmp-split--focus .sp-split__handle {
+  display: none;
+}
+.cmp-split--focus .sp-split__panel[data-panel-id='side'],
+.cmp-split--focus [data-panel][id='side'] {
+  visibility: hidden;
+}
+
+/* focus mode: the source passage card inside the word panel (no passages pane is on screen) */
+.cmp-wp__card {
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(340px, 42vh);
+  margin: 4px 0 2px;
+  overflow-y: auto;
+  border-top: 1px solid var(--hairline);
+}
+
+/*
+ * Language tools in the word panel (2D). A line under the candidate strip; the rest opens from its chevron. The panel's
+ * width is the strip's: nothing here widens it (the same trick as the "Was" line).
+ */
+.cmp-lang {
+  width: 0;
+  min-width: 100%;
+  display: grid;
+  border-top: 1px solid var(--hairline);
+  margin-top: 2px;
+}
+.cmp-lang__line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 6px;
+}
+.cmp-lang__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.cmp-lang__quiet,
+.cmp-lang__made {
+  color: var(--ink-3);
+}
+.cmp-lang__lemma {
+  padding: 0 3px;
+  margin: 0 -1px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 0.2em;
+  transition: background var(--dur-fast) var(--ease);
+}
+.cmp-lang__lemma:hover {
+  background: var(--hover);
+}
+.cmp-lang__lemma[aria-pressed='true'] {
+  background: var(--accent-soft);
+  text-decoration-color: var(--accent-text);
+}
+.cmp-lang__lemma:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+/* closed: no height and out of the tab order (inert); open: grows to its content. */
+.cmp-lang__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur) var(--ease),
+    opacity var(--dur-fast) var(--ease),
+    visibility 0s linear var(--dur);
+}
+.cmp-lang[data-open] .cmp-lang__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.cmp-lang__inner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 6px;
+  padding: 0 6px;
+}
+.cmp-lang[data-open] .cmp-lang__inner {
+  padding: 4px 6px 6px;
+}
+.cmp-lang__role,
+.cmp-lang__note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.cmp-lang__cap {
+  font-weight: 600;
+  color: var(--ink-3);
+  margin-right: 2px;
+}
+.cmp-forms {
+  display: grid;
+  gap: 4px;
+}
+.cmp-forms__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-form {
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--sheet);
+  font-family: var(--font-read);
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+.cmp-form:hover:not(:disabled) {
+  background: var(--hover);
+}
+.cmp-form:active:not(:disabled) {
+  background: var(--pressed);
+}
+.cmp-form:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+/* a form the passages lack: a lighter shade and a dashed edge, never only a colour */
+.cmp-form[data-in-sources='false'] {
+  color: var(--ink-3);
+  border-style: dashed;
+  background: transparent;
+}
+.cmp-form[data-rules] {
+  font-style: italic;
+}
+.cmp-form[data-current] {
+  background: var(--accent-soft);
+  border-color: var(--accent-text);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: default;
+}
+.cmp-forms__key {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.cmp-lang__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+.cmp-lang__keep {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-lang__more,
+  .cmp-lang__lemma,
+  .cmp-form {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .cmp-lang__more,
+:root[data-motion='reduced'] .cmp-lang__lemma,
+:root[data-motion='reduced'] .cmp-form {
+  transition: none;
+}
+
+/* the ranked candidate list: a popover from the word panel */
+.cmp-cl-pop {
+  width: min(360px, calc(100vw - 24px));
+  max-width: none;
+  padding: 8px;
+}
+.cmp-cl {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cmp-cl__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+.cmp-cl__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.cmp-cl__count {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.cmp-cl__list {
+  max-height: min(280px, 40vh);
+  margin: 0;
+  padding: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--sunken);
+}
+.cmp-cl__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+.cmp-cl__item[data-active] {
+  background: var(--accent-soft);
+}
+.cmp-cl__item[data-generated] .cmp-cl__word,
+.cmp-cl__item[data-fit='false'] .cmp-cl__word {
+  color: var(--ink-3);
+}
+.cmp-cl__word {
+  font-family: var(--font-read);
+  font-size: 15px;
+  color: var(--ink);
+}
+.cmp-cl__lemma {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.cmp-cl__meta {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.cmp-cl__empty,
+.cmp-cl__foot {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-cl__item {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .cmp-cl__item {
+  transition: none;
+}
+
+/* the structure line at the top of the passages panel, where its matches are lit */
+.cmp-struct {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+/* in the passages panel, under its badges: a quiet line, not a card */
+.cmp-passages > .cmp-struct {
+  padding: 2px 2px 0;
+}
+.cmp-struct__cap {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+/* theme steering and the drift meter (R11 3C): a quiet "Theme" panel from the bar, a line in the word panel, a bar in the list */
+.cmp-th-pop {
+  width: min(380px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(var(--radix-popover-content-available-height, 90vh), 640px);
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cmp-th {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.cmp-th__choose,
+.cmp-th__phrases {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.cmp-th__cap {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.cmp-th__select {
+  width: 100%;
+}
+.cmp-th__note,
+.cmp-th__meta,
+.cmp-th__foot,
+.cmp-th__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.cmp-th__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cmp-th__row .cmp-th__hint {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cmp-th__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 72px;
+  padding: 6px 10px;
+  resize: vertical;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+}
+.cmp-th__input:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 35%, transparent);
+}
+.cmp-th__meter {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+}
+.cmp-th__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.cmp-th__head strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cmp-th__why {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  color: var(--ink-3);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  cursor: help;
+}
+.cmp-th__why:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* the plain bar: the grey band is what random swaps of the same size do, the tick is this version */
+.cmp-th__bar {
+  position: relative;
+  height: 14px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  border: 1px solid var(--hairline);
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.cmp-th__bar--empty {
+  opacity: 0.6;
+}
+.cmp-th__bar[data-stale] {
+  opacity: 0.55;
+}
+.cmp-th__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--hairline-strong);
+  border-radius: 2px;
+}
+.cmp-th__zero {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--ink-3);
+}
+.cmp-th__mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ink-2);
+  border-radius: 2px;
+  transition: left var(--dur-fast) var(--ease);
+}
+.cmp-th__bar[data-outside] .cmp-th__mark {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-ink);
+}
+.cmp-th__says {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.cmp-th__meter[data-tone='flat'] .cmp-th__says,
+.cmp-th__meter[data-tone='none'] .cmp-th__says {
+  color: var(--ink-2);
+}
+.cmp-th__movers {
+  display: grid;
+  gap: 2px;
+}
+.cmp-th__movers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-th__movers li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+.cmp-th__swap {
+  font-family: var(--font-read);
+  font-size: 15px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.cmp-th__units {
+  flex: none;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+/* a word's fit with the theme in the ranked list: a small quiet bar */
+.cmp-cl__fit {
+  flex: none;
+  align-self: center;
+  width: 28px;
+  height: 4px;
+  overflow: hidden;
+  background: var(--hairline-strong);
+  border-radius: 2px;
+}
+.cmp-cl__fit > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.cmp-cl__foot--steer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* in the word panel: one quiet line says steering is on, with its off */
+.cmp-wp__steer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 0 6px 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.cmp-wp__steer strong {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-th__bar,
+  .cmp-th__mark {
+    transition: none;
+  }
+}
+:root[data-motion='reduced'] .cmp-th__bar,
+:root[data-motion='reduced'] .cmp-th__mark {
+  transition: none;
+}
+
+/*
+ * The phrase menu (right-click on a selected stretch): the part-of-speech structure word by word, how many similar
+ * structures the passages hold, and steps through them. Fixed to the window under the selection (over it when there is
+ * no room), like the word panel. Placement is computed in PhrasePanel.
+ */
+.cmp-pp {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 16px));
+  padding: 6px 8px;
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+.cmp-pp[hidden] {
+  display: none;
+}
+.cmp-pp__words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cmp-pp__word {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+}
+.cmp-pp__text {
+  font-size: 13px;
+  color: var(--ink);
+}
+.cmp-pp__tag {
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.cmp-pp__sum {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.cmp-pp__row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cmp-pp__count {
+  min-width: 4.5em;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.cmp-pp__sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 4px;
+  background: var(--hairline-strong);
+}
+.cmp-pp__was {
+  width: 0;
+  min-width: 100%;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* A steered swap that is taking a while: the same quiet "working" look the candidate list has. */
+.cmp-steer-busy {
+  position: absolute;
+  inset: auto 0 16px;
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-2);
+  pointer-events: none;
+}

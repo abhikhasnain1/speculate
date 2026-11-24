@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wisp.invalid/contracts/desktop-launch.schema.json",
+  "title": "Wisp private per-launch handshake",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["frontend_version", "engine_version", "protocol_version", "build_id", "schema_versions", "instance_nonce", "pid", "parent_pid", "port", "token", "state"],
+  "properties": {
+    "frontend_version": {"const": "0.2.0-candidate.1"},
+    "engine_version": {"const": "0.2.0-candidate.1"},
+    "protocol_version": {"const": "1.0"},
+    "build_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,100}$"},
+    "instance_nonce": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "token": {"type": "string", "pattern": "^[a-f0-9]{64}$", "writeOnly": true, "description": "Private credential; never log, include in a command line, or copy into a build manifest."},
+    "pid": {"type": "integer", "minimum": 1},
+    "parent_pid": {"type": "integer", "minimum": 1},
+    "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+    "state": {"const": "BOOTSTRAP"},
+    "schema_versions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["workspace", "library", "retrievals", "candidate"],
+      "properties": {"workspace": {"const": 3}, "library": {"const": 2}, "retrievals": {"const": 1}, "candidate": {"const": 1}}
+    }
+  }
+}

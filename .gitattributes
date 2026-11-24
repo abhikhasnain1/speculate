@@ -1,0 +1,37 @@
+# Normalize source and documentation.
+* text=auto eol=lf
+
+*.cfg text eol=lf
+*.py text eol=lf
+*.spec text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.svg text eol=lf
+
+# Native Windows command scripts retain Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary runtime assets remain ordinary Git blobs unless explicitly placed in
+# Git LFS below. The current images/fonts/PDFs are individually small.
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.ico -text
+*.ttf -text
+*.otf -text
+*.pdf -text
+
+# Git LFS is intentionally narrow: the two interface sounds (desktop/assets/sounds)
+# are the only current large runtime assets. Future non-mergeable design source files also use LFS.
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.kra filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.afdesign filter=lfs diff=lfs merge=lfs -text

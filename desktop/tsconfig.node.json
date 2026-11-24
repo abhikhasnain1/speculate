@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "vite.config.ts",
+    "vite.electron.config.ts",
+    "vite.preload.config.ts",
+    "playwright.config.ts",
+    "tests/e2e",
+    "eslint.config.js",
+    "scripts",
+    "src/lib/platform.ts"
+  ]
+}

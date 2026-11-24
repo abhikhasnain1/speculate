@@ -1,0 +1,20 @@
+/*
+ * Compose start page, open-tab cards. A title gets the room the card has: cards are wide enough for a real title, the
+ * title wraps to two lines instead of being cut at the first, and "Resume" yields to it. (These override the first
+ * rules in compose.css; the selectors are one class more specific so the order of the files does not matter.)
+ */
+.cmp-home .cmp-home__tabs {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.cmp-home .cmp-home__tabname {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.cmp-home .cmp-home__tabbtn > .t-meta {
+  flex: none;
+}

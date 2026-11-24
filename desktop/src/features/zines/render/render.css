@@ -1,0 +1,228 @@
+/* Page renderer. Everything is in mm or `--u` (1 % of the page width) so a page prints at any size. */
+.zp {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  contain: layout paint;
+  box-sizing: border-box;
+  color: #111;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.zp__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.zf {
+  position: absolute;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+}
+.zf-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.zf-flow {
+  width: 100%;
+  flex: none;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-kerning: normal;
+}
+/* Composition and Context text is set as Compose sets it: no hyphenation, ligatures and kerning on. */
+.zf-flow.zf-composition,
+.zf-flow.zf-contextof {
+  hyphens: manual;
+  font-feature-settings: 'liga', 'kern';
+}
+/* the Notes citation list under a composition, in the frame's own type */
+.zf-flow .fx-notes {
+  font-family: inherit;
+  font-size: 0.72em;
+  color: inherit;
+  border-top-color: currentColor;
+  opacity: 0.85;
+}
+.zf-flow .zf-p {
+  margin: 0;
+  min-height: 1em;
+}
+.zf-flow .zf-p + .zf-p {
+  margin-top: 0.35em;
+}
+.zf-title {
+  font-weight: 700;
+  margin-bottom: 0.6em;
+}
+.zf-byline {
+  margin-bottom: 0.4em;
+  font-size: 0.8em;
+  font-style: italic;
+  opacity: 0.75;
+}
+.zf-title + .zf-byline {
+  margin-top: -0.3em;
+}
+.zf-poem {
+  white-space: pre-wrap;
+}
+.zf-replaced {
+  margin-top: 0.8em;
+  font-size: 0.7em;
+  opacity: 0.75;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+}
+.zf-passage {
+  margin-bottom: 0.9em;
+}
+.zf-passage__meta {
+  font-size: 0.7em;
+  opacity: 0.7;
+  margin-top: 0.2em;
+}
+.zf-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 0.3mm dashed rgb(120 113 108 / 70%);
+  color: #78716c;
+  font:
+    500 2.6mm/1.2 'Inter',
+    system-ui,
+    sans-serif;
+  text-align: center;
+  padding: 1mm;
+  box-sizing: border-box;
+}
+.zf-image {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+}
+.zf-image__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.zf-img {
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.zf-shape,
+.zf-line {
+  position: absolute;
+  box-sizing: border-box;
+}
+.zf-shape {
+  inset: 0;
+}
+.zr {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  flex: none;
+}
+.zr__layer {
+  position: absolute;
+  inset: 0;
+}
+.zr__grain {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.zf-overflow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  min-width: calc(var(--u) * 4);
+  height: calc(var(--u) * 4);
+  display: grid;
+  place-items: center;
+  background: #dc2626;
+  color: #fff;
+  font:
+    700 calc(var(--u) * 3) / 1 'Inter',
+    system-ui,
+    sans-serif;
+  border-radius: calc(var(--u) * 1) 0 0 0;
+  pointer-events: none;
+}
+.zf-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2mm;
+}
+.zf-missing__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1mm;
+}
+.zf-missing__btn {
+  font: inherit;
+  color: #111;
+  background: #fff;
+  border: 0.25mm solid rgb(120 113 108 / 80%);
+  border-radius: 1mm;
+  padding: 0.4mm 2mm;
+  cursor: pointer;
+}
+
+/* Drawn plate by plate (the riso preview, the separations): the word inside a highlight keeps the colour of its own
+   plate. The contrast ink a highlight picks would print on every plate. */
+.zp[data-layer-kind] .fx-mark,
+.zp[data-layer-kind] .fx-pass {
+  --fx-ink: currentcolor !important;
+  --fx-pink: currentcolor !important;
+}
+
+/*
+ * Room for margin citation numbers and marginal ticks (R12 D4). Compose draws them outside the text, in the page
+ * margin; a frame keeps a strip of its own inside its box (padding on .zf-roomy, set in marginRoom.ts), and the
+ * widgets sit in that strip: --fx-margin-x is 0, so they hug the flow's own edge. Their sizes follow the frame's
+ * text, not fixed px, so a small frame is not crowded by a large number. --fx-px is em-based (it is resolved where it is
+ * used, and a folded label has font-size 0), so it is read once, at the scope, as the registered length --zf-px.
+ */
+@property --zf-px {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+.zf-roomy .fx-scope {
+  --fx-margin-x: 0px;
+  --zf-px: var(--fx-px);
+}
+.zf-roomy .fx-margin {
+  width: calc(28 * var(--zf-px));
+  font-size: calc(12 * var(--zf-px));
+  text-align: right;
+}
+.zf-roomy .fx-margin[data-merge='lead'] {
+  font-size: 0;
+  margin-right: calc(10 * var(--zf-px));
+}
+.zf-roomy .fx-margin[data-merge='lead']::after {
+  font-size: calc(12 * var(--zf-px));
+}
+.zf-roomy .fx-margin[data-merge='lead'][data-long]::after {
+  font-size: calc(10 * var(--zf-px));
+}
+.zf-roomy .fx-tick {
+  width: calc(14 * var(--zf-px));
+}

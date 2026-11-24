@@ -1,0 +1,107 @@
+/* Project export and import dialogs. Every class here starts with sp-archive. */
+.sp-archive {
+  display: grid;
+  gap: 16px;
+}
+.sp-archive__block {
+  display: grid;
+  gap: 6px;
+}
+.sp-archive__block > h3 {
+  margin: 0;
+}
+.sp-archive__name {
+  margin: 0;
+}
+.sp-archive__copyright {
+  margin: 0;
+}
+.sp-archive__note {
+  margin: 0;
+  color: var(--ink-2);
+}
+.sp-archive__error {
+  margin: 0;
+  color: var(--danger-fg);
+}
+.sp-archive__banner {
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.sp-archive__banner p {
+  margin: 0;
+}
+.sp-archive__banner--danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.sp-archive__rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+}
+.sp-archive__row {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+}
+.sp-archive__row + .sp-archive__row {
+  border-top: 1px solid var(--hairline);
+}
+.sp-archive__kind {
+  font-weight: 560;
+}
+.sp-archive__rownote {
+  grid-column: 2;
+}
+.sp-archive__model {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.sp-archive__model p {
+  margin: 0;
+}
+.sp-archive__details summary {
+  cursor: pointer;
+  color: var(--ink-2);
+}
+.sp-archive__details summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.sp-archive__items {
+  display: grid;
+  gap: 4px;
+  max-height: 200px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.sp-archive__progress {
+  display: grid;
+  gap: 6px;
+}
+.sp-archive__progress p {
+  margin: 0;
+}
+.sp-archive__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+.sp-archive__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--dur) var(--ease);
+}

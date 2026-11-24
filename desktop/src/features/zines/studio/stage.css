@@ -1,0 +1,243 @@
+/* The stage: the page turn, the previous/next arrows, the link between a composition and its context, and the outline of
+   a text box that is selected, being edited or still empty. Classes here are namespaced zt- (turn), zsn- (spread
+   navigation), zl- (link) and zb- (box), so nothing collides with studio.css. */
+
+/* ---- the page turn ------------------------------------------------------------------------------------------------ */
+.zt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.zt__under,
+.zt__leaf,
+.zt__castbox {
+  position: absolute;
+  top: 0;
+}
+.zt__under {
+  overflow: hidden;
+  background: #fff;
+}
+.zt__under .zp {
+  position: absolute;
+  inset: 0;
+}
+.zt__void {
+  position: absolute;
+  inset: 0;
+  background: var(--sunken);
+}
+.zt__castbox {
+  inset: 0;
+  overflow: hidden;
+}
+.zt__cast {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(to right, transparent, rgb(0 0 0 / 38%) 55%, transparent);
+  filter: blur(0.6mm);
+}
+.zt__leaf {
+  transform-style: preserve-3d;
+}
+.zt__strip {
+  position: absolute;
+  top: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.zt__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #fff;
+}
+.zt__face--back {
+  transform: rotateY(180deg);
+}
+.zt__page {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.zt__page .zp {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.zt__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+/* the dark crease where the two pages meet, under the leaf */
+.zt__spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3mm;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, transparent, rgb(0 0 0 / 14%) 50%, transparent);
+}
+/* nothing on the pages answers the pointer while they turn: frames are not editable mid-turn */
+.studio-desk.is-turning .studio-page,
+.studio-desk.is-turning .studio-spacer {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .zt {
+    display: none;
+  }
+}
+:root[data-motion='reduced'] .zt {
+  display: none;
+}
+
+/* ---- previous / next pages ---------------------------------------------------------------------------------------- */
+.zsn-btn {
+  position: absolute;
+  z-index: 21;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    opacity 120ms;
+}
+.zsn-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+.zsn-btn:active:not(:disabled) {
+  background: var(--pressed);
+}
+.zsn-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.zsn-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  box-shadow: none;
+}
+.zsn-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.zsn-pos {
+  position: absolute;
+  z-index: 21;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 220px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--sheet);
+  color: var(--ink-2);
+  box-shadow: var(--shadow-1);
+  font:
+    600 12px/1.2 'Inter',
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- the link between a composition and its Context -------------------------------------------------------------- */
+.studio-desk .zf[data-link='primary'],
+.studio-desk .zf[data-link='linked'] {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 2px;
+}
+.studio-desk .zf[data-link='linked']::before {
+  content: attr(data-link-label);
+  position: absolute;
+  left: 0;
+  top: -4.2mm;
+  z-index: 6;
+  padding: 0 1mm;
+  border-radius: 0.8mm;
+  border: 0.15mm solid var(--hairline-strong);
+  /* a quiet tag in the standard ink: the chip is the app's sheet colour so the ink reads on paper in either theme */
+  background: var(--sheet);
+  color: var(--ink);
+  font:
+    500 1.9mm/3mm 'Inter',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* Selecting a frame paints nothing on the words: they keep their own effects. Only pointing at a number marks the same
+   number in the other frame, with a thin ink outline (never a fill). */
+.studio-desk .zf [data-link-hot] {
+  outline: 0.25mm solid var(--ink);
+  outline-offset: 0.2mm;
+  border-radius: 0.5mm;
+}
+
+/* ---- text boxes ------------------------------------------------------------------------------------------------- */
+/* an empty text box has nothing to draw, so it shows where it is (never printed: only the studio sets data-blank) */
+.studio-desk .zf[data-blank='true'] {
+  outline: 1px dashed var(--ink-3);
+  outline-offset: -1px;
+}
+.studio-desk .zf[data-blank='true']::after {
+  content: 'Double-click to type';
+  position: absolute;
+  left: 1.2mm;
+  top: 0.8mm;
+  font:
+    500 2.6mm/1.2 'Inter',
+    system-ui,
+    sans-serif;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+/* while editing, the outline stays: you are still inside the selected box */
+.studio-desk .zf[data-editing='true'] {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 0;
+}
+
+/* ---- dragging across the spread ---------------------------------------------------------------------------------- */
+/* While frames are dragged, the page they come from stops clipping them and sits above its neighbour, so they are
+   drawn whole over both pages. The page they would land on (the one under their middle) is outlined. Print and export
+   are drawn elsewhere and still clip to each page. */
+.studio-world.is-crossing .studio-page.is-source {
+  z-index: 6;
+}
+.studio-world.is-crossing .studio-page.is-source .zp {
+  overflow: visible;
+  contain: none;
+}
+.studio-page[data-drop='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+/* Alt held during a drag: a copy is being made. */
+.studio-desk.is-copying,
+.studio-desk.is-copying * {
+  cursor: copy !important;
+}

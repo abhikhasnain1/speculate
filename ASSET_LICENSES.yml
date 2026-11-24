@@ -1,0 +1,214 @@
+version: 1
+
+# Status vocabulary is fixed for CI:
+# verified, review-required, replace, remove, generated, original.
+# A verified license does not imply that every local file has been compared
+# byte-for-byte with the publisher's original archive.
+
+assets:
+  - path: "desktop/assets/fonts/*.woff2"
+    path_kind: glob
+    status: verified
+    source: "https://raw.githubusercontent.com/google/fonts/main/ofl/ (newsreader, fraunces, jetbrainsmono), downloaded 2026-11-16; Inter variable TTFs from the google/fonts ofl/inter directory (also kept as engine/wisp_slice/resources/fonts/inter). TTF sha256 recorded when they were added."
+    author: "The Newsreader Project Authors (Production Type); The Fraunces Project Authors (Undercase Type); The JetBrains Mono Project Authors; The Inter Project Authors"
+    license: "OFL-1.1"
+    usage: "Local @font-face files for the Electron desktop UI: Inter (UI), Newsreader (reading), Fraunces (display), JetBrains Mono (mono option). Embedded by Chromium when printing."
+    modifications: "Container conversion only: variable TTF to WOFF2 with fontTools (brotli); glyph data and axes unchanged."
+    redistribution: "May be bundled with the application under OFL-1.1 with the supplied notices; fonts must not be sold by themselves."
+    evidence: "desktop/assets/fonts/OFL-*.txt"
+    attribution_required: true
+
+  - path: "desktop/assets/fonts/OFL-*.txt"
+    path_kind: glob
+    status: verified
+    source: "Unmodified OFL notices from the google/fonts directories of each family (Inter from the google/fonts ofl/inter directory)."
+    author: "The font project authors named in each notice; SIL International"
+    license: "OFL-1.1"
+    usage: "Complete copyright and licence notices distributed with the bundled fonts."
+    modifications: "None."
+    redistribution: "Retain these notices with bundled fonts."
+    attribution_required: true
+
+  - path: "desktop/assets/sounds/{ambient,interact}.wav"
+    path_kind: grouped-glob
+    status: original
+    source: "Deterministic project-authored synthesis, 2026-10-27; no recordings, samples or generative audio models."
+    author: "Speculate project contributors"
+    license: "Project-authored original audio; the repository does not yet declare a project-wide distribution license."
+    usage: "A 16-second ambient loop using 55/82.5/110/165 Hz tones and a 160-millisecond 660/990 Hz interaction sound."
+    modifications: "Synthesized directly for the application; no external derivative source."
+    redistribution: "Subject to the project's eventual distribution license; no third-party sample license dependency."
+    attribution_required: false
+
+  - path: "packaging/windows/notices/PYPDFIUM2_BSD_3_CLAUSE.txt"
+    status: verified
+    source: "https://raw.githubusercontent.com/pypdfium2-team/pypdfium2/5.14.0/LICENSES/BSD-3-Clause.txt"
+    author: "pypdfium2 contributors"
+    license: "BSD-3-Clause"
+    usage: "Unmodified upstream wrapper license; retained copyright declarations are in PYPDFIUM2_ATTRIBUTION.txt. PDFium third-party notices are copied from the pinned installed wheel."
+    sha256: "a6d11f0694c0137e9b02924b9d33a159f6c72f220fa4655bb2e1ea3654377d39"
+    attribution_required: true
+
+  - path: "packaging/windows/notices/PYPDFIUM2_ATTRIBUTION.txt"
+    status: original
+    source: "pypdfium2 5.14.0 installed source SPDX headers and upstream licensing metadata"
+    author: "Speculate project contributors; quoted declarations identify geisserml"
+    license: "Project-authored attribution compilation; upstream declarations retain their original licensing"
+    usage: "Carries the wrapper copyright declarations and locates bundled PDFium dependency notices."
+    attribution_required: true
+
+  - path: "packaging/windows/constraints.txt"
+    status: original
+    source: "Validated build environment"
+    author: "Speculate project contributors"
+    license: "Project-authored dependency configuration; individual packages retain their own licenses"
+    usage: "Version constraints for reproducing the application, test and packaging environment."
+    attribution_required: false
+
+  - path: "packaging/windows/START_HERE.txt"
+    status: original
+    source: "Windows package documentation"
+    author: "Speculate project contributors"
+    license: "Project-authored documentation; follows the project's distribution policy"
+    usage: "Concise local launch and workspace instructions for the Windows package."
+    attribution_required: false
+
+  - path: "desktop/assets/icons/*.svg"
+    path_kind: glob
+    status: original
+    source: "Project-authored (24 px grid, 1.75 stroke, currentColor); recentred by desktop/scripts/icons."
+    author: "Speculate project contributors"
+    license: "Project-authored original artwork; the repository does not yet declare a project-wide distribution license."
+    usage: "Interface icons for the Electron desktop app."
+    modifications: "None."
+    redistribution: "Subject to the project's eventual distribution license; no third-party icon set is included."
+    attribution_required: false
+
+  - path: "engine/wisp_slice/resources/fonts/inter/*"
+    path_kind: glob
+    status: verified
+    source: "https://github.com/google/fonts (ofl/inter), downloaded 2026-11-16 for the Figma redesign"
+    author: "The Inter Project Authors"
+    license: "OFL-1.1"
+    usage: "Inter variable TTFs that the engine instances in memory (fontTools) to draw reader-zine and riso-plate PDFs; the OFL notice travels with them."
+    modifications: "None; the variable TTFs are unchanged (the desktop UI uses woff2 conversions of the same files)."
+    redistribution: "May be bundled with the application under OFL-1.1 with the supplied notice; fonts must not be sold by themselves."
+    evidence: "engine/wisp_slice/resources/fonts/inter/OFL-Inter.txt"
+    attribution_required: true
+
+  - path: "engine/wisp_slice/resources/fonts/DejaVuSansMono.ttf"
+    status: verified
+    source: "https://github.com/matplotlib/matplotlib/tree/main/lib/matplotlib/mpl-data/fonts/ttf"
+    author: "Bitstream, DejaVu contributors; Arev additions by Tavmjong Bah"
+    license: "Bitstream Vera / DejaVu font license"
+    usage: "Unmodified monospaced font for the Python print renderer only; the desktop UI fonts are separate. Font subset is embedded in PDF exports with bundled notices."
+    evidence: "engine/wisp_slice/resources/fonts/LICENSE_DEJAVU"
+    sha256: "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+    attribution_required: true
+
+  # ---- Packaging tools (build-time downloads; not part of the app's own sources) ----
+  - path: "%LOCALAPPDATA%/electron-builder/Cache (nsis-3.0.4.1, nsis-resources-3.4.1, 7zip-win-x64, icons-bundle)"
+    path_kind: descriptive-group
+    status: verified
+    source: "https://github.com/electron-userland/electron-builder-binaries/releases (fetched by electron-builder 26.18.0 on 2026-11-16)"
+    author: "electron-builder contributors; NSIS (Nullsoft Scriptable Install System); 7-Zip (Igor Pavlov)"
+    license: "MIT (electron-builder-binaries); zlib/libpng and bzip2/LZMA terms (NSIS); LGPL-2.1 and BSD (7-Zip)"
+    usage: "Build-time only: creates the zip and NSIS installer. The NSIS stub is embedded in the installer; no GPL code is linked into the app."
+    modifications: "None"
+    redistribution: "Build tools are not redistributed; the generated installer contains only the NSIS runtime stub, which NSIS's licence permits."
+    public_release: "allowed"
+
+  - path: "desktop/build/icon.png"
+    status: original
+    source: "Speculate window and installer icon, project-authored"
+    author: "Speculate project contributors"
+    license: "Project-authored"
+    usage: "Speculate.exe and installer icon."
+
+  # ---- Observe similarity update (2026-11-19): engine Python packages, approved ----
+  - path: "Speculate-builds/venv-build (umap-learn 0.6.0, pynndescent 0.7.0, numba 0.68.1, llvmlite 0.50.0, scipy 1.16.3, scikit-learn 1.8.0, joblib 1.5.3, threadpoolctl 3.6.0)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheels pinned in packaging/windows/constraints.txt, installed 2026-11-19 into the isolated build venv (no system site-packages)"
+    author: "The UMAP, PyNNDescent, Numba, llvmlite, SciPy, scikit-learn, joblib and threadpoolctl developers; the LLVM Project; the OpenBLAS Project"
+    license: "BSD-2-Clause / BSD-3-Clause; llvmlite: BSD-2-Clause AND Apache-2.0 WITH LLVM-exception; SciPy's bundled GCC runtime: GPL-3.0-or-later WITH GCC-exception-3.1 (both exception variants approved 2026-11-19)"
+    usage: "Frozen into the engine for the Observe similarity layout (UMAP), regions and neighbour graphs."
+    modifications: "None"
+    redistribution: "Licence texts ship in resources/notices.json (Python distributions plus packaging/windows/notices/OPENBLAS_GCC_RUNTIME.txt)."
+    public_release: "allowed"
+
+  - path: "packaging/windows/notices/OPENBLAS_GCC_RUNTIME.txt"
+    status: verified
+    source: "Copied unchanged from SciPy 1.16.3's LICENSE.txt (bundled-software section), with a four-line preface"
+    author: "The SciPy, OpenBLAS and GCC runtime authors"
+    license: "BSD-3-Clause (OpenBLAS, LAPACK); GPL-3.0-or-later WITH GCC-exception-3.1 (GCC runtime)"
+    usage: "Notice for the OpenBLAS and GCC runtime DLLs inside the NumPy and SciPy wheels; also covers the previously unlisted NumPy copy."
+
+  # ---- R11 wave 2 (2026-11-21): Word import ----
+  - path: "Speculate-builds/venv-build (python-docx 1.2.0)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheel pinned in packaging/windows/constraints.txt, installed 2026-11-21 into the isolated build venv; dependencies (lxml, typing_extensions) were already present"
+    author: "Steve Canny and the python-docx contributors"
+    license: "MIT"
+    usage: "Frozen into the engine to read Word (.docx) sources and texts."
+    modifications: "None"
+    redistribution: "Licence text ships in resources/notices.json (Python distributions)."
+    public_release: "allowed"
+
+  # ---- R11 wave 2 (2026-11-21): word forms in Compose, approved 2026-11-21 ----
+  - path: "Speculate-builds/venv-build (lemminflect 0.2.3)"
+    path_kind: descriptive-group
+    status: verified
+    source: "PyPI wheel pinned in packaging/windows/constraints.txt, installed 2026-11-21 into the isolated build venv; its only dependency (numpy) was already present"
+    author: "Brad Jascob (code); Lexical Systems Group, U.S. National Library of Medicine (SPECIALIST Lexicon data)"
+    license: "MIT (code); data derived from the SPECIALIST Lexicon under the 'Terms and Conditions for Use of the SPECIALIST NLP Tools' (free redistribution with attribution, statement of modifications, no endorsement or proprietary claim; not on the standard allowlist, accepted 2026-11-21)"
+    usage: "Frozen into the engine: every inflected form of a word in Compose (notes 2.6)."
+    modifications: "None"
+    redistribution: "MIT text ships in resources/notices.json (Python distributions); the attribution and terms pointer ship as packaging/windows/notices/LEMMINFLECT_SPECIALIST.txt. Before a public release, add the full list of conditions from the terms page to that notice (the terms require it in redistributed documentation)."
+    public_release: "allowed after the conditions text is added to the notice"
+
+  - path: "packaging/windows/notices/LEMMINFLECT_SPECIALIST.txt"
+    status: verified
+    source: "Attribution and terms pointer for the SPECIALIST Lexicon data inside lemminflect 0.2.3 (see the lemminflect entry above)"
+    author: "Lexical Systems Group, U.S. National Library of Medicine; Brad Jascob"
+    license: "Terms and Conditions for Use of the SPECIALIST NLP Tools"
+    usage: "Notice shipped in the package and listed in Settings -> About."
+    attribution_required: true
+
+  # ---- Pictures captured from the app itself ----
+  - path: "desktop/src/features/wiki/images/*"
+    path_kind: glob
+    status: original
+    source: "Screenshots and short animations of Speculate, captured with desktop/scripts/wiki-capture.mjs against the bundled sample project (public-domain books)"
+    author: "Speculate project contributors"
+    license: "Project-authored; the only third-party content shown is public-domain text from the sample project."
+    usage: "Pictures in the in-app wiki."
+    attribution_required: false
+
+  - path: "desktop/src/features/welcome/sample-map*.png"
+    path_kind: glob
+    status: original
+    source: "Screenshots of the Observe map of the bundled sample project, light and night"
+    author: "Speculate project contributors"
+    license: "Project-authored; shows public-domain texts only."
+    usage: "Pictures on Welcome's sample card."
+    attribution_required: false
+
+  - path: "docs/design/release-polish/shots/**"
+    path_kind: glob
+    status: original
+    source: "Screenshots of the app, written by the screenshot specs (npm run shots:update)"
+    author: "Speculate project contributors"
+    license: "Project-authored; show the sample project's public-domain texts only."
+    usage: "Committed reference screenshots of every screen."
+    attribution_required: false
+
+  - path: "docs/design/figma-redesign/assets/icons/*.svg"
+    path_kind: glob
+    status: original
+    source: "Interface icon sources drawn for the Speculate redesign; desktop/scripts/icons/normalise.mjs reads them"
+    author: "Speculate project contributors"
+    license: "Project-authored original artwork; no third-party icon set is included."
+    usage: "Source icons the desktop's icon set is normalised from."
+    attribution_required: false

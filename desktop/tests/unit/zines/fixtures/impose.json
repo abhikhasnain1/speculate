@@ -1,0 +1,94 @@
+{
+  "papers": {
+    "A4": {
+      "paper_mm": [297.0, 210.0],
+      "margin_mm": 10.5,
+      "panel_w_mm": 69.0,
+      "panel_h_mm": 94.5
+    },
+    "Letter": {
+      "paper_mm": [279.4, 215.9],
+      "margin_mm": 10.795000000000002,
+      "panel_w_mm": 64.45249999999999,
+      "panel_h_mm": 97.155
+    },
+    "A3": {
+      "paper_mm": [420.0, 297.0],
+      "margin_mm": 14.850000000000001,
+      "panel_w_mm": 97.575,
+      "panel_h_mm": 133.65
+    },
+    "Tabloid": {
+      "paper_mm": [431.8, 279.4],
+      "margin_mm": 13.969999999999999,
+      "panel_w_mm": 100.965,
+      "panel_h_mm": 125.73
+    },
+    "custom_300x200": {
+      "paper_mm": [300.0, 200.0],
+      "margin_mm": 10.0,
+      "panel_w_mm": 70.0,
+      "panel_h_mm": 90.0
+    }
+  },
+  "formats": {
+    "mini8": [
+      {
+        "number": 1,
+        "total": 1,
+        "label": "8-page mini zine",
+        "cells": {
+          "1": [1, 3, 0],
+          "2": [0, 3, 180],
+          "3": [0, 2, 180],
+          "4": [0, 1, 180],
+          "5": [0, 0, 180],
+          "6": [1, 0, 0],
+          "7": [1, 1, 0],
+          "8": [1, 2, 0]
+        },
+        "instruction": "8-page mini zine \u00b7 CUT the solid line \u00b7 FOLD on the dashed lines \u00b7 fold in half, push the ends together, flatten"
+      }
+    ],
+    "two_sheet16": [
+      {
+        "number": 1,
+        "total": 2,
+        "label": "Sheet 1 of 2 \u2014 outer",
+        "cells": {
+          "1": [1, 3, 0],
+          "2": [0, 3, 180],
+          "3": [0, 2, 180],
+          "4": [0, 1, 180],
+          "13": [0, 0, 180],
+          "14": [1, 0, 0],
+          "15": [1, 1, 0],
+          "16": [1, 2, 0]
+        },
+        "instruction": "Sheet 1 of 2 \u2014 outer \u00b7 CUT the solid line \u00b7 FOLD on the dashed lines \u00b7 fold in half, push the ends together, flatten \u00b7 nest sheet 2 inside sheet 1"
+      },
+      {
+        "number": 2,
+        "total": 2,
+        "label": "Sheet 2 of 2 \u2014 inner",
+        "cells": {
+          "5": [1, 3, 0],
+          "6": [0, 3, 180],
+          "7": [0, 2, 180],
+          "8": [0, 1, 180],
+          "9": [0, 0, 180],
+          "10": [1, 0, 0],
+          "11": [1, 1, 0],
+          "12": [1, 2, 0]
+        },
+        "instruction": "Sheet 2 of 2 \u2014 inner \u00b7 CUT the solid line \u00b7 FOLD on the dashed lines \u00b7 fold in half, push the ends together, flatten \u00b7 nest inside sheet 1"
+      }
+    ]
+  },
+  "booklet": {
+    "mini8": [1, 2, 3, 4, 5, 6, 7, 8],
+    "two_sheet16": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  },
+  "cut_columns": [1, 2],
+  "min_panel_mm": 25.0
+}

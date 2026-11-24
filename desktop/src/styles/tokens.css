@@ -1,0 +1,155 @@
+/*
+ * Speculate design tokens. Paper-and-ink studio with risograph accents.
+ * Mirrored in src/ui/tokens.ts (a unit test keeps the two in step and checks WCAG contrast).
+ * Light is the default; the "Night press" theme is [data-theme="night"].
+ * Zine pages and print routes never use these: they render the zine's own colours.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg: #faf8f4;
+  --sheet: #ffffff;
+  --sunken: #f2efe9;
+
+  /* ink */
+  --ink: #1c1a17;
+  --ink-2: #57534e;
+  --ink-3: #78716c;
+  --ink-disabled: #a8a29e;
+
+  /* lines and interaction washes */
+  --hairline: rgb(28 26 23 / 8%);
+  --hairline-strong: rgb(28 26 23 / 16%);
+  --hover: rgb(28 26 23 / 5%);
+  --pressed: rgb(28 26 23 / 9%);
+  --scrim: rgb(28 26 23 / 38%);
+
+  /* brand accent: riso fluorescent pink */
+  --accent: #ff48b0;
+  --accent-ink: #1c1a17;
+  --accent-text: #c40f7e;
+  --accent-soft: rgb(255 72 176 / 12%);
+  --focus: #e0278f;
+
+  /* status: solid (icons, dots), -bg (tint), -fg (text on the tint) */
+  --success: #1f7a4d;
+  --success-bg: #e4f3ea;
+  --success-fg: #14532d;
+  --warning: #b45309;
+  --warning-bg: #fef1d6;
+  --warning-fg: #7a3e05;
+  --danger: #c62828;
+  --danger-bg: #fde8e6;
+  --danger-fg: #8e1b1b;
+  --danger-on: #ffffff;
+  --info: #0b6aa8;
+  --info-bg: #e3f0f9;
+  --info-fg: #0b4f80;
+
+  /* elevation */
+  --shadow-1: 0 1px 2px rgb(28 26 23 / 6%), 0 2px 8px rgb(28 26 23 / 5%);
+  --shadow-2: 0 2px 6px rgb(28 26 23 / 8%), 0 12px 32px rgb(28 26 23 / 12%);
+  --paper-grain: 0.5;
+}
+
+[data-theme='night'] {
+  --swatch-ring: rgb(255 255 255 / 50%);
+  color-scheme: dark;
+
+  --bg: #161412;
+  --sheet: #1f1c19;
+  --sunken: #100e0d;
+
+  --ink: #ede9e3;
+  --ink-2: #b4ada4;
+  --ink-3: #8e877e;
+  --ink-disabled: #5f5953;
+
+  --hairline: rgb(237 233 227 / 9%);
+  --hairline-strong: rgb(237 233 227 / 18%);
+  --hover: rgb(237 233 227 / 6%);
+  --pressed: rgb(237 233 227 / 10%);
+  --scrim: rgb(0 0 0 / 55%);
+
+  --accent: #ff5fba;
+  --accent-ink: #1c1a17;
+  --accent-text: #ff7cc8;
+  --accent-soft: rgb(255 95 186 / 16%);
+  --focus: #ff5fba;
+
+  --success: #4cc38a;
+  --success-bg: #14301f;
+  --success-fg: #8fe0b7;
+  --warning: #f0a54b;
+  --warning-bg: #36260f;
+  --warning-fg: #f6c987;
+  --danger: #ff7a70;
+  --danger-bg: #3a1815;
+  --danger-fg: #ffaaa3;
+  --danger-on: #1c1a17;
+  --info: #5fb4ec;
+  --info-bg: #12293a;
+  --info-fg: #9dd2f6;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 22%);
+  --shadow-2: 0 2px 6px rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 45%);
+  --paper-grain: 0.2;
+}
+
+/* Constants shared by both themes. */
+:root {
+  /* riso ink catalogue (screen approximations; see src/ui/riso.ts) */
+  --riso-fluorescent-pink: #ff48b0;
+  --riso-blue: #0078bf;
+  --riso-yellow: #ffe800;
+  --riso-teal: #00838a;
+  --riso-orange: #ff6c2f;
+  --riso-green: #00a95c;
+  --riso-purple: #765ba7;
+  --riso-burgundy: #914e72;
+  --riso-black: #1c1a17;
+
+  /* effect palettes, three swatches each */
+  --fx-riso-1: #ff48b0;
+  --fx-riso-2: #0078bf;
+  --fx-riso-3: #ffe800;
+  --fx-ink-1: #1c1a17;
+  --fx-ink-2: #914e72;
+  --fx-ink-3: #00838a;
+  --fx-botanical-1: #00a95c;
+  --fx-botanical-2: #00838a;
+  --fx-botanical-3: #c8962e;
+  --fx-neon-night-1: #ff48b0;
+  --fx-neon-night-2: #ffe800;
+  --fx-neon-night-3: #00e5ff;
+  --fx-archive-1: #8b5e3c;
+  --fx-archive-2: #475569;
+  --fx-archive-3: #b91c1c;
+
+  /* type */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-read: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Fraunces', 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* shape */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 18px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* layout */
+  --row-h: 48px;
+  --hit-min: 24px;
+  --hit-icon: 32px;
+}

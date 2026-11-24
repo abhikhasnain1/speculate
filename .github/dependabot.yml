@@ -1,0 +1,17 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+
+  # Python and npm dependencies are pinned by hand (packaging/windows/constraints.txt,
+  # desktop/package-lock.json) and reviewed with the licence audit, so Dependabot only
+  # updates the Actions.

@@ -1,0 +1,65 @@
+# Speculate packaging (S8). Run through packaging/windows/build_candidate.py, which stages the PyInstaller engine,
+# speculate-build.json, licences and notices.json under $SPECULATE_STAGE and passes --config.directories.output.
+# Windows x64, unsigned. Targets: dir (win-unpacked, used by the smokes), zip (the "evaluation" package), nsis (installer).
+appId: app.speculate.desktop
+productName: Speculate
+copyright: Speculate project. Private evaluation build.
+directories:
+  buildResources: build
+  output: release
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+# Use the Electron binary npm already installed (exact-pinned in package.json) instead of downloading it again.
+electronDist: node_modules/electron/dist
+# The main process and preload are bundled by Vite, so no node_modules are needed at run time.
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+  - '!**/*.map'
+  - '!node_modules'
+# Beside Speculate.exe: the engine supervisor reads speculate-build.json and engine/wisp-engine.exe from the folder of
+# the executable and hashes every file the manifest lists at each launch (electron/engine-supervisor.ts).
+extraFiles:
+  - from: ${env.SPECULATE_STAGE}/engine
+    to: engine
+  - from: ${env.SPECULATE_STAGE}/licenses
+    to: licenses
+  - from: ${env.SPECULATE_STAGE}/speculate-build.json
+    to: speculate-build.json
+  - from: ${env.SPECULATE_STAGE}/START_HERE.txt
+    to: START_HERE.txt
+# <install>/resources/notices.json: generated licence notices for Settings -> About (see packaging/windows/generate_notices.py).
+extraResources:
+  - from: ${env.SPECULATE_STAGE}/notices.json
+    to: notices.json
+# <install>/resources/sample/whats-in-a-sci-fi-poem.speculate: the sample project behind Welcome's "Open the sample" (desktop/sample/).
+  - from: sample
+    to: sample
+    filter:
+      - '*.speculate'
+win:
+  target:
+    - target: dir
+      arch: x64
+    - target: zip
+      arch: x64
+    - target: nsis
+      arch: x64
+  icon: build/icon.png
+  executableName: Speculate
+  artifactName: Speculate-${version}-win-x64.${ext}
+  signAndEditExecutable: true
+  forceCodeSigning: false
+  verifyUpdateCodeSignature: false
+nsis:
+  artifactName: Speculate-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Speculate
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false

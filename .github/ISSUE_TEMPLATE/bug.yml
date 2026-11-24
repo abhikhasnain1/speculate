@@ -1,0 +1,114 @@
+name: Bug report
+description: Report a reproducible defect without exposing private content or security details.
+title: "[BUG] "
+labels:
+  - "type:bug"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not use this public form for vulnerabilities or include real books, private poems, databases, tokens, credentials, or unredacted diagnostics. Follow `SECURITY.md` for sensitive reports.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Defect summary
+      description: State the broken behavior and its impact in a few sentences.
+      placeholder: Speculate ... instead of ..., which prevents/risks ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in Settings, About, or the commit SHA when running from source.
+      placeholder: 1.0.0, or main @ abc1234
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, packaged or source run, and Ollama and the embedding model only when relevant.
+      placeholder: |
+        Windows:
+        Packaged or source:
+        Ollama/model:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where it happens
+      options:
+        - Library (sources, texts, databases, projects)
+        - Observe
+        - Compose
+        - Zines and export
+        - Settings, backup and restore
+        - Engine, API, and persistence
+        - Packaging and installer
+        - Documentation and the in-app Wiki
+        - Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Use invented or public-domain content. Include prerequisites and the smallest repeatable sequence.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include user-visible errors and what is stored after a restart.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data-risk
+    attributes:
+      label: Risk to your work
+      options:
+        - Unknown
+        - None observed
+        - Possible; recovery is available
+        - Possible; recovery is unclear
+        - Confirmed data loss
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Add minimal logs or screenshots with private content, tokens, usernames, and local paths removed.
+      placeholder: Paste sanitized evidence or state "None available."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: public-report-check
+    attributes:
+      label: Public-report safety
+      options:
+        - label: This report contains no vulnerability details, private text, copyrighted book excerpts, secrets, databases, embeddings, or unredacted diagnostics.
+          required: true

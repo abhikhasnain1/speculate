@@ -1,0 +1,69 @@
+name: Feature or task
+description: Propose a scoped, testable change to the app, the engine, the documentation or the build.
+title: "[FEATURE] "
+labels:
+  - "type:feature"
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: Describe the result a user or maintainer will see, not only a preferred implementation.
+      placeholder: When this is done, a user can...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Library (sources, texts, databases, projects)
+        - Observe
+        - Compose
+        - Zines and export
+        - Settings, backup and restore
+        - Engine, API, and persistence
+        - Packaging and installer
+        - Documentation and the in-app Wiki
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: In scope and out of scope
+      placeholder: |
+        In scope:
+        - ...
+        Out of scope:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Independently verifiable conditions.
+      placeholder: |
+        - [ ] Given ..., when ..., then ...
+        - [ ] A user's text and its source stay exactly as they were.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Data, API and rights impact
+      description: Effects on saved data and migrations, the `/v2` API and `contracts/`, private content in logs, and the licences of any new asset or dependency. Write "None" with a reason if unaffected.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: This does not require committing user data, copyrighted book text, secrets, embeddings, databases, or runtime artifacts.
+          required: true

@@ -1,0 +1,16 @@
+pypdfium2 5.14.0
+Source: https://github.com/pypdfium2-team/pypdfium2/tree/5.14.0
+
+The Python wrapper carries these copyright declarations in its source headers:
+SPDX-FileCopyrightText: 2026 geisserml <geisserml@gmail.com>
+
+Wrapper license: Apache-2.0 OR BSD-3-Clause.
+This distribution includes the upstream BSD-3-Clause text alongside this
+attribution. PDFium and its third-party components have their own notices,
+bundled from the installed wheel's license directories under
+licenses/python/pypdfium2/. This includes PDFium, its binary distributor and
+every third-party component notice shipped by the pinned Windows wheel.
+
+The package builder records the installed version and preserves the complete
+bundled third-party notice. Speculate's distribution is not affiliated with or
+endorsed by the pypdfium2 team.
