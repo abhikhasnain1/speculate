@@ -140,11 +140,17 @@ Reader formats export one PDF page per zine page at the finished size. Booklet f
 cut and fold marks; the export dialog previews the output.
 
 <p align="center">
-  <img alt="The Export dialog for ELDORADO 404 on Reader PDF, previewing the cover with a giant ELDO RADO 404, the page of replaced words with an orange 13, the poem and a picture page" src="docs/readme/export-dialog.webp" width="100%">
+  <img alt="The Export dialog for OZYMANDIAS 404 MINI with Booklet sheet selected on A4 and cut, fold and registration marks switched on, previewing the imposed sheet with its eight numbered pages, half of them upside down" src="docs/readme/export-booklet-dialog.webp" width="100%">
 </p>
 
 <p align="center">
-  <img alt="Three pages of the exported REALMS OF NOISE reader PDF: the cover with a grey engraving, a cyan slab and an offset title, the Keats poem with cyan marks, and a black page with the Earth at night and LOST" src="docs/readme/export-reader.webp" width="100%">
+  <img alt="The exported booklet sheet of OZYMANDIAS 404 MINI: eight pages in black, signal orange, off-white and cyan imposed on one A4 sheet, the top row upside down, a solid cut line across the middle, dashed fold lines, corner marks and the folding instructions" src="docs/readme/export-booklet.webp" width="100%">
+  <br>
+  <sub>The exported sheet of <b>Ozymandias 404</b>, an 8-page mini zine: cut the solid line, fold on the dashed lines.</sub>
+</p>
+
+<p align="center">
+  <img alt="Three pages of the exported REALMS OF NOISE reader PDF: the cover with a grey engraving, a cyan slab and an offset title, the Keats poem with cyan marks, and a black page with the Earth at night and LOST" src="docs/readme/export-reader.webp" width="80%">
   <br>
   <sub>Three pages of the exported reader PDF of <b>Realms of Noise</b>.</sub>
 </p>
