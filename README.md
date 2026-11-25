@@ -17,7 +17,7 @@
   <b>Give your new textual artefacts a handheld home as printed zines.</b>
 </p>
 
-Speculate is a tool for computational co-creativity: writing with other people's words. An embedding model reads your
+Speculate is a tool for computational co-creativity, for writing with other people's words. An embedding model reads your
 books and maps every passage by meaning. You search that map, gather passages, then rework a poem by swapping its words
 for words of the same grammatical kind drawn from them. You choose each one, and each one stays cited to its source.
 Steer toward a theme, test whether the poem really moved, and print the result as a zine.
