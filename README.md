@@ -8,7 +8,7 @@
 <p align="center">
   <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-111111?style=flat-square">
   <img alt="Windows x86-64" src="https://img.shields.io/badge/platform-Windows%20x86--64-5B5F6B?style=flat-square">
-  <img alt="Local-first" src="https://img.shields.io/badge/local--first-nothing%20is%20uploaded-7C3AED?style=flat-square">
+  <img alt="Local-first" src="https://img.shields.io/badge/local--first-7C3AED?style=flat-square">
   <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-4D7C0F?style=flat-square">
 </p>
 
@@ -39,15 +39,13 @@ Windows 10 or 11.
 3. To embed your own books and run new searches, install [Ollama](https://ollama.com), then run
    `ollama pull nomic-embed-text` in a terminal once. Everything in the sample opens without it.
 
-## A reading machine, a writing desk and a print studio
+## Observe
 
-### Observe: ask the library a question
-
-Every passage of every book becomes a point on a map, placed by what it means rather than the words it uses. Type
-*a machine that thinks*, *machine ↔ nature* or *sea + storm − calm*, and the closest passages light up,
-numbered, with the text beside them. Turn the map in 3D, group it by theme, colour it by region, decade or author, and
-find the outliers, the bridges and the words that make a book read the way it does. Save what you find as a group of
-passages.
+Speculate splits each book into passages and embeds every passage with a local embedding model. Observe shows a
+database as a map of those vectors and ranks passages by cosine similarity to a query. A query can be a phrase (*a
+machine that thinks*), vector arithmetic (*sea + storm − calm*), an axis between two terms (*machine ↔ nature*), or a
+contrast between two sets of examples. The best matches are numbered on the map and listed with their text. The map
+can be coloured by region, decade, author or any other metadata field, and a set of passages can be saved as a group.
 
 <table>
   <tr>
@@ -55,40 +53,36 @@ passages.
     <td width="50%"><img alt="The Positions chart for 'a machine that thinks': one lane per book with its chapters, the fourteen best passages placed by position and score, and the passages listed beside it" src="docs/readme/observe-positions.webp"></td>
   </tr>
   <tr>
-    <td><sub><b>Theme words.</b> The words that carry a theme, <i>machines and apparatus</i>, across the library, with how steady each one is.</sub></td>
-    <td><sub><b>Positions.</b> Where the passages closest to <i>a machine that thinks</i> sit in each book, chapter by chapter.</sub></td>
+    <td><sub><b>Theme words.</b> Words close to the theme <i>machines and apparatus</i>, with a stability check for each.</sub></td>
+    <td><sub><b>Positions.</b> Score against position in each book for <i>a machine that thinks</i>, with chapter marks.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img alt="The Compare board with six searches side by side: a machine that thinks, a city in ruins under a dead sun, the calm of a still night at sea, a monster made by science, a voyage beyond the atmosphere, a society with no poverty" src="docs/readme/observe-compare.webp"></td>
     <td width="50%"><img alt="An axis search from machine to nature: every passage placed along the axis as a dense bell, the words on the line above it, and the passages nearest the nature end listed beside it" src="docs/readme/observe-axis.webp"></td>
   </tr>
   <tr>
-    <td><sub><b>Compare.</b> Six searches side by side, from <i>a machine that thinks</i> to <i>a society with no poverty</i>.</sub></td>
-    <td><sub><b>Axis.</b> Every passage placed between <i>machine</i> and <i>nature</i>, with the words that sit along the line.</sub></td>
+    <td><sub><b>Compare.</b> Six queries side by side on the same database.</sub></td>
+    <td><sub><b>Axis.</b> Every passage projected onto the axis <i>machine ↔ nature</i>, with the words found along it.</sub></td>
   </tr>
 </table>
 
-### Compose: rework a poem with borrowed words
+## Compose
 
-Open a poem and click a word: Speculate offers a word of the same part of speech, in the same form, taken from the
-passages of a group you chose. Click again for the next one, or right-click for the full list, the source passage and
-the word's grammar. Lean the swaps toward a theme such as *machines and apparatus*, and a drift meter says whether the
-poem has really moved.
+Compose works on a variant of a poem bound to a group of passages. Clicking a word replaces it with a word of the same
+part of speech, and by default the same inflection, taken from those passages; clicking again steps to the next candidate. Right-clicking a
+word opens the word panel with the candidate list, the passage the current word came from, and its part of speech and
+form. Candidates can be re-ranked toward a theme, and a drift meter compares how far the poem moved toward that theme
+with the movement produced by the same number of random swaps. Every swap records its source passage.
 
-<table>
-  <tr>
-    <td width="50%"><img alt="Blake's London in Compose with words swapped for words from utopian novels, marked in rough orange-red, and the source passages beside the poem" src="docs/readme/compose-light.webp"></td>
-    <td width="50%"><img alt="Shelley's Ozymandias in Compose with thirteen words swapped, marked in violet, and the source passages beside the poem with their words marked in green" src="docs/readme/compose.webp"></td>
-  </tr>
-  <tr>
-    <td><sub>Blake's <i>London</i>, reworked with words from utopias: <i>marks of service, marks of bureaucracy</i>.</sub></td>
-    <td><sub>Shelley's <i>Ozymandias</i>, reworked with words from stories about the last person alive.</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img alt="Blake's London in Compose with the word panel open on the swapped word bureaucracy: noun, singular, lemma bureaucracy, the object of 'of'; it replaced woe and came from Omega: The Last Days of the World, passage 5; other forms, Keep the form and All candidates" src="docs/readme/compose-word-panel.webp" width="100%">
+  <br>
+  <sub>The word panel on <i>bureaucracy</i> in Blake's <i>London</i>: its grammar, the word it replaced, the passage it came from and its other forms.</sub>
+</p>
 
-Then decide how the new words look: underlined, boxed, rounded, struck through with a ghost of the original, bleeding
-like ink, ticked in the margin or numbered like citations, and pushed off register, jittered, skewed, wobbled or
-roughened with grain.
+Changed words can be marked with an underline, a box, a rounded box, the original word struck through above them, ink
+bleed, a margin tick or citation numbers, with optional misregistration, jitter, skew, wobble, grain and roughness. The
+settings are stored with the variant and carry over into zines.
 
 <table>
   <tr>
@@ -104,12 +98,12 @@ roughened with grain.
   </tr>
 </table>
 
-### Zines: lay it out and print it
+## Zines
 
-A freeform studio for 8-page and 16-page fold-and-cut zines or reader PDFs, at any page size. Place the poem, and a
-Context frame beside it that lines up each original word with the word that replaced it. Add pictures with mono,
-duotone and halftone filters, text, blocks and rules, rotate and overlap them, and export a reader PDF or a booklet
-sheet ready to cut and fold.
+The zine studio is a freeform page editor for 8-page and 16-page fold-and-cut booklets and single-page reader formats,
+at standard or custom page sizes. A composition frame places a variant of a poem; a Context frame lists each replaced
+word against its replacement, aligned line by line with the poem on the same or the facing page. Pages also take text,
+pictures with mono, duotone and halftone filters, shapes and rules, which can be rotated, layered and grouped.
 
 <p align="center">
   <img alt="Four zine covers made in Speculate: BROKEN MONUMENT in violet and acid green, GLITCH LONDON in violet with a black bar, ELDORADO 404 in black and signal orange on white, REALMS OF NOISE in cyan and black on a grey engraving" src="docs/readme/zine-covers.webp" width="100%">
@@ -142,8 +136,8 @@ sheet ready to cut and fold.
   <img alt="The studio in dark mode turning from the cover to the poem spread and a picture spread, then rotating a picture frame" src="docs/readme/studio-anim.webp" width="80%">
 </p>
 
-Export a reader PDF at the finished page size, or a booklet sheet imposed with cut and fold marks. The dialog shows
-the pages as they will print.
+Reader formats export one PDF page per zine page at the finished size. Booklet formats are imposed onto sheets with
+cut and fold marks; the export dialog previews the output.
 
 <p align="center">
   <img alt="The Export dialog for ELDORADO 404 on Reader PDF, previewing the cover with a giant ELDO RADO 404, the page of replaced words with an orange 13, the poem and a picture page" src="docs/readme/export-dialog.webp" width="100%">
@@ -152,15 +146,15 @@ the pages as they will print.
 <p align="center">
   <img alt="Three pages of the exported REALMS OF NOISE reader PDF: the cover with a grey engraving, a cyan slab and an offset title, the Keats poem with cyan marks, and a black page with the Earth at night and LOST" src="docs/readme/export-reader.webp" width="100%">
   <br>
-  <sub>Pages from the exported reader PDF of <b>Realms of Noise</b>.</sub>
+  <sub>Three pages of the exported reader PDF of <b>Realms of Noise</b>.</sub>
 </p>
 
-### Projects and the sample
+## Projects
 
-A project keeps its texts, databases, groups, poems and zines together and travels between computers as one
-`.speculate` file. **Open the sample** on the Welcome screen loads *What's in a Sci-Fi Poem*: 21 public-domain science
-fiction books, 36 poems, a saved theme and five zines. The in-app Wiki walks through every feature with worked
-examples on it.
+A project groups texts, databases, groups, poems and zines, and exports as a single `.speculate` archive that another
+installation can import. The bundled sample project, *What's in a Sci-Fi Poem*, contains 21 public-domain science
+fiction books (1666 to 1935), 36 poems, a saved theme and five zines; **Open the sample** on the Welcome screen imports
+it. The in-app Wiki documents each feature with examples from the sample.
 
 ## How it works
 
@@ -170,12 +164,13 @@ flowchart LR
 ```
 
 Speculate is two local programs: the desktop app (Electron, React and TypeScript) and a Python engine (FastAPI) that
-owns the library, the passages, the vectors and the print pipeline. They talk over a private loopback connection.
-Embeddings come from a local [Ollama](https://ollama.com) model (`nomic-embed-text` by default). Ollama is needed to
-embed new databases and to read a new search; opening maps, groups, compositions and zines works without it.
+owns the library, the passages, the vectors and the print pipeline. They communicate over an authenticated loopback
+HTTP connection. Embeddings come from a local [Ollama](https://ollama.com) model (`nomic-embed-text` by default).
+Ollama is needed to embed new databases and to embed a new query; existing maps, groups, compositions and zines open
+without it.
 
-**Nothing leaves your computer.** Source files are referenced in place and never changed, and the library lives in one
-folder you can back up and restore from Settings.
+All processing is local. Source files are referenced in place and not modified, and the library is a single folder
+that Settings can back up and restore.
 
 ## Status
 
