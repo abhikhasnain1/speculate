@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
-    <img alt="Speculate: read across your library, make poems and zines from it" src="docs/readme/banner-light.svg" width="100%">
+    <img alt="Speculate" src="docs/readme/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-0078BF?style=flat-square">
-  <img alt="Windows x86-64" src="https://img.shields.io/badge/platform-Windows%20x86--64-14171F?style=flat-square">
-  <img alt="Local-first" src="https://img.shields.io/badge/local--first-nothing%20is%20uploaded-FF48B0?style=flat-square">
-  <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-5B5F6B?style=flat-square">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-111111?style=flat-square">
+  <img alt="Windows x86-64" src="https://img.shields.io/badge/platform-Windows%20x86--64-5B5F6B?style=flat-square">
+  <img alt="Local-first" src="https://img.shields.io/badge/local--first-nothing%20is%20uploaded-7C3AED?style=flat-square">
+  <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-4D7C0F?style=flat-square">
 </p>
 
 **Speculate is a desktop studio for making new writing out of old texts.** Bring in books and poems, and Speculate reads
@@ -17,9 +17,7 @@ them into a map of meaning. Ask that map questions in your own words, rework a p
 print the result as a small zine, with every new word still pointing back to the passage it came from.
 
 <p align="center">
-  <img alt="The covers of five zines made in Speculate: Signals from Mars, Herland Field Notes, The Last Person Alive, Machines and Apparatus and The Machine Tyger" src="docs/readme/zines.webp" width="100%">
-  <br>
-  <sub>The five zines in the sample project, each made start to finish in Speculate.</sub>
+  <img alt="A 3D map of 17,944 passages from 21 science fiction books turning slowly, its clusters in orange, blue, violet, green and red" src="docs/readme/observe-3d-anim.webp" width="100%">
 </p>
 
 ## Download
@@ -40,14 +38,15 @@ Windows 10 or 11.
 ### Observe: ask the library a question
 
 Every passage of every book becomes a point on a map, placed by what it means rather than the words it uses. Type
-*the Martians*, *a descent into the dark* or *sea + storm − calm*, and the closest passages light up, numbered, with
-the text beside them. Group the map by theme, colour it by decade or author, and find the regions, outliers, bridges
-and the words that make a book read the way it does. Save what you find as a group of passages.
+*a machine that thinks*, *a descent into the dark* or *sea + storm − calm*, and the closest passages light up,
+numbered, with the text beside them. Turn the map in 3D, group it by theme, colour it by region, decade or author, and
+find the outliers, the bridges and the words that make a book read the way it does. Save what you find as a group of
+passages.
 
 <p align="center">
-  <img alt="The Observe map of 21 science fiction books coloured by decade, with the passages closest to 'the Martians' numbered on the map and listed beside it" src="desktop/src/features/wiki/images/observe-colour-decade-themed.webp" width="100%">
+  <img alt="The 3D Observe map of 21 science fiction books in five coloured clusters, with the ten passages closest to 'a machine that thinks' numbered on it" src="docs/readme/observe-3d.webp" width="100%">
   <br>
-  <sub>Twenty-one science fiction books, 1666 to 1935, grouped by theme and coloured by decade. The decades cluster on their own.</sub>
+  <sub>Twenty-one science fiction books, 1666 to 1935, in 3D. The clusters are regions of meaning; the numbers are the closest passages to <i>a machine that thinks</i>.</sub>
 </p>
 
 ### Compose: rework a poem with borrowed words
@@ -55,38 +54,54 @@ and the words that make a book read the way it does. Save what you find as a gro
 Open a poem and click a word: Speculate offers a word of the same part of speech, in the same form, taken from the
 passages of a group you chose. Click again for the next one, or right-click for the full list, the source passage and
 the word's grammar. Lean the swaps toward a theme such as *machines and apparatus*, and a drift meter says whether the
-poem has really moved. Mark the new words in an underline, a highlight or a struck-through ghost of the original.
+poem has really moved.
 
 <p align="center">
-  <img alt="Blake's London in Compose, with seven words swapped for words from first-contact science fiction, highlighted in pink, and the source passages beside the poem" src="desktop/src/features/wiki/images/compose-london-reworked.webp" width="100%">
+  <img alt="Shelley's Ozymandias in Compose with thirteen words swapped, marked in violet, and the source passages beside the poem with their words marked in green" src="docs/readme/compose.webp" width="100%">
   <br>
-  <sub>Blake's <i>London</i>, reworked with words from first-contact stories. Each pink word came from one of the passages on the right.</sub>
+  <sub><i>Ozymandias</i>, reworked with words from stories about the last person alive. Every violet word came from a passage on the right.</sub>
+</p>
+
+Then decide how the new words look: underlined, boxed, rounded, struck through with a ghost of the original, bleeding
+like ink, ticked in the margin or numbered like citations, and pushed off register, jittered, skewed, wobbled or
+roughened with grain.
+
+<p align="center">
+  <img alt="The same poem cycling through word effects in violet and acid green: underline, block, rounded block, struck ghost, ink bleed, then growing misregistration and a glitch with jitter, skew, wobble and grain" src="docs/readme/effects-anim.webp" width="80%">
 </p>
 
 ### Zines: lay it out and print it
 
 A freeform studio for 8-page and 16-page fold-and-cut zines or reader PDFs, at any page size. Place the poem, and a
 Context frame beside it that lines up each original word with the word that replaced it. Add pictures with mono,
-duotone and halftone filters, text boxes and shapes, and export a reader PDF or a booklet sheet ready to cut and
-fold.
+duotone and halftone filters, text, blocks and rules, rotate and overlap them, and export a reader PDF or a booklet
+sheet ready to cut and fold.
+
+<p align="center">
+  <img alt="The Zine Studio with a black and acid-green spread: Ozymandias with numbered swaps on the left, its replaced words and a huge 13 on the right, the pages strip below" src="docs/readme/studio.webp" width="100%">
+</p>
 
 <table>
   <tr>
-    <td width="50%"><img alt="Signals from Mars, pages 2 and 3: Keats's sonnet in blue with pink swapped words, facing the list of original and new words" src="docs/readme/spread-signals.webp"></td>
-    <td width="50%"><img alt="The Last Person Alive, pages 4 and 5: Shelley's Ozymandias in cream on night blue with rough cyan marks, facing its replaced words" src="docs/readme/spread-night.webp"></td>
+    <td width="50%"><img alt="BROKEN MONUMENT, pages 2 and 3: the reworked Ozymandias on black with an acid-green edge, facing its replaced words and a huge 13" src="docs/readme/studio-spread-1.webp"></td>
+    <td width="50%"><img alt="GLITCH LONDON, pages 2 and 3: Rossetti's A Birthday with grainy acid-green marks, facing its replaced words, an acid-green bar and a violet 07 on black" src="docs/readme/studio-spread-2.webp"></td>
   </tr>
   <tr>
-    <td><sub><b>Signals from Mars.</b> Keats, reworked toward first contact, in blue and pink.</sub></td>
-    <td><sub><b>The Last Person Alive.</b> Ozymandias on a 120 × 150 mm night page.</sub></td>
+    <td><sub><b>Broken Monument.</b> Shelley's <i>Ozymandias</i>, on an A5 page.</sub></td>
+    <td><sub><b>Glitch London.</b> Rossetti's <i>A Birthday</i>, on a 120 × 170 mm page.</sub></td>
   </tr>
 </table>
+
+<p align="center">
+  <img alt="The studio turning from the cover to the poem spread and a picture spread, then rotating a picture frame" src="docs/readme/studio-anim.webp" width="80%">
+</p>
 
 ### Projects and the sample
 
 A project keeps its texts, databases, groups, poems and zines together and travels between computers as one
 `.speculate` file. **Open the sample** on the Welcome screen loads *What's in a Sci-Fi Poem*: 21 public-domain science
-fiction books, 36 poems, a saved theme and the five zines above. The in-app Wiki walks through every feature with
-worked examples on it.
+fiction books, 36 poems, a saved theme and five zines. The in-app Wiki walks through every feature with worked
+examples on it.
 
 ## How it works
 
