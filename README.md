@@ -92,22 +92,34 @@ duotone and halftone filters, text, blocks and rules, rotate and overlap them, a
 sheet ready to cut and fold.
 
 <p align="center">
-  <img alt="The Zine Studio with a black and acid-green spread: Ozymandias with numbered swaps on the left, its replaced words and a huge 13 on the right, the pages strip below" src="docs/readme/studio.webp" width="100%">
+  <img alt="Four zine covers made in Speculate: BROKEN MONUMENT in violet and acid green, GLITCH LONDON in violet with a black bar, ELDORADO 404 in black and signal orange on white, REALMS OF NOISE in cyan and black on a grey engraving" src="docs/readme/zine-covers.webp" width="100%">
+</p>
+
+<p align="center">
+  <img alt="The Zine Studio in light mode on the ELDORADO 404 spread: the replaced words and a giant orange 13 on the left, Poe's Eldorado with numbered swaps on the right, the pages strip below" src="docs/readme/studio-light.webp" width="100%">
 </p>
 
 <table>
   <tr>
     <td width="50%"><img alt="BROKEN MONUMENT, pages 2 and 3: the reworked Ozymandias on black with an acid-green edge, facing its replaced words and a huge 13" src="docs/readme/studio-spread-1.webp"></td>
-    <td width="50%"><img alt="GLITCH LONDON, pages 2 and 3: Rossetti's A Birthday with grainy acid-green marks, facing its replaced words, an acid-green bar and a violet 07 on black" src="docs/readme/studio-spread-2.webp"></td>
+    <td width="50%"><img alt="ELDORADO 404, pages 2 and 3: the replaced words and a giant orange 13 on white, facing Poe's Eldorado with numbered swaps and an orange edge" src="docs/readme/studio-spread-3.webp"></td>
   </tr>
   <tr>
     <td><sub><b>Broken Monument.</b> Shelley's <i>Ozymandias</i>, on an A5 page.</sub></td>
+    <td><sub><b>Eldorado 404.</b> Poe's <i>Eldorado</i>, on a 139.7 × 215.9 mm page.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="REALMS OF NOISE, pages 2 and 3: the replaced words with a rotated cyan slab and an offset 15 on concrete grey, facing Keats's sonnet with cyan marks" src="docs/readme/studio-spread-4.webp"></td>
+    <td width="50%"><img alt="GLITCH LONDON, pages 2 and 3: Rossetti's A Birthday with grainy acid-green marks, facing its replaced words, an acid-green bar and a violet 07 on black" src="docs/readme/studio-spread-2.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Realms of Noise.</b> Keats, <i>On First Looking into Chapman's Homer</i>, on a 130 × 180 mm page.</sub></td>
     <td><sub><b>Glitch London.</b> Rossetti's <i>A Birthday</i>, on a 120 × 170 mm page.</sub></td>
   </tr>
 </table>
 
 <p align="center">
-  <img alt="The studio turning from the cover to the poem spread and a picture spread, then rotating a picture frame" src="docs/readme/studio-anim.webp" width="80%">
+  <img alt="The studio in dark mode turning from the cover to the poem spread and a picture spread, then rotating a picture frame" src="docs/readme/studio-anim.webp" width="80%">
 </p>
 
 ### Projects and the sample
