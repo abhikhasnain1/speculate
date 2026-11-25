@@ -66,6 +66,49 @@ can be coloured by region, decade, author or any other metadata field, and a set
   </tr>
 </table>
 
+### Clusters, regions and words
+
+**Similar together** arranges the map so that each passage sits near its nearest neighbours. Because every book has its
+own vocabulary of names, places and style, passages also gather by book and, in the sample, by decade. **Group by theme**
+sets that per-book flavour aside and arranges the map again, so passages gather by subject across books. Only the
+arrangement and the regions change; searches still rank on the original vectors.
+
+<table>
+  <tr>
+    <td width="50%"><img alt="The 3D map with Similar together, coloured by decade on a dark background: the 1810s and 1820s form gold islands at the top left, the 1900s and 1910s cyan islands at the bottom right" src="docs/readme/clusters-similar.webp"></td>
+    <td width="50%"><img alt="The same 3D map with Group by theme on, coloured by decade on a light background: the decades are mixed through the map, which is labelled by regions such as father · love · life, know · man · asked and water · sea · sun" src="docs/readme/clusters-theme.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Similar together.</b> Coloured by decade: the books of each period form their own islands.</sub></td>
+    <td><sub><b>Group by theme.</b> The same passages, mixed across decades and gathered into regions by subject.</sub></td>
+  </tr>
+</table>
+
+Regions are found where the map is dense and named after the words that set them apart. Clicking a region needs no
+query: its most central passages become the results. For any selection (a region, a search, a saved group), the panel
+lists its **Distinctive words**, the words the selection uses more than the rest of the database, with their counts.
+Clicking a word keeps only the passages that contain it.
+
+<table>
+  <tr>
+    <td width="50%"><img alt="The region warriors · great · planet selected on the map, its 100 most central passages marked, and its distinctive words: mars, martians, planet, trees, pit, professor, red, direction, great, side, green, huge, warriors, guns" src="docs/readme/region-words.webp"></td>
+    <td width="50%"><img alt="The saved group Utopias: a society with no want on the 3D map, its 40 passages at the lower left, and its distinctive words: society, poverty, equality, charity, wealth, class, labor, education, nation, selfishness, social, enforce, cultured, system" src="docs/readme/selection-words.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>A region, no query.</b> <i>warriors · great · planet</i>: mars, martians, planet, pit, red, guns.</sub></td>
+    <td><sub><b>A saved group.</b> <i>Utopias: a society with no want</i>: society, poverty, equality, charity, wealth, labor.</sub></td>
+  </tr>
+</table>
+
+A search can also start from examples instead of words. **Like these, not those** takes passages marked **Like** and
+**Not like** from earlier results and ranks the database toward the first set and away from the second.
+
+<p align="center">
+  <img alt="Like these, not those: three liked passages from The War of the Worlds and Edison's Conquest of Mars, two rejected ones from Mizora and Pygmalion's Spectacles, and the results gathered at the right edge of the map, led by Edison's Conquest of Mars at 0.7647" src="docs/readme/like-not-like.webp" width="100%">
+  <br>
+  <sub>Three passages about Martian war machines liked, two about reason and illusion rejected: the results are the war machines.</sub>
+</p>
+
 ## Compose
 
 Compose works on a variant of a poem bound to a group of passages. Clicking a word replaces it with a word of the same
