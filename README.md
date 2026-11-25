@@ -44,16 +44,29 @@ Windows 10 or 11.
 ### Observe: ask the library a question
 
 Every passage of every book becomes a point on a map, placed by what it means rather than the words it uses. Type
-*the last light of the sun going out*, *a machine that thinks* or *sea + storm − calm*, and the closest passages light up,
+*a machine that thinks*, *machine ↔ nature* or *sea + storm − calm*, and the closest passages light up,
 numbered, with the text beside them. Turn the map in 3D, group it by theme, colour it by region, decade or author, and
 find the outliers, the bridges and the words that make a book read the way it does. Save what you find as a group of
 passages.
 
-<p align="center">
-  <img alt="The 3D Observe map of 21 science fiction books in five coloured clusters on white, with the ten passages closest to 'the last light of the sun going out' numbered on it" src="docs/readme/observe-3d-light.webp" width="100%">
-  <br>
-  <sub>Twenty-one science fiction books, 1666 to 1935, in 3D. The clusters are regions of meaning; the numbers are the closest passages to <i>the last light of the sun going out</i>.</sub>
-</p>
+<table>
+  <tr>
+    <td width="50%"><img alt="The Theme words panel for the theme Machines and apparatus: words such as mechanics, electrical, electrician, wiring and Edison, each marked steady, beside the map" src="docs/readme/observe-theme-words.webp"></td>
+    <td width="50%"><img alt="The Positions chart for 'a machine that thinks': one lane per book with its chapters, the fourteen best passages placed by position and score, and the passages listed beside it" src="docs/readme/observe-positions.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Theme words.</b> The words that carry a theme, <i>machines and apparatus</i>, across the library, with how steady each one is.</sub></td>
+    <td><sub><b>Positions.</b> Where the passages closest to <i>a machine that thinks</i> sit in each book, chapter by chapter.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="The Compare board with six searches side by side: a machine that thinks, a city in ruins under a dead sun, the calm of a still night at sea, a monster made by science, a voyage beyond the atmosphere, a society with no poverty" src="docs/readme/observe-compare.webp"></td>
+    <td width="50%"><img alt="An axis search from machine to nature: every passage placed along the axis as a dense bell, the words on the line above it, and the passages nearest the nature end listed beside it" src="docs/readme/observe-axis.webp"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Compare.</b> Six searches side by side, from <i>a machine that thinks</i> to <i>a society with no poverty</i>.</sub></td>
+    <td><sub><b>Axis.</b> Every passage placed between <i>machine</i> and <i>nature</i>, with the words that sit along the line.</sub></td>
+  </tr>
+</table>
 
 ### Compose: rework a poem with borrowed words
 
@@ -76,6 +89,13 @@ poem has really moved.
 Then decide how the new words look: underlined, boxed, rounded, struck through with a ghost of the original, bleeding
 like ink, ticked in the margin or numbered like citations, and pushed off register, jittered, skewed, wobbled or
 roughened with grain.
+
+<table>
+  <tr>
+    <td width="50%"><img alt="London in Compose in light mode with the Effects panel open: word highlight styles from underline to struck ghost, and the experimental sliders for misregistration, ink bleed, grain, roughness, wobble, jitter and skew; the swapped words bleed in orange-red" src="docs/readme/compose-effects-panel-light.webp"></td>
+    <td width="50%"><img alt="Ozymandias in Compose in dark mode with the Effects panel open: the word highlight styles and the experimental sliders; the swapped words bleed in acid green" src="docs/readme/compose-effects-panel.webp"></td>
+  </tr>
+</table>
 
 <table>
   <tr>
@@ -120,6 +140,19 @@ sheet ready to cut and fold.
 
 <p align="center">
   <img alt="The studio in dark mode turning from the cover to the poem spread and a picture spread, then rotating a picture frame" src="docs/readme/studio-anim.webp" width="80%">
+</p>
+
+Export a reader PDF at the finished page size, or a booklet sheet imposed with cut and fold marks. The dialog shows
+the pages as they will print.
+
+<p align="center">
+  <img alt="The Export dialog for ELDORADO 404 on Reader PDF, previewing the cover with a giant ELDO RADO 404, the page of replaced words with an orange 13, the poem and a picture page" src="docs/readme/export-dialog.webp" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Three pages of the exported REALMS OF NOISE reader PDF: the cover with a grey engraving, a cyan slab and an offset title, the Keats poem with cyan marks, and a black page with the Earth at night and LOST" src="docs/readme/export-reader.webp" width="100%">
+  <br>
+  <sub>Pages from the exported reader PDF of <b>Realms of Noise</b>.</sub>
 </p>
 
 ### Projects and the sample
