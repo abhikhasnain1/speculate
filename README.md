@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
-    <img alt="Speculate" src="docs/readme/banner-light.svg" width="100%">
+    <img alt="Speculate: a computational co-creative tool" src="docs/readme/banner-light.svg" width="100%">
   </picture>
 </p>
 
@@ -12,9 +12,15 @@
   <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-4D7C0F?style=flat-square">
 </p>
 
-**Speculate is a desktop studio for making new writing out of old texts.** Bring in books and poems, and Speculate reads
-them into a map of meaning. Ask that map questions in your own words, rework a poem with words the books lend you, and
-print the result as a small zine, with every new word still pointing back to the passage it came from.
+<p align="center">
+  <b>Steer procedural compositions with words from vector-embedded passages.</b><br>
+  <b>Give your new textual artefacts a handheld home as printed zines.</b>
+</p>
+
+Speculate is a computational co-creative tool for writing with other people's words. An embedding model reads your
+books and maps every passage by meaning. You search that map, gather passages, then rework a poem by swapping its words
+for words of the same grammatical kind drawn from them. You choose each one, and each one stays cited to its source.
+Steer toward a theme, test whether the poem really moved, and print the result as a zine.
 
 <p align="center">
   <img alt="A 3D map of 17,944 passages from 21 science fiction books turning slowly, its clusters in orange, blue, violet, green and red" src="docs/readme/observe-3d-anim.webp" width="100%">
