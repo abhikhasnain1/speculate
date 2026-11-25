@@ -44,15 +44,15 @@ Windows 10 or 11.
 ### Observe: ask the library a question
 
 Every passage of every book becomes a point on a map, placed by what it means rather than the words it uses. Type
-*a machine that thinks*, *a descent into the dark* or *sea + storm − calm*, and the closest passages light up,
+*the last light of the sun going out*, *a machine that thinks* or *sea + storm − calm*, and the closest passages light up,
 numbered, with the text beside them. Turn the map in 3D, group it by theme, colour it by region, decade or author, and
 find the outliers, the bridges and the words that make a book read the way it does. Save what you find as a group of
 passages.
 
 <p align="center">
-  <img alt="The 3D Observe map of 21 science fiction books in five coloured clusters, with the ten passages closest to 'a machine that thinks' numbered on it" src="docs/readme/observe-3d.webp" width="100%">
+  <img alt="The 3D Observe map of 21 science fiction books in five coloured clusters on white, with the ten passages closest to 'the last light of the sun going out' numbered on it" src="docs/readme/observe-3d-light.webp" width="100%">
   <br>
-  <sub>Twenty-one science fiction books, 1666 to 1935, in 3D. The clusters are regions of meaning; the numbers are the closest passages to <i>a machine that thinks</i>.</sub>
+  <sub>Twenty-one science fiction books, 1666 to 1935, in 3D. The clusters are regions of meaning; the numbers are the closest passages to <i>the last light of the sun going out</i>.</sub>
 </p>
 
 ### Compose: rework a poem with borrowed words
@@ -62,19 +62,27 @@ passages of a group you chose. Click again for the next one, or right-click for 
 the word's grammar. Lean the swaps toward a theme such as *machines and apparatus*, and a drift meter says whether the
 poem has really moved.
 
-<p align="center">
-  <img alt="Shelley's Ozymandias in Compose with thirteen words swapped, marked in violet, and the source passages beside the poem with their words marked in green" src="docs/readme/compose.webp" width="100%">
-  <br>
-  <sub><i>Ozymandias</i>, reworked with words from stories about the last person alive. Every violet word came from a passage on the right.</sub>
-</p>
+<table>
+  <tr>
+    <td width="50%"><img alt="Blake's London in Compose with words swapped for words from utopian novels, marked in rough orange-red, and the source passages beside the poem" src="docs/readme/compose-light.webp"></td>
+    <td width="50%"><img alt="Shelley's Ozymandias in Compose with thirteen words swapped, marked in violet, and the source passages beside the poem with their words marked in green" src="docs/readme/compose.webp"></td>
+  </tr>
+  <tr>
+    <td><sub>Blake's <i>London</i>, reworked with words from utopias: <i>marks of service, marks of bureaucracy</i>.</sub></td>
+    <td><sub>Shelley's <i>Ozymandias</i>, reworked with words from stories about the last person alive.</sub></td>
+  </tr>
+</table>
 
 Then decide how the new words look: underlined, boxed, rounded, struck through with a ghost of the original, bleeding
 like ink, ticked in the margin or numbered like citations, and pushed off register, jittered, skewed, wobbled or
 roughened with grain.
 
-<p align="center">
-  <img alt="The same poem cycling through word effects in violet and acid green: underline, block, rounded block, struck ghost, ink bleed, then growing misregistration and a glitch with jitter, skew, wobble and grain" src="docs/readme/effects-anim.webp" width="80%">
-</p>
+<table>
+  <tr>
+    <td width="50%"><img alt="London cycling through word effects in orange-red on white" src="docs/readme/effects-anim-light.webp"></td>
+    <td width="50%"><img alt="Ozymandias cycling through word effects in violet and acid green: underline, block, rounded block, struck ghost, ink bleed, then growing misregistration and a glitch with jitter, skew, wobble and grain" src="docs/readme/effects-anim.webp"></td>
+  </tr>
+</table>
 
 ### Zines: lay it out and print it
 
