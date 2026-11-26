@@ -146,14 +146,14 @@ export const LABEL_PAD = 12;
  * centre is near an edge) and dropped when it would overlap a label already placed or a blocked rectangle. A region
  * whose centre is well outside the view gets no label.
  */
-export function placeRegionLabels(
-  items: readonly RegionLabelIn[],
+export function placeRegionLabels<T extends RegionLabelIn = RegionLabelIn>(
+  items: readonly T[],
   width: number,
   height: number,
   blocked: readonly { x: number; y: number; w: number; h: number }[] = [],
-): RegionLabelOut[] {
+): (T & { box: RegionLabelOut['box'] })[] {
   const rects = [...blocked];
-  const out: RegionLabelOut[] = [];
+  const out: (T & { box: RegionLabelOut['box'] })[] = [];
   const hit = (a: { x: number; y: number; w: number; h: number }) =>
     rects.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
   const sorted = [...items].sort((a, b) => b.size - a.size || a.id - b.id);

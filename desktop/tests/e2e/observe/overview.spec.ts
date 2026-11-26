@@ -159,6 +159,26 @@ test('Overview: results light up with rank markers and a hover card; the regions
   await context.close();
 });
 
+test('3D map: clicking a region name selects the region, not the dot behind it', async () => {
+  const { page, context, errors } = await explore();
+  if (!(await has3d(page))) {
+    await context.close();
+    test.skip(true, 'no WebGL in this browser');
+    return;
+  }
+  await page.getByRole('button', { name: 'Regions', exact: true }).click();
+  const label = page.getByTestId('region-label-3d').first();
+  await expect(label).toBeVisible();
+  const name = (await label.textContent())!;
+  const box = (await label.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByText(`region: ${name}`).first()).toBeVisible();
+  await expect(page.getByTestId('passage-card').first()).toBeVisible();
+  await expect(page.locator('.sp-obs-selring')).toHaveCount(0);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
 test('3D map: the Regions button names the regions, Colour: map region tints them', async () => {
   const { page, context, errors } = await explore();
   if (!(await has3d(page))) {

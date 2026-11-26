@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, type MutableRefObject } from 'react';
 import type { RegionItem } from '../../../api/types';
 import { projectPoint, type View } from '../lib/camera3d';
 import {
@@ -12,10 +12,30 @@ import {
 /** On the 3D map the larger zoom is needed before the fine regions replace the coarse ones. */
 export const FINE_ZOOM_3D = 2.5;
 
+/** A label as placed on screen: its box (map pixels) and the region it names. */
+export interface PlacedRegionLabel {
+  box: { x: number; y: number; w: number; h: number };
+  region: RegionItem;
+}
+
+/** The region whose label is under a point on the map (the last drawn wins), or null. */
+export function regionLabelAt(
+  labels: readonly PlacedRegionLabel[],
+  x: number,
+  y: number,
+): RegionItem | null {
+  for (let i = labels.length - 1; i >= 0; i--) {
+    const b = labels[i]!.box;
+    if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return labels[i]!.region;
+  }
+  return null;
+}
+
 /**
  * Region names as billboards over the 3D map: one label at the mean of each region's dots in the layout on screen,
  * coarse regions when zoomed out and fine ones when zoomed in, dropping any label that would overlap a bigger one.
- * Draws SVG text inside the map's overlay (which never takes the pointer).
+ * Draws SVG text inside the map's overlay (which never takes the pointer); the map finds a click on a label through
+ * `placedRef`, which always holds the labels as drawn.
  */
 export function RegionLabels3D({
   regions,
@@ -25,6 +45,7 @@ export function RegionLabels3D({
   width,
   height,
   blocked,
+  placedRef,
 }: {
   regions: RegionView;
   /** The map's positions on screen (flat x, y, z), in the same space `view` projects. */
@@ -34,6 +55,7 @@ export function RegionLabels3D({
   width: number;
   height: number;
   blocked: readonly { x: number; y: number; w: number; h: number }[];
+  placedRef?: MutableRefObject<readonly PlacedRegionLabel[]>;
 }) {
   const level = levelForZoom(zoom, FINE_ZOOM_3D);
   const centres = useMemo(
@@ -62,6 +84,13 @@ export function RegionLabels3D({
     () => placeRegionLabels(items, width, height, blocked),
     [items, width, height, blocked],
   );
+  useEffect(() => {
+    if (!placedRef) return;
+    placedRef.current = placed.map((l) => ({ box: l.box, region: l.region }));
+    return () => {
+      placedRef.current = [];
+    };
+  }, [placed, placedRef]);
   return (
     <g data-testid="region-labels-3d" data-level={level}>
       {placed.map((l) => (

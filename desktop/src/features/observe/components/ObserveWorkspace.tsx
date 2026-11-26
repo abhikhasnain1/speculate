@@ -1931,6 +1931,7 @@ function Explorer({
                 dim={dim}
                 regions={regionView}
                 showRegions={showRegions}
+                onSelectRegion={selectRegion}
                 initialCamera={camera.current}
                 onCameraChange={onCameraChange}
               />

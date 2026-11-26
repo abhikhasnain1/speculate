@@ -12,7 +12,7 @@ import {
 } from 'react';
 import type { ReactNode } from 'react';
 import * as THREE from 'three';
-import type { Hit } from '../../../api/types';
+import type { Hit, RegionItem } from '../../../api/types';
 import { lightTokens, nightTokens } from '../../../ui/tokens';
 import {
   useElementSize,
@@ -60,7 +60,7 @@ import { DIM_ALPHA, type ColourBy, type PointColours } from '../lib/colourBy';
 import { HoverCard, type HoverInfo } from './HoverCard';
 import { useMapStyle } from '../lib/useMapStyle';
 import { ResultMarker, StateRing } from './ResultMarker';
-import { RegionLabels3D } from './RegionLabels3D';
+import { RegionLabels3D, regionLabelAt, type PlacedRegionLabel } from './RegionLabels3D';
 import type { RegionView } from '../lib/regions';
 import type { SavedCamera } from '../lib/session';
 
@@ -101,6 +101,8 @@ export interface MapView3DProps {
   regions?: RegionView | null;
   /** Region names as labels over the map. */
   showRegions?: boolean;
+  /** A click on a region's name on the map: the region is selected, as in the Overview. */
+  onSelectRegion?(region: RegionItem): void;
   /** Where the camera was left; used when it was left in this arrangement, otherwise the map opens at home. */
   initialCamera?: SavedCamera | null;
   /** The camera after the person moved it (a moment after they stop), so it can be remembered. */
@@ -694,6 +696,7 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
     const r = wrap.current!.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   };
+  const placedRegions = useRef<readonly PlacedRegionLabel[]>([]);
   const pickAt = useCallback(
     (at: [number, number]): string => {
       const radius = PICK_RADIUS * Math.min(Math.max(grow, 1), 1.8);
@@ -732,7 +735,8 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
     const at = localPoint(e);
     if (hoverRaf.current) cancelAnimationFrame(hoverRaf.current);
     hoverRaf.current = requestAnimationFrame(() => {
-      const id = pickAt(at);
+      const overLabel = props.onSelectRegion && regionLabelAt(placedRegions.current, at[0], at[1]);
+      const id = overLabel ? '' : pickAt(at);
       setHover((h) => (id ? { id, x: at[0], y: at[1] } : h ? null : h));
     });
   };
@@ -740,7 +744,14 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
     const d = drag.current;
     drag.current = null;
     if (!d || d.travel >= 4) return;
-    const id = pickAt(localPoint(e));
+    const at = localPoint(e);
+    // A region's name is on top of the dots: a click on it picks the region, never the dot behind it.
+    const region = regionLabelAt(placedRegions.current, at[0], at[1]);
+    if (region && props.onSelectRegion) {
+      props.onSelectRegion(region);
+      return;
+    }
+    const id = pickAt(at);
     if (id) onSelect(id);
   };
   const onCancel = () => {
@@ -1091,6 +1102,7 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
             width={size.w}
             height={size.h}
             blocked={regionBlocked}
+            placedRef={placedRegions}
           />
         ) : null}
         {traced.segs.map((s) => (
