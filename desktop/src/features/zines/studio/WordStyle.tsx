@@ -129,7 +129,9 @@ export function useFrameEffects(
     let payload = effectsPayload(cfg) as Raw;
     if (riso.enabled) payload = remapEffects(payload, riso.inks, riso.paper, cat);
     act.update(
-      (x) => ({ block: { ...(x as TextLike).block, effects: payload } }) as Partial<Frame>,
+      // The editor shows the merged effects (Compose, the block, then the frame's own `effects` on top), so what it writes is the
+      // whole answer: the frame's own layer (Add context writes the citation style there) must not sit over it and win.
+      (x) => ({ block: { ...(x as TextLike).block, effects: payload }, effects: {} }) as Partial<Frame>,
       label,
     );
   };
