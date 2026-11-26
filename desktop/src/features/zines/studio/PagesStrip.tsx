@@ -198,7 +198,14 @@ export function PagesStrip() {
         useDoc.getState().setPage(to);
         listRef.current?.querySelectorAll<HTMLElement>('.studio-strip__btn')[to]?.focus();
       }
-    } else if ((e.key === 'Delete' || e.key === 'Backspace') && reader && count > 1) {
+    } else if (
+      (e.key === 'Delete' || e.key === 'Backspace') &&
+      reader &&
+      count > 1 &&
+      e.target === e.currentTarget &&
+      // A page goes only when the page is plainly the thing selected: with frames selected, Delete belongs to them.
+      useDoc.getState().selection.length === 0
+    ) {
       e.preventDefault();
       refocus.current = Math.max(0, i - 1);
       remove(i);

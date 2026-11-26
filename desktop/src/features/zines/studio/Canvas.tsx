@@ -861,6 +861,9 @@ export function Canvas() {
   const pressRef = useRef<{ x: number; y: number; shift: boolean } | null>(null);
   const onDeskPointerDown = (e: RPointerEvent) => {
     const t = e.target as HTMLElement;
+    // Working on the page takes the keyboard off the page strip: otherwise Delete would still be the strip's "delete this page".
+    const held = document.activeElement;
+    if (held instanceof HTMLElement && held.closest('.studio-strip')) held.blur();
     pressRef.current =
       e.button === 0
         ? { x: e.clientX, y: e.clientY, shift: e.shiftKey || e.ctrlKey || e.metaKey }
