@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { launch, open, startDev, type DevServer } from './harness';
+import { has3d, launch, open, startDev, type DevServer } from './harness';
 import { port } from '../../../scripts/test-env.mjs';
 
 // Package 2C against the mock: Group by theme (the switch, one source, kept per database), the map palettes showing
@@ -83,6 +83,51 @@ test('Group by theme: a switch on the map that arranges and names regions per mo
   await expect(page.getByTestId('viewer')).toHaveAttribute('data-grouping', 'theme');
   expect(errors).toEqual([]);
   await context.close();
+});
+
+/** Records every value the 3D map's data-moving attribute takes from now on. */
+async function watchMoving(page: Page) {
+  await page.evaluate(() => {
+    const w = window as unknown as { __moving: string[] };
+    w.__moving = [];
+    const el = document.querySelector('[data-testid="map-3d"]')!;
+    new MutationObserver(() => w.__moving.push(el.getAttribute('data-moving') ?? '')).observe(el, {
+      attributes: true,
+      attributeFilter: ['data-moving'],
+    });
+  });
+}
+const moved = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __moving: string[] }).__moving);
+
+test('Group by theme: the points glide to the new arrangement, and jump with Reduce motion', async () => {
+  const { page, context, errors } = await explore();
+  if (!(await has3d(page))) {
+    await context.close();
+    test.skip(true, 'no WebGL in this browser');
+    return;
+  }
+  await expect(page.getByTestId('map-3d')).toHaveAttribute('data-moving', 'false');
+  await watchMoving(page);
+  await themeButton(page).click();
+  await expect(page.getByTestId('viewer')).toHaveAttribute('data-grouping', 'theme');
+  await expect.poll(() => moved(page)).toContain('true');
+  await expect(page.getByTestId('map-3d')).toHaveAttribute('data-moving', 'false', {
+    timeout: 5000,
+  });
+  await context.close();
+
+  const calm = await explore();
+  await calm.page.emulateMedia({ reducedMotion: 'reduce' });
+  await calm.page.reload();
+  await calm.page.getByTestId('map-3d').waitFor();
+  await watchMoving(calm.page);
+  await themeButton(calm.page).click();
+  await expect(calm.page.getByTestId('viewer')).toHaveAttribute('data-grouping', 'theme');
+  await calm.page.waitForTimeout(1200);
+  expect(await moved(calm.page)).not.toContain('true');
+  expect([...errors, ...calm.errors]).toEqual([]);
+  await calm.context.close();
 });
 
 test('Group by theme: a database with one source cannot use it, and says why (icon and labelled switch)', async () => {

@@ -60,6 +60,7 @@ import { DIM_ALPHA, type ColourBy, type PointColours } from '../lib/colourBy';
 import { HoverCard, type HoverInfo } from './HoverCard';
 import { useMapStyle } from '../lib/useMapStyle';
 import { ResultMarker, StateRing } from './ResultMarker';
+import { blendPositions, easeInOut, POSITION_TWEEN_MS, samePassages, samePositions } from '../lib/positionTween';
 import { RegionLabels3D, regionLabelAt, type PlacedRegionLabel } from './RegionLabels3D';
 import type { RegionView } from '../lib/regions';
 import type { SavedCamera } from '../lib/session';
@@ -323,7 +324,7 @@ function Layers({
 
   const edgeGeometry = useMemo(() => {
     const g = new THREE.BufferGeometry();
-    const e = map.edges.length;
+    const e = showEdges ? map.edges.length : 0;
     const hi = new Float32Array(e * 3);
     const lo = new Float32Array(e * 3);
     for (let j = 0; j < e; j++) {
@@ -336,7 +337,7 @@ function Layers({
     g.setAttribute('position', new THREE.BufferAttribute(hi, 3));
     g.setAttribute('positionLo', new THREE.BufferAttribute(lo, 3));
     return g;
-  }, [map, split]);
+  }, [map, split, showEdges]);
   useEffect(() => () => edgeGeometry.dispose(), [edgeGeometry]);
 
   // Per-instance data, in draw order (faint points first, results, then the selection on top).
@@ -484,7 +485,8 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
   const reduced = prefersReducedMotion();
 
   // Double-precision positions for every projection; the GPU gets the same numbers as a high and a low float32 part.
-  const posD = useMemo(() => map.pos64 ?? Float64Array.from(map.pos), [map]);
+  // A new arrangement of the same passages (Group by theme, or the other layout) glides from the old positions.
+  const { pos: posD, moving } = usePositionTween(map, reduced);
   const split = useMemo(() => splitHiLo(posD), [posD]);
   const pt = useCallback(
     (i: number): Vec3 => [posD[i * 3]!, posD[i * 3 + 1]!, posD[i * 3 + 2]!],
@@ -991,6 +993,7 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
       data-layout={map.layout}
       data-colour={categoryOf ? 'category' : colourBy}
       data-dimmed={dimmedCount}
+      data-moving={moving}
       data-zoom={cam.zoom}
       data-quat={cam.q.map((v) => v.toFixed(6)).join(',')}
       data-target={cam.target.map((v) => v.toPrecision(15)).join(',')}
@@ -1041,7 +1044,7 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
             flags={flags}
             alphas={alphas}
             shaderCam={shaderCam}
-            showEdges={showEdges}
+            showEdges={showEdges && !moving}
             edgeAlpha={n <= 300 ? 0.2 : n <= 2000 ? 0.12 : n <= 8000 ? 0.07 : 0.045}
             radius={(n <= 1500 ? 5 : n <= 6000 ? 3.5 : 2.5) * grow}
             ink={tk['ink-3']}
@@ -1195,6 +1198,61 @@ export const MapView3D = forwardRef<MapViewHandle, MapView3DProps>(function MapV
     </div>
   );
 });
+
+/**
+ * The map's positions in double precision. When the map is replaced by another arrangement of the same passages the
+ * positions glide from the old to the new ones (at once with Reduce motion), `moving` meanwhile.
+ */
+function usePositionTween(map: MapData, reduced: boolean): { pos: Float64Array; moving: boolean } {
+  const target = useMemo(() => map.pos64 ?? Float64Array.from(map.pos), [map]);
+  const [shown, setShown] = useState(target);
+  const [moving, setMoving] = useState(false);
+  const shownRef = useRef(target);
+  const lastMap = useRef(map);
+  const goal = useRef(target);
+  const raf = useRef(0);
+  useLayoutEffect(() => {
+    const prev = lastMap.current;
+    if (prev === map) return;
+    lastMap.current = map;
+    // The same positions again (the edges arriving, say): nothing moves, and a glide under way carries on.
+    if (samePositions(goal.current, target) && samePassages(prev.ids, map.ids)) {
+      goal.current = target;
+      if (!raf.current) {
+        shownRef.current = target;
+        setShown(target);
+      }
+      return;
+    }
+    goal.current = target;
+    cancelAnimationFrame(raf.current);
+    raf.current = 0;
+    const from = shownRef.current;
+    if (reduced || from.length !== target.length || !samePassages(prev.ids, map.ids)) {
+      shownRef.current = target;
+      setShown(target);
+      setMoving(false);
+      return;
+    }
+    const start = Float64Array.from(from);
+    const t0 = performance.now();
+    setMoving(true);
+    const step = (now: number) => {
+      const t = Math.min((now - t0) / POSITION_TWEEN_MS, 1);
+      const next = t >= 1 ? goal.current : blendPositions(start, goal.current, easeInOut(t));
+      shownRef.current = next;
+      setShown(next);
+      if (t < 1) raf.current = requestAnimationFrame(step);
+      else {
+        raf.current = 0;
+        setMoving(false);
+      }
+    };
+    raf.current = requestAnimationFrame(step);
+  }, [map, target, reduced]);
+  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  return { pos: shown.length === target.length ? shown : target, moving };
+}
 
 /** Chooses between the WebGL view and the explanation shown when WebGL is missing or fails. */
 export const MapView3DGuarded = forwardRef<
