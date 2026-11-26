@@ -1,3 +1,29 @@
+# Speculate 1.0.1
+
+A bug-fix release. Projects, libraries and `.speculate` files from 1.0.0 open unchanged.
+
+**Zine Studio**
+- **Delete on a frame never deletes the page.** The page strip only takes Delete when no frame is selected, and clicking
+  the canvas moves the keyboard off the strip.
+- **Word styles show on a poem that has a Context.** Choices in the Effects sheet now apply after **Add context** instead
+  of sitting under the frame's own effects.
+- **A Context that pushes the poem past its frame says so**, with a **Fit text** button that fits it again.
+- **Typing over a selection (Ctrl+A) keeps the text's style:** font, size, colour, bold and the paragraph alignment.
+- **Layers:** the eye and lock sit apart from the row and show on hover or keyboard focus; hiding a layer says so, with
+  **Undo**.
+
+**Observe**
+- **Clicking a region's name on the 3D map selects the region**, as in the Overview, instead of the dot behind the label.
+- **Group by theme and the layout switch glide the points** to their new places over about three quarters of a second;
+  with Reduce motion on they jump.
+- **The first Group by theme is faster.** The neighbour lines between points now pick the k nearest per passage instead
+  of sorting every row: about 18 s down to 2 s for 18,000 passages. The layout itself is unchanged, so existing maps and
+  regions keep their places.
+
+**Packaging**
+- A window saved as maximized no longer appears during a hidden run, and the release smoke test uses its own settings
+  folder.
+
 # Speculate 1.0.0
 
 **A new Welcome screen, and a sample project to open**

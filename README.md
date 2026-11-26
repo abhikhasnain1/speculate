@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-111111?style=flat-square">
+  <img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-111111?style=flat-square">
   <img alt="Windows x86-64" src="https://img.shields.io/badge/platform-Windows%20x86--64-5B5F6B?style=flat-square">
   <img alt="Local-first" src="https://img.shields.io/badge/local--first-7C3AED?style=flat-square">
   <img alt="Embeddings with Ollama" src="https://img.shields.io/badge/embeddings-Ollama-4D7C0F?style=flat-square">
@@ -28,8 +28,8 @@ Steer toward a theme, test whether the poem really moved, and print the result a
 
 ## Download
 
-**[Download Speculate 1.0.0 for Windows](https://github.com/abhikhasnain1/speculate/releases/latest)**: the installer,
-`Speculate-Setup-1.0.0.exe`, or the same app as a zip to unpack and run, `Speculate-1.0.0-win-x64.zip`. For 64-bit
+**[Download Speculate 1.0.1 for Windows](https://github.com/abhikhasnain1/speculate/releases/latest)**: the installer,
+`Speculate-Setup-1.0.1.exe`, or the same app as a zip to unpack and run, `Speculate-1.0.1-win-x64.zip`. For 64-bit
 Windows 10 or 11.
 
 1. Run the installer. It installs for your account only, so it needs no administrator rights, and adds Speculate to
@@ -223,7 +223,7 @@ that Settings can back up and restore.
 
 ## Status
 
-Version **1.0.0** for Windows x86-64. See the [release notes](docs/RELEASE_NOTES.md). The Windows package is an unsigned
+Version **1.0.1** for Windows x86-64. See the [release notes](docs/RELEASE_NOTES.md). The Windows package is an unsigned
 zip and NSIS installer containing `Speculate.exe` with the Python engine beside it; the installer's install, upgrade and
 uninstall cycle has not been run on a clean machine yet (see [packaging/windows/README.md](packaging/windows/README.md)).
 The project has no source-code licence yet, so no open-source grant should be inferred from the repository.
@@ -274,7 +274,7 @@ From the repository root, with Node 24 and a Python 3.12 build environment that 
 
 ```powershell
 & $BuildPython packaging\windows\build_candidate.py --output <folder outside the repository> `
-  --build-id <build-id> --release-version 1.0.0.0
+  --build-id <build-id> --release-version 1.0.1.0
 ```
 
 The build freezes the engine, audits it for copyleft licences, builds the app with electron-builder, generates the

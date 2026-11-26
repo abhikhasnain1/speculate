@@ -4,7 +4,7 @@ Speculate is a local-first desktop application that processes private poems and 
 
 ## Supported versions
 
-Speculate 1.0.0 is the supported version. Security work targets the default development branch and the most recent packaged build.
+Speculate 1.0.1 is the supported version. Security work targets the default development branch and the most recent packaged build.
 
 ## Reporting a vulnerability
 
