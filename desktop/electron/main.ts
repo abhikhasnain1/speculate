@@ -157,7 +157,8 @@ function createWindow(): BrowserWindow {
     webPreferences: { ...SECURE_WEB_PREFERENCES, preload: path.join(__dirname, 'preload.cjs') },
   });
   if (process.platform !== 'darwin') win.setMenuBarVisibility(false);
-  if (bounds.maximized) win.maximize();
+  // maximize() also shows the window, so a hidden run (SPECULATE_HIDDEN=1) must not restore a maximized state.
+  if (bounds.maximized && !hidden) win.maximize();
   if (!hidden) win.once('ready-to-show', () => win.show());
 
   let timer: NodeJS.Timeout | null = null;

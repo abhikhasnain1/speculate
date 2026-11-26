@@ -10,9 +10,14 @@ const { _electron: electron } = require('@playwright/test');
 const env = { ...process.env, ...JSON.parse(envJson), SPECULATE_HIDDEN: '1' };
 for (const k of ['SPECULATE_MOCK', 'SPECULATE_ENGINE_URL', 'VITE_DEV_SERVER_URL', 'ELECTRON_RUN_AS_NODE']) delete env[k];
 
-const app = await electron.launch({ executablePath: exe, args: [], env, timeout: 60_000 });
+// Electron reads the Windows profile folders from the shell, not from APPDATA, so give the run its own settings folder;
+// otherwise it reads (and may write) the real user's window state and preferences.
+const userData = path.join(path.dirname(path.resolve(env.WISP_DATA_DIR)), 'userdata');
+const app = await electron.launch({ executablePath: exe, args: ['--user-data-dir=' + userData], env, timeout: 60_000 });
 const result = { passed: false };
 try {
+  const used = await app.evaluate(({ app }) => app.getPath('userData'));
+  if (path.resolve(used).toLowerCase() !== path.resolve(userData).toLowerCase()) throw new Error('settings folder not isolated: ' + used);
   const page = await app.firstWindow();
   await page.waitForSelector('[data-testid="shell"]', { timeout: 60_000 });
   result.title = await page.title();
