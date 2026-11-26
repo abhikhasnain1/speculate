@@ -1,6 +1,6 @@
 // Layers: the frames of the page in z order, with drag to reorder, rename, show/hide and lock.
 import { useEffect, useRef, useState } from 'react';
-import { InlineEdit } from '../../../ui';
+import { InlineEdit, toastUndo } from '../../../ui';
 import { FRAME_LABEL, byZ } from '../model';
 import { expandGroups } from '../ops';
 import { useDoc } from '../store';
@@ -89,7 +89,7 @@ export function Layers() {
               aria-selected={selected}
               aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
               onKeyDown={(e) => onRowKey(e, f.id, i)}
-              className={`studio-layer ${selected ? 'is-on' : ''} ${f.hidden ? 'is-hidden' : ''} ${over === i ? 'is-over' : ''}`}
+              className={`studio-layer ${selected ? 'is-on' : ''} ${f.hidden ? 'is-hidden' : ''} ${f.locked ? 'is-locked' : ''} ${over === i ? 'is-over' : ''}`}
               draggable
               onDragStart={() => setDrag(f.id)}
               onDragOver={(e) => {
@@ -120,26 +120,32 @@ export function Layers() {
                   label="Layer name"
                 />
               </span>
-              <TBtn
-                className="studio-layer__btn"
-                label={f.hidden ? `Show ${f.name || f.type}` : `Hide ${f.name || f.type}`}
-                local={f.hidden ? 'eye-off' : 'eye'}
-                pressed={f.hidden}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  act.hide(!f.hidden, [f.id]);
-                }}
-              />
-              <TBtn
-                className="studio-layer__btn"
-                label={f.locked ? `Unlock ${f.name || f.type}` : `Lock ${f.name || f.type}`}
-                local={f.locked ? 'lock' : 'unlock'}
-                pressed={f.locked}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  act.lock(!f.locked, [f.id]);
-                }}
-              />
+              {/* the eye and the lock sit apart from the row's own click area, show on hover or focus (or when they are on),
+                  and hiding says so with an Undo: a stray click on a row must not hide it unseen */}
+              <span className="studio-layer__acts">
+                <TBtn
+                  className="studio-layer__btn"
+                  label={f.hidden ? `Show ${f.name || f.type}` : `Hide ${f.name || f.type}`}
+                  local={f.hidden ? 'eye-off' : 'eye'}
+                  pressed={f.hidden}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const name = f.name || FRAME_LABEL[f.type];
+                    act.hide(!f.hidden, [f.id]);
+                    if (!f.hidden) toastUndo(`${name} hidden.`, () => act.hide(false, [f.id]));
+                  }}
+                />
+                <TBtn
+                  className="studio-layer__btn"
+                  label={f.locked ? `Unlock ${f.name || f.type}` : `Lock ${f.name || f.type}`}
+                  local={f.locked ? 'lock' : 'unlock'}
+                  pressed={f.locked}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    act.lock(!f.locked, [f.id]);
+                  }}
+                />
+              </span>
             </li>
           );
         })}

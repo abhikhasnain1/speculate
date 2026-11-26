@@ -12,6 +12,7 @@ import type { Frame, Page, ZineV2 } from '../../../src/features/zines/model';
 import { useDoc, useView } from '../../../src/features/zines/store';
 import { act } from '../../../src/features/zines/studio/actions';
 import { Layers } from '../../../src/features/zines/studio/Layers';
+import { Toaster, clearToasts } from '../../../src/ui';
 
 const BOX = { x: 0.1, y: 0.1, w: 0.3, h: 0.2 };
 const shape = (id: string, group: string | null = null): Frame => ({
@@ -104,5 +105,28 @@ describe('the layers list', () => {
     const order = screen.getAllByRole('option').map((r) => r.getAttribute('data-layer-id'));
     expect(order[0]).not.toBe(topId);
     expect(order[1]).toBe(topId);
+  });
+});
+
+describe('the layers list eye', () => {
+  it('hiding a layer says so with an Undo, and the eye is reachable by keyboard', async () => {
+    clearToasts();
+    load([page('p1', [{ ...shape('a'), name: 'Blue box' }])]);
+    render(
+      <>
+        <Layers />
+        <Toaster />
+      </>,
+    );
+    const eye = screen.getByRole('button', { name: 'Hide Blue box' });
+    // apart from the row's own click area
+    expect(eye.closest('.studio-layer__acts')).not.toBeNull();
+    eye.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(useDoc.getState().pages[0]!.frames[0]!.hidden).toBe(true);
+    // the row is not selected by that click, and the toast offers the way back
+    expect(useDoc.getState().selection).toEqual([]);
+    await userEvent.click(await screen.findByRole('button', { name: /undo/i }));
+    expect(useDoc.getState().pages[0]!.frames[0]!.hidden).toBe(false);
   });
 });

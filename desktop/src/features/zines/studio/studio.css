@@ -928,6 +928,25 @@
   width: var(--bar-icon, 18px);
   opacity: 0.7;
 }
+/* The eye and the lock are set apart from the row (a gap and a hairline), appear only when the row is hovered or has focus,
+   and stay shown while they are on, so a click meant to select a layer does not land on them by accident. */
+.studio-layer__acts {
+  display: flex;
+  align-items: center;
+  gap: var(--bar-gap, 2px);
+  margin-inline-start: 8px;
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--hairline);
+}
+.studio-layer__acts .studio-layer__btn {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.studio-layer:hover .studio-layer__btn,
+.studio-layer:focus-within .studio-layer__btn,
+.studio-layer__acts .studio-layer__btn[aria-pressed='true'] {
+  opacity: 1;
+}
 /* the hide and lock buttons are the bar's own (TBtn): size, icon, hover, pressed and focus come from the shared rules */
 
 /* riso panel */

@@ -192,3 +192,32 @@ for (const wait of [0, 1500]) {
     await context.close();
   });
 }
+
+test('The Layers eye shows only on the hovered row, and hiding offers Undo', async () => {
+  const { page, context } = await open(browser, `${dev.url}/#/zines`, { width: 1440, height: 900 });
+  const rect = (id: string, y: number): J =>
+    base(
+      id,
+      'shape',
+      { x: 0.1, y, w: 0.3, h: 0.1 },
+      { kind: 'rect', fill: '#222222', stroke: null, stroke_w: 0, name: id },
+    );
+  await studioWith(page, (i) => (i === 1 ? [rect('One', 0.1), rect('Two', 0.4)] : []));
+  await page.getByRole('tab', { name: /Layers/ }).click();
+  const eye = (name: string) => page.getByRole('button', { name: `Hide ${name}` });
+  const opacity = (name: string) => eye(name).evaluate((e) => getComputedStyle(e).opacity);
+  await expect(eye('One')).toHaveCount(1);
+  expect(await opacity('One')).toBe('0');
+  await page.locator('[data-layer-id="One"]').hover();
+  await expect.poll(() => opacity('One')).toBe('1');
+  expect(await opacity('Two')).toBe('0');
+  await eye('One').click();
+  await expect(page.getByText('One hidden.')).toBeVisible();
+  await page
+    .getByText('One hidden.')
+    .locator('xpath=ancestor::*[.//button[normalize-space()="Undo"]][1]')
+    .getByRole('button', { name: 'Undo' })
+    .click();
+  await expect(eye('One')).toHaveCount(1);
+  await context.close();
+});
