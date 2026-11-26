@@ -12,6 +12,7 @@ import { useFits, useView } from '../store';
 import { commitEditorText } from './textCommit';
 import { PX_PER_MM } from './overlays';
 import { createZineExtensions } from './fontSize';
+import { typeOver } from './typeOver';
 
 export const useActiveEditor = create<{ editor: Editor | null; set: (e: Editor | null) => void }>(
   (set) => ({
@@ -42,7 +43,7 @@ function hold(e: KeyboardEvent) {
   if (e.key.length === 1) {
     if (live) {
       live.commands.focus();
-      live.commands.insertContent(e.key);
+      if (!typeOver(live.view, e.key)) live.commands.insertContent(e.key);
     } else held += e.key;
   } else if (e.key === 'Backspace' && !live) held = held.slice(0, -1);
   else return;

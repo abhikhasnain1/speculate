@@ -13,6 +13,7 @@ import { PX_PER_PT } from '../units';
 import { act } from './actions';
 import type { SizeFieldControl } from './SizeField';
 import type { ZineSizeControl } from './ZineFormatBar';
+import { KeepLookWhenTyping } from './typeOver';
 
 /** Any size from 1 pt to 999 pt, decimals included. There is no list of sizes and nothing snaps to one. */
 export const MIN_PT = 1;
@@ -83,6 +84,7 @@ export function createZineExtensions() {
   );
   return [
     ...base,
+    KeepLookWhenTyping,
     Extension.create({
       name: 'zineSizeShortcuts',
       addKeyboardShortcuts() {

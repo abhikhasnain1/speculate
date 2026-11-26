@@ -127,3 +127,68 @@ test('Adding a Context that makes the poem overflow says so and offers Fit text'
   await expect(box).toHaveAttribute('data-fit-overflow', 'false');
   await context.close();
 });
+
+const textFrame = (id: string, box: J, t: string, runs: J[], extra: J = {}): J =>
+  base(id, 'text', box, {
+    delta: { text: t, runs },
+    ...textOpts,
+    name: 'Text',
+    size: 4.2,
+    ...extra,
+  });
+
+/** What the first text frame of the open page holds now. */
+const deltaNow = (page: Page) =>
+  page.evaluate(async () => {
+    const p = '/src/features/zines/store.ts';
+    const m: any = await import(/* @vite-ignore */ p);
+    const d = m.useDoc.getState();
+    return d.pages[d.pageIndex].frames.find((f: any) => f.type === 'text').delta as J;
+  });
+
+for (const wait of [0, 1500]) {
+  test(`Ctrl+A then typing keeps the formatting of the replaced text (${wait ? 'after the editor settles' : 'at once'})`, async () => {
+    const { page, context } = await open(browser, `${dev.url}/#/zines`, {
+      width: 1440,
+      height: 900,
+    });
+    const runs = [
+      {
+        start: 0,
+        end: 17,
+        bold: true,
+        italic: true,
+        color: '#aa2200',
+        font: 'mono',
+        size_mult: 1.5,
+      },
+    ];
+    await studioWith(page, (i) =>
+      i === 1
+        ? [textFrame('t', { x: 0.1, y: 0.1, w: 0.8, h: 0.3 }, 'Hello brave world!!', runs)]
+        : [],
+    );
+    const b = (await page.locator('.studio-page [data-frame-id="t"]').boundingBox())!;
+    await page.mouse.dblclick(b.x + 12, b.y + 12);
+    await expect(page.locator('.ProseMirror')).toBeFocused();
+    await page.waitForTimeout(wait);
+    await page.keyboard.press('Control+a');
+    await page.keyboard.type('Quiet');
+    await expect(page.locator('.ProseMirror')).toHaveText('Quiet');
+    await page.waitForTimeout(600);
+    const d = await deltaNow(page);
+    expect(d.text).toBe('Quiet');
+    expect(d.runs).toEqual([
+      expect.objectContaining({
+        start: 0,
+        end: 5,
+        bold: true,
+        italic: true,
+        color: '#aa2200',
+        font: 'mono',
+        size_mult: 1.5,
+      }),
+    ]);
+    await context.close();
+  });
+}
