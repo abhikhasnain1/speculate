@@ -35,12 +35,13 @@
   back) and Ctrl+A selects every row. Compose's undo works with the Effects drawer open, and in Observe Delete removes a
   focused Compare card or label example.
 
-**Five zines in the sample project**
-- The sample now carries five zines made in Speculate, each showing different parts of Compose and the Zine Studio:
+**Ten zines in the sample project**
+- The sample now carries ten zines made in Speculate, each showing different parts of Compose and the Zine Studio:
   *The Machine Tyger*, *Signals from Mars* (two-ink riso, Goble's *War of the Worlds* plates), *Herland Field Notes* (16
   pages, poems facing their source passages), *The Last Person Alive* (a 120 x 150 mm night zine) and *Machines and
-  Apparatus* (three-ink riso with Edison's patent drawings). Every picture is public domain or CC0 and is credited on the
-  zine's colophon.
+  Apparatus* (three-ink riso with Edison's patent drawings), and five in a black, violet and acid-green glitch style:
+  *Broken Monument*, *Glitch London*, *Eldorado 404*, *Realms of Noise* and the 8-page mini booklet *Ozymandias 404
+  Mini*. Every picture is public domain or CC0 and is credited in its zine.
 - Fixes found while making them: a poem with an epigraph no longer opens on a page holding only the epigraph; the project
   export names a version in the Trash and offers to remove it from the project; the riso preview note shows its dash;
   the export dialog previews poems correctly; several selected frames can be rotated from the Inspector; drawing a line

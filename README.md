@@ -202,7 +202,7 @@ cut and fold marks; the export dialog previews the output.
 
 A project groups texts, databases, groups, poems and zines, and exports as a single `.speculate` archive that another
 installation can import. The bundled sample project, *What's in a Sci-Fi Poem*, contains 21 public-domain science
-fiction books (1666 to 1935), 36 poems, a saved theme and five zines; **Open the sample** on the Welcome screen imports
+fiction books (1666 to 1935), 36 poems, a saved theme and ten zines; **Open the sample** on the Welcome screen imports
 it. The in-app Wiki documents each feature with examples from the sample.
 
 ## How it works

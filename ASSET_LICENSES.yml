@@ -198,7 +198,7 @@ assets:
   - path: "docs/readme/*"
     path_kind: glob
     status: original
-    source: "README banner (drawn as SVG) and screenshots and animations of Speculate showing the sample project and two zines made from it"
+    source: "README banner (drawn as SVG) and screenshots and animations of Speculate showing the sample project and zines made from it"
     author: "Speculate project contributors"
     license: "Project-authored; the zine pictures show public-domain text and public-domain or CC0 pictures, credited on each zine's colophon."
     usage: "Pictures on the repository's README."

@@ -7,7 +7,7 @@ Speculate.exe) and open Speculate.exe. No Python, Node or PowerShell is needed. 
 What it is: a local-first studio for reading across texts and composing with them. Add books and poems, embed them
 into databases, explore a database as a map of meaning in Observe, rework a poem in Compose with words taken from the
 passages you found, and lay out a zine you can export as a print-ready PDF. On the Welcome screen, Open the sample
-loads a ready-made project with 21 public-domain science fiction books, 36 poems and five zines.
+loads a ready-made project with 21 public-domain science fiction books, 36 poems and ten zines.
 
 Ollama (https://ollama.com) is a separate, free download. Speculate needs it, with an embedding model such as
 nomic-embed-text (ollama pull nomic-embed-text), to embed new books and to read a new search. Opening the sample's

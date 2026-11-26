@@ -12,14 +12,16 @@ archive, see `docs/project-archive-format.md`).
   and night, bundled in the renderer; the card shows the one that matches the theme).
 - The archive adds roughly its own size to the installer; it is imported into the user's library only on click.
 
-## The 1.0.0 sample (2026-11-23, with five zines)
+## The 1.0.0 sample (2026-11-25, with ten zines)
 
-- **Not in git** (115 MB; `.gitignore` keeps it out). Before a release build, copy it into this folder of the checkout the
+- **Not in git** (120 MB; `.gitignore` keeps it out). Before a release build, copy it into this folder of the checkout the
   build runs from.
-- **The file:** 120,200,412 bytes, sha256 `fb9eb0b2db1f4a83b76e2c7fe6a146c6bc962c9b3af4ccf51571600f0a08053a`, saved by
+- **The file:** 125,317,970 bytes, sha256 `ce56a3d3f8501d68f397b84ce0af8f83861f92a67b65924ed6a06b4f501e5104`, saved by
   Speculate 1.0.0 with the prepared theme words.
 - **How it was made:** entirely through the app's interface.
 - **Contents:** 21 books and 36 poems, 2 databases (Standard options), 4 groups, the theme "Machines and apparatus", 9
-  reworked poems, and five zines: "The Machine Tyger", "Signals from Mars" (two-ink riso), "Herland Field Notes" (16
-  pages), "The Last Person Alive" (120 x 150 mm, night palette) and "Machines and Apparatus" (three-ink riso). The zines
-  carry 15 public-domain or CC0 pictures, each credited with its source and licence on its zine's colophon.
+  reworked poems, and ten zines: "The Machine Tyger", "Signals from Mars" (two-ink riso), "Herland Field Notes" (16
+  pages), "The Last Person Alive" (120 x 150 mm, night palette), "Machines and Apparatus" (three-ink riso), and five in a
+  black, violet and acid-green glitch style: "BROKEN MONUMENT", "GLITCH LONDON", "ELDORADO 404", "REALMS OF NOISE" and
+  the 8-page mini booklet "OZYMANDIAS 404 MINI". The zines carry 18 public-domain or CC0 pictures, each credited in
+  its zine.
