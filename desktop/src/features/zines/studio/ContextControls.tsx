@@ -28,6 +28,7 @@ import { useFrameVersion } from '../render/version';
 import { linkedPlace } from '../render/ContextBody';
 import { resolveVariantConfig } from '../render/variantEffects';
 import { act } from './actions';
+import { fitTextNow } from './fitNow';
 import { BarPopover } from './FramePanels';
 import { ColourPanel } from './ColourControl';
 import { isInk } from '../model';
@@ -125,6 +126,7 @@ export function addContextFor(
     return;
   }
   const size = useFits.getState().info[comp.id]?.size ?? comp.size;
+  const wasOver = Boolean(useFits.getState().info[comp.id]?.overflow);
   const base = newContextFor(comp, { w: 1, h: 1 });
   const ctx: CompContextFrame = {
     ...base,
@@ -161,6 +163,34 @@ export function addContextFor(
       }),
     { select: [ctx.id], pageIndex: target },
   );
+  if (!cites && !wasOver) tellIfPoemOverflows(comp.id);
+}
+
+/**
+ * Numbering the changed words (what Add context does to a poem that did not cite them) takes room: the lines get taller
+ * and the right margin narrower. When that pushes the poem past its frame, say so once it has been drawn again and offer
+ * Fit text, as the overflow tab does; the frame's own size is left for the person to decide.
+ */
+function tellIfPoemOverflows(compId: string): void {
+  window.setTimeout(() => {
+    if (!useFits.getState().info[compId]?.overflow) return;
+    const found = findComposition(useDoc.getState().pages, compId);
+    if (!found) return;
+    const poem = found.frame;
+    toast({
+      tone: 'warning',
+      title: 'The poem no longer fits its frame',
+      description: 'Numbering the changed words takes more room. Fit text shrinks the poem to fit.',
+      action: {
+        label: 'Fit text',
+        onClick: () => {
+          // the edit applies to the open page: the new Context's page is open, so go back to the poem first
+          useDoc.getState().select([poem.id], found.pageIndex);
+          fitTextNow(poem);
+        },
+      },
+    });
+  }, 300);
 }
 
 export function CompositionContextTools({ f }: { f: CompositionFrame }) {
