@@ -165,6 +165,39 @@ describe('the candidate list', () => {
     expect(calls.onPick).toHaveBeenCalledTimes(1);
   });
 
+  it('with more words than the engine sends, the count is the whole list and a search reaches the rest', async () => {
+    const ctx = mount();
+    // the engine sends 500 at a time; the mock group has fewer, so it is asked for 3 here
+    const handle = ctx.engine.handle.bind(ctx.engine);
+    const all: string[] = [];
+    ctx.engine.handle = (method: string, path: string, body: unknown) => {
+      if (method === 'GET' && path.includes('/candidates?') && !all.length) {
+        const full = handle(method, path, body).body as { items: { form: string }[] };
+        all.push(...full.items.map((i) => i.form));
+      }
+      return handle(method, path.replace('limit=500', 'limit=3'), body);
+    };
+    await screen.findByTestId('compose-forms');
+    await userEvent.click(screen.getByTestId('compose-language-toggle'));
+    await userEvent.click(screen.getByTestId('compose-candidates-open'));
+    await screen.findByTestId('compose-candidates-list');
+    const options = () =>
+      screen.getAllByRole('option').map((o) => o.querySelector('.cmp-cl__word')?.textContent ?? '');
+    expect(all.length).toBeGreaterThan(4);
+    expect(options()).toEqual(all.slice(0, 3));
+    const box = screen.getByTestId('compose-candidates');
+    expect(box.textContent).toContain(`${all.length} verbs`);
+    expect(screen.getByTestId('compose-candidates-more').textContent).toBe(
+      `The first 3 of ${all.length}. Search to find any of the others.`,
+    );
+    const last = all[all.length - 1]!;
+    await userEvent.keyboard(last);
+    await waitFor(() => expect(options()).toContain(last));
+    expect(ctx.engine.requests.some((r) => r.path.includes(`q=${last}`))).toBe(true);
+    expect(screen.queryByTestId('compose-candidates-more')).toBeNull();
+    expect(box.textContent).toContain(` of ${all.length} verbs`);
+  });
+
   it('without a group there is no list to open, and it says why', async () => {
     const { calls } = mount({
       query: null,

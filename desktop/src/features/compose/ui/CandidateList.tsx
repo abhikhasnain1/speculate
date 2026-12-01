@@ -23,8 +23,12 @@ export interface CandidateListProps {
 
 /**
  * The ranked, searchable list of the words a click could swap in. A popover opened only from the word panel, never in
- * the way of click-to-swap. The list is ranked by the engine (best passage first); the search filters it as you type,
- * Up and Down move through it, Enter chooses and Escape closes. Choosing ends the list.
+ * the way of click-to-swap. The list is ranked by the engine in the order a click goes through (best passage first, then
+ * the words most distinctive to the group); the search filters it as you type, Up and Down move through it, Enter
+ * chooses and Escape closes. Choosing ends the list.
+ *
+ * The engine sends the first 500 words. When a group has more, the count still says how many there are, the end of the
+ * list says the rest are reached by searching, and a search asks the engine, which looks through all of them.
  *
  * The ranking comes from the engine (`ranking` on the request): "source" by default, "theme" while steering is on (3C),
  * which softly re-ranks the same words toward the chosen theme. Each word then carries a small bar for how well it fits.
@@ -42,7 +46,20 @@ export function CandidateList({
   const [active, setActive] = useState(0);
   const listId = useId();
   const q = useCandidateList(open && query ? { ...query, steer: steer?.input ?? null } : null);
-  const items = useMemo(() => filterCandidates(q.data?.items ?? [], text), [q.data, text]);
+  const typed = text.trim();
+  /** More words than the first page: a search has to go to the engine to reach the rest. */
+  const partial = Boolean(q.data && q.data.total > q.data.items.length);
+  const found = useCandidateList(
+    open && query && partial && typed ? { ...query, steer: steer?.input ?? null, q: typed } : null,
+  );
+  // Until the engine answers, the loaded words that match are shown; its answer is filtered by what is typed now.
+  const searched = partial && typed && found.data ? found.data : null;
+  const items = useMemo(
+    () => filterCandidates(searched?.items ?? q.data?.items ?? [], text),
+    [searched, q.data, text],
+  );
+  const matching =
+    searched && searched.query === typed.toLowerCase() ? searched.total : items.length;
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
     if (!open) {
@@ -110,8 +127,8 @@ export function CandidateList({
               ? 'Loading…'
               : q.isError
                 ? ''
-                : text.trim()
-                  ? `${items.length} of ${q.data?.total ?? 0} ${noun}`
+                : typed
+                  ? `${matching} of ${q.data?.total ?? 0} ${noun}`
                   : `${q.data?.total ?? 0} ${noun}`}
           </span>
         </header>
@@ -183,6 +200,16 @@ export function CandidateList({
                 </span>
               </li>
             ))}
+            {partial && !typed ? (
+              <li
+                className="cmp-cl__more"
+                role="presentation"
+                data-testid="compose-candidates-more"
+              >
+                The first {q.data?.items.length} of {q.data?.total}. Search to find any of the
+                others.
+              </li>
+            ) : null}
           </ul>
         )}
         {steer ? (
@@ -197,8 +224,8 @@ export function CandidateList({
           </p>
         ) : (
           <p className="cmp-cl__foot">
-            Ranked by the passage each word comes from, best first. Choosing one swaps it in like a
-            click.
+            Best passage first; within a passage, the words most distinctive to this group first.
+            Choosing one swaps it in like a click.
           </p>
         )}
       </div>

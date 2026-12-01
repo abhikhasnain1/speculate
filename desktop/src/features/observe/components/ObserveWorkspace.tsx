@@ -140,9 +140,12 @@ import { MissingRegions } from './MissingRegions';
 import { missingRegions, regionPresence } from '../lib/presence';
 import {
   activePicks,
+  isSearchResults,
   keywordSelection,
+  NO_SELECTION_NOTE,
   mustFromPicks,
   selectionLabel,
+  showWordsNote,
   togglePick,
 } from '../lib/words';
 import { QueryBar, type QueryBarHandle } from './QueryBar';
@@ -1267,10 +1270,14 @@ function Explorer({
     return mergeDim(dimmedPoints(map, flt.matching), byScore);
   }, [map, flt.matching, labelScores, liveLabel?.threshold]);
 
-  // ---- distinctive words for the selection (a region, the filters or an open group), and what the filters leave out
+  // ---- distinctive words for the selection (an open group, a region, the filters or the results of a search), and what
+  // the filters leave out
   const [picked, setPicked] = useState<string[]>([]);
   /** The words picked from the list, as far as the applied Must contain still says so. */
   const picks = useMemo(() => activePicks(picked, flt.must), [picked, flt.must]);
+  /** The passages a search put on screen, as one key: the words are asked again only when the results change. */
+  const resultKey =
+    !groupMode && spec && picks.length === 0 ? hits.map((h) => h.chunk_id).join(' ') : '';
   const wordsSel = useMemo(
     () => ({
       groupId: groupMode || picks.length > 0 ? groupId : undefined,
@@ -1280,8 +1287,9 @@ function Explorer({
       only: flt.only,
       // The picked words refine the selection: the list is still about the selection without them.
       must: picks.length > 0 ? null : flt.must,
+      resultIds: resultKey ? resultKey.split(' ') : undefined,
     }),
-    [groupMode, groupId, picks, spec, regionSel, grouping, flt.only, flt.must],
+    [groupMode, groupId, picks, spec, regionSel, grouping, flt.only, flt.must, resultKey],
   );
   const kwInput = useMemo(
     () => (flt.ready ? keywordSelection(wordsSel) : null),
@@ -2060,6 +2068,11 @@ function Explorer({
                 selectedId={selectedId}
                 onSelect={select}
               />
+              {showWordsNote(wordsSel) ? (
+                <p className="t-meta sp-obs-kw-note" data-testid="kw-note">
+                  {NO_SELECTION_NOTE}
+                </p>
+              ) : null}
               {kwInput || missing.length > 0 ? (
                 <>
                   {kwInput ? (
@@ -2070,7 +2083,9 @@ function Explorer({
                       error={kwQ.isError ? kwQ.error.message : undefined}
                       onRetry={() => void kwQ.refetch()}
                       picked={picks}
-                      onPick={pickWord}
+                      // Search results: picking a word would run the search again over other passages, so the words
+                      // are shown only (see DistinctiveWords).
+                      onPick={isSearchResults(wordsSel) ? undefined : pickWord}
                       onSave={() => sac.save(saveContext(), { sig: currentSig() })}
                       saveDisabledReason={canSave ? undefined : (noReason ?? 'Run a query first')}
                     />

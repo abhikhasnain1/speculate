@@ -27,15 +27,17 @@ const box = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
 function setup() {
   const { api, engine } = directMockApi();
   const v = [...engine.variantStore.values()].find((x) => x.name === 'Rain pass')!;
-  // change a few words, as the Compose cycle does
-  const toks = (
-    engine.handle('GET', `/v2/variants/${v.id}`, null).body as {
-      variant: { tokens: { char_start: number; char_end: number; is_word: boolean }[] };
-    }
-  ).variant.tokens;
+  // change a few words, as the Compose cycle does (the words are read again after each swap: a new word of another
+  // length moves the ones after it)
+  const words = () =>
+    (
+      engine.handle('GET', `/v2/variants/${v.id}`, null).body as {
+        variant: { tokens: { char_start: number; char_end: number; is_word: boolean }[] };
+      }
+    ).variant.tokens.filter((t) => t.is_word);
   let done = 0;
-  for (const tok of toks) {
-    if (!tok.is_word || done >= 4) continue;
+  for (let k = 0; k < words().length && done < 4; k++) {
+    const tok = words()[k]!;
     const r = engine.handle('POST', `/v2/variants/${v.id}/cycle`, {
       expected_revision: v.revision,
       char_start: tok.char_start,

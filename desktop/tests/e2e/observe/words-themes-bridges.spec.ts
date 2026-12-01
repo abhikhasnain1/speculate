@@ -83,6 +83,29 @@ test('a region, then its words, then a word: the results are filtered to passage
   await context.close();
 });
 
+test('before a search a quiet note says how to get words; a plain search then gets its own words', async () => {
+  const { page, context, errors } = await explore();
+  const note = page.getByTestId('kw-note');
+  await expect(note).toHaveText(
+    'Search, select a region, filter, or open a group to see its distinctive words.',
+  );
+  await expect(page.getByTestId('distinctive-words')).toHaveCount(0);
+  await page.getByTestId('query-input').fill('rain');
+  await page.getByTestId('query-input').press('Enter');
+  await expect(page.getByTestId('passage-card').first()).toBeVisible();
+  const section = page.getByTestId('distinctive-words');
+  await expect(section).toContainText('in these search results');
+  await expect(note).toHaveCount(0);
+  const words = section.getByTestId('kw-word');
+  await expect(words.first()).toBeVisible();
+  // the words describe the results; picking one would search again over other passages, so they are shown only
+  expect(await words.first().evaluate((el) => el.tagName)).toBe('SPAN');
+  await expect(section.getByRole('button', { name: /^rain/ })).toHaveCount(0);
+  await expect(page.getByTestId('kw-save')).toHaveCount(0);
+  expect(errors).toEqual([]);
+  await context.close();
+});
+
 test('the section is named so it cannot be mistaken for the Distinctive passages search', async () => {
   const { page, context } = await explore();
   if (!(await toOverview(page))) {

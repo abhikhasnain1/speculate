@@ -24,7 +24,7 @@ import type {
   TrashKind,
 } from '../api/types';
 import { buildMockRegions, type MockBridge, type MockRegions } from './regions';
-import { keynessWords } from './keywords';
+import { fold, keynessWords } from './keywords';
 import { changedWordCount } from '../lib/changedWords';
 import { articleFix, sameNumber } from '../lib/grammar';
 import { guessTag, inflect, keepFormCandidates, lemmaOf } from './language';
@@ -2774,6 +2774,11 @@ export class MockEngine {
     return out;
   }
 
+  /**
+   * The group's swap words, as the engine orders them (observe.py `lexicon`): every word of every passage (no cap), the
+   * best-ranked passage a word comes from first, then the words most distinctive to the group's passages against the
+   * rest of the database (the same keyness as Distinctive words), then the order the words were met in.
+   */
   lexicon(g: GroupRec): Record<string, LexiconForm[]> {
     const lex: Record<string, LexiconForm[]> = {};
     const seen = new Map<string, LexiconForm>();
@@ -2801,7 +2806,31 @@ export class MockEngine {
         });
       }
     }
+    const z = this.groupKeyness(g);
+    const keyOf = (f: LexiconForm) => {
+      const score = z.get(fold(f.form.toLowerCase())) ?? 0;
+      return [Math.min(...f.occurrences.map((o) => o.rank ?? 1e9)), score > 0 ? 0 : 1, -score];
+    };
+    for (const pos of Object.keys(lex)) {
+      const keyed = lex[pos]!.map((f) => ({ f, k: keyOf(f) }));
+      keyed.sort((a, b) => a.k[0]! - b.k[0]! || a.k[1]! - b.k[1]! || a.k[2]! - b.k[2]!); // stable
+      lex[pos] = keyed.map((x) => x.f);
+    }
     return lex;
+  }
+
+  /** Folded word -> keyness of the group's passages against the rest of its database (only words that stand out). */
+  private groupKeyness(g: GroupRec): Map<string, number> {
+    const db = this.find(this.databases, g.db_id);
+    if (!db) return new Map();
+    const m = this.effectiveChunks(db);
+    const mine = new Set(g.stored_members.filter((x) => !x.excluded).map((x) => x.chunk_id));
+    const rows = Array.from({ length: m }, (_, i) => mine.has(this.chunkAt(db, i).id));
+    const size = rows.filter(Boolean).length;
+    if (size === 0 || size === m) return new Map();
+    const texts = Array.from({ length: m }, (_, i) => this.chunkAt(db, i).text);
+    const found = keynessWords(texts, rows, Number.POSITIVE_INFINITY);
+    return new Map(found.words.map((w) => [fold(w.word.toLowerCase()), w.score]));
   }
 
   private groupsRoute(method: string, seg: string[], query: Query, body: Body): MockResponse {

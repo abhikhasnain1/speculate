@@ -34,9 +34,13 @@ async function variantWithMarks(page: Page): Promise<string> {
     const v = d.variants.find((x) => x.name === 'Rain pass')!;
     let done = 0;
     const cur = (await j(`/v2/variants/${v.id}`)).variant;
-    for (const tok of cur.tokens as { char_start: number; char_end: number; is_word: boolean }[]) {
-      if (!tok.is_word || done >= 6) continue;
+    type Tok = { char_start: number; char_end: number; is_word: boolean };
+    const nWords = (cur.tokens as Tok[]).filter((t) => t.is_word).length;
+    for (let k = 0; k < nWords; k++) {
+      if (done >= 6) continue;
       const now = (await j(`/v2/variants/${v.id}`)).variant;
+      // the words are read again each time: a swapped word of another length moves the ones after it
+      const tok = (now.tokens as Tok[]).filter((t) => t.is_word)[k]!;
       const r = await fetch(`/v2/variants/${v.id}/cycle`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

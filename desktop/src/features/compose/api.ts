@@ -146,6 +146,8 @@ export function useComposeEndpoints() {
         keepForm: boolean;
         /** Rank the list toward a theme (3C). Absent: the source order, as ever. */
         steer?: SteerIn | null;
+        /** Only the words whose form or lemma contains this (the engine searches the whole list, not one page). */
+        q?: string;
       },
       signal?: AbortSignal,
     ): Promise<ApiResult<CandidateListOut>> =>
@@ -156,6 +158,7 @@ export function useComposeEndpoints() {
           char_end: p.end,
           group_id: p.groupId,
           keep_form: p.keepForm ? 'true' : null,
+          q: p.q ? p.q : null,
           limit: 500,
         })}${steerQuery(p.steer ?? null)}`,
         undefined,
@@ -248,8 +251,11 @@ export function useWordLanguage(q: WordQuery | null) {
   });
 }
 
-/** The ranked candidate list of a word. Only asked while the list is open. */
-export function useCandidateList(q: (WordQuery & { groupId: string }) | null) {
+/**
+ * The ranked candidate list of a word. Only asked while the list is open. The engine sends the first 500; `q.q` asks it
+ * to search the whole list (used when there are more words than that).
+ */
+export function useCandidateList(q: (WordQuery & { groupId: string; q?: string }) | null) {
   const api = useComposeEndpoints();
   return useQuery({
     queryKey: [
@@ -262,6 +268,7 @@ export function useCandidateList(q: (WordQuery & { groupId: string }) | null) {
       q?.groupId ?? '',
       q?.keepForm ?? false,
       steerKey(q?.steer ?? null),
+      q?.q ?? '',
     ],
     enabled: q !== null,
     staleTime: Infinity,

@@ -819,7 +819,8 @@ test('context: the views and groupings, from the toolbar', async () => {
   // the tracked words are lit in the passage, with the composition's number
   await expect(frameEl(page, 'x1').locator('.fx-pass').first()).toBeVisible();
   await expect(frameEl(page, 'x1').locator('.zc-passage').first()).toContainText(
-    'Rain follows the grey',
+    // the swapped words' sources carry their number in the passage (which words those are follows the click order)
+    /Rain\d* follows the grey/,
   );
   await page.screenshot({ path: `${SHOTS}/zine-context-passages-light.png` });
   await pickView('Replaced words');

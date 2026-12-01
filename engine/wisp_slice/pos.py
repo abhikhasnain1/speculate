@@ -159,7 +159,14 @@ class SpacyCandidateExtractor:
         version = str(metadata.get("version", "")).strip() if isinstance(metadata, dict) else ""
         return f"{self.model_name}@{version}" if version else self.model_name
 
-    def candidates(self, matches: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    def candidates(
+        self, matches: list[dict[str, Any]], *, limit: int | None = MAX_CANDIDATES_PER_POS,
+    ) -> dict[str, list[dict[str, Any]]]:
+        """Source-observed forms per part of speech, best passage first, then the commoner form.
+
+        `limit` keeps the first forms of each part of speech (the v1 engine's cap). Compose (v2) passes None: every
+        word of every passage of the group is a candidate, so a word from a lower-ranked passage is never cut.
+        """
         if not matches:
             return {}
         nlp = self._load()
@@ -268,7 +275,7 @@ class SpacyCandidateExtractor:
             for value in values:
                 value.pop("best_score", None)
             if values:
-                grouped[pos] = values[:MAX_CANDIDATES_PER_POS]
+                grouped[pos] = values if limit is None else values[:limit]
         return grouped
 
     def _load(self) -> Any:

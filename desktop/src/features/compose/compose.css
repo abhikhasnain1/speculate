@@ -1682,6 +1682,7 @@
   white-space: nowrap;
 }
 .cmp-cl__empty,
+.cmp-cl__more,
 .cmp-cl__foot {
   margin: 0;
   padding: 0 2px;

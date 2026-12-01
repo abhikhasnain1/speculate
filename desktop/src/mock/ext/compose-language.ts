@@ -302,12 +302,13 @@ function candidates(
   const kept = query
     ? items.filter((i) => i.form.toLowerCase().includes(query) || i.lemma.includes(query))
     : items;
+  // The click order (the lexicon's: best passage, then most distinctive), as the engine's rank_by_source: a stable sort
+  // keeps it; made forms (no passage) go last, A to Z.
   kept.sort(
     (a, b) =>
       Number(!a.form_match) - Number(!b.form_match) ||
       (a.rank ?? 1e9) - (b.rank ?? 1e9) ||
-      b.count - a.count ||
-      a.form.toLowerCase().localeCompare(b.form.toLowerCase()),
+      (a.generated && b.generated ? a.form.toLowerCase().localeCompare(b.form.toLowerCase()) : 0),
   );
   let listed: Item[] = kept;
   if (steer) {
