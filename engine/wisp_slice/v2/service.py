@@ -36,6 +36,7 @@ class SpeculateService:
             self.embedding = Embedding(self.db, self.library, self.embedders, self.extractor)
             self.observe = Observe(self.db, self.embedding, self.extractor)
             self.keywords = Keywords(self.db, self.embedding, self.observe)
+            self.observe.keywords = self.keywords     # Compose's swap words: most distinctive to the group first
             self.compose = Compose(self.db, self.library, self.observe, self.extractor)
             self.compose.service = self          # steering (3C) reaches the themes and labels through it
             self.zines = Zines(self.db, self.compose, self.observe, self.root)

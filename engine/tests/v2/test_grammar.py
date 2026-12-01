@@ -196,8 +196,8 @@ def test_lexicon_and_cycle_never_offer_a_page_reference(client, make_db, service
     g = mk_group(client, db_id, top_n=6)
     real = service.observe.extractor.candidates
 
-    def with_junk(matches):
-        out = real(matches)
+    def with_junk(matches, **kwargs):
+        out = real(matches, **kwargs)
         for form in ("p.", "xiv", "20"):
             for cand in list(out.get("NOUN", []))[:1]:
                 out["NOUN"].append({**cand, "text": form, "lemma": form})

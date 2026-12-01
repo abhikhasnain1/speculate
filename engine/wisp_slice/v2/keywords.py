@@ -136,6 +136,34 @@ class Keywords:
         return ("region" if has_region else "filters"), rows
 
     # ----- the words ---------------------------------------------------------------
+    def _score(self, db_id: str, payload: dict, min_count: int | None) -> dict[str, Any]:
+        """Scores every word of the selection: the shared step of `run` (the panel) and `word_scores` (Compose)."""
+        self.embedding.get_db(db_id)
+        index = self.embedding.index(db_id)
+        kind, rows = self._rows(db_id, index, payload)
+        corpus, total = self._corpus(index)
+        size = int(rows.sum())
+        out: dict[str, Any] = {"kind": kind, "size": size, "n": len(rows), "corpus": corpus, "words": None}
+        if size == 0 or size == len(rows) or not len(corpus.terms) or corpus.counts.shape[1] == 0:
+            return out
+        selected = np.asarray(corpus.counts.T @ rows.astype(np.float32), dtype=np.float64).ravel()
+        z, over = keyness(selected, total)
+        need = min_count if min_count is not None else (1 if size < SMALL_SELECTION else 2)
+        keep = np.flatnonzero(over & (selected >= need) & (z > 0))
+        out.update(words=keep[np.lexsort((keep, -z[keep]))], selected=selected, total=total, z=z, rows=rows)
+        return out                                                         # ties by word index: deterministic
+
+    def word_scores(self, db_id: str, payload: dict) -> dict[str, float]:
+        """Folded word -> keyness z-score for every word the selection uses more than the rest (no limit).
+
+        The same words, in the same order, as the Distinctive words panel would list with an unlimited `limit`: Compose
+        orders a group's swap words by it (`observe.Observe.lexicon`). A word that is not here does not stand out."""
+        scored = self._score(db_id, payload, None)
+        if scored["words"] is None:
+            return {}
+        terms, z = scored["corpus"].terms, scored["z"]
+        return {terms[t]: float(z[t]) for t in scored["words"].tolist()}
+
     def run(self, db_id: str, payload: dict) -> dict:
         reject_unknown(payload, SELECTION_KEYS | {"limit", "min_count"})
         limit = payload.get("limit", DEFAULT_LIMIT)
@@ -144,24 +172,18 @@ class Keywords:
         min_count = payload.get("min_count")
         if min_count is not None and (type(min_count) is not int or not 1 <= min_count <= 1000):
             raise err("invalid_request", "min_count must be an integer from 1 to 1000.", 422, field="min_count")
-        self.embedding.get_db(db_id)
-        index = self.embedding.index(db_id)
-        kind, rows = self._rows(db_id, index, payload)
-        corpus, total = self._corpus(index)
-        size = int(rows.sum())
+        scored = self._score(db_id, payload, min_count)
+        size = scored["size"]
         out: dict[str, Any] = {"db_id": db_id, "method": "weighted_log_odds",
-                               "selection": {"kind": kind, "passages": size, "words": 0},
-                               "rest": {"passages": len(rows) - size, "words": 0}, "words": []}
-        if size == 0 or size == len(rows) or not len(corpus.terms) or corpus.counts.shape[1] == 0:
+                               "selection": {"kind": scored["kind"], "passages": size, "words": 0},
+                               "rest": {"passages": scored["n"] - size, "words": 0}, "words": []}
+        if scored["words"] is None:
             return out
-        selected = np.asarray(corpus.counts.T @ rows.astype(np.float32), dtype=np.float64).ravel()
-        passages = np.asarray(corpus.binary.T @ rows.astype(np.float32), dtype=np.float64).ravel()
+        corpus, selected, total, z = scored["corpus"], scored["selected"], scored["total"], scored["z"]
+        passages = np.asarray(corpus.binary.T @ scored["rows"].astype(np.float32), dtype=np.float64).ravel()
         out["selection"]["words"] = int(selected.sum())
         out["rest"]["words"] = int(total.sum() - selected.sum())
-        z, over = keyness(selected, total)
-        need = min_count if min_count is not None else (1 if size < SMALL_SELECTION else 2)
-        keep = np.flatnonzero(over & (selected >= need) & (z > 0))
-        order = keep[np.lexsort((keep, -z[keep]))][:limit]               # ties by word index: deterministic
+        order = scored["words"][:limit]
         out["words"] = [{"word": corpus.surface[t], "count": int(selected[t]), "rest_count": int(total[t] - selected[t]),
                          "passages": int(passages[t]), "score": round(float(z[t]), 4)} for t in order.tolist()]
         return out

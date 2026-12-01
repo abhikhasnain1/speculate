@@ -9,6 +9,8 @@ import numpy as np
 
 from ..arithmetic import MAX_OPERANDS, combine_vectors
 from ..embeddings import validate_and_normalize
+from ..errors import WispError
+from . import vocab as vocab_mod
 from .db import Database
 from .embedding import Embedding
 from .grammar import is_swappable_form
@@ -345,7 +347,8 @@ class Observe:
         self.embedding = embedding
         self.extractor = extractor
         self._runs: OrderedDict[str, dict] = OrderedDict()
-        self._lexicons: dict[str, dict] = {}
+        self._lexicons: dict[str, tuple[tuple, dict]] = {}
+        self.keywords: Any = None          # the Keywords service (set by SpeculateService): orders the lexicon
         self._lock = threading.Lock()
         self._filters = PassageFilters(db)
 
@@ -777,17 +780,34 @@ class Observe:
         return self.group_dict(self.get_group(group_id), members=True)
 
     # ----- lexicon -----------------------------------------------------------
+    def _lexicon_key(self, group_id: str) -> tuple:
+        """What a group's lexicon depends on: its non-excluded passages and the database they are scored against."""
+        group = self.get_group(group_id, include_deleted=True)
+        members = tuple(r["chunk_id"] for r in self.db.all(
+            "SELECT chunk_id FROM group_member WHERE group_id=? AND excluded=0 ORDER BY rowid", (group_id,)))
+        size = self.db.one("SELECT COUNT(*) AS n FROM chunk WHERE db_id=?", (group["db_id"],))["n"]
+        return group["db_id"], members, size
+
     def lexicon(self, group_id: str) -> dict[str, list[dict]]:
-        """POS -> deterministic list of forms with occurrences (non-excluded members only)."""
+        """POS -> deterministic list of forms with occurrences (non-excluded members only), in swap order.
+
+        Every word of every passage is in it (no cap). The order: the best-ranked passage a form comes from first; within
+        a passage, the forms most distinctive to the group's passages against the rest of the database first (the
+        keyness of `keywords.py`, by the folded word), then the forms that do not stand out; then the commoner form,
+        lemma, morphology and text (the extractor's order), so the list is the same every time.
+
+        Cached per group, keyed by its passages and the size of its database, so a change to either builds it again.
+        """
+        key = self._lexicon_key(group_id)
         with self._lock:
             cached = self._lexicons.get(group_id)
-        if cached is not None:
-            return cached
-        self.get_group(group_id, include_deleted=True)
+        if cached is not None and cached[0] == key:
+            return cached[1]
         members = self.group_members(group_id, include_excluded=False)
         matches = [{"text": m["text"], "score": m["score"], "rank": m["rank"], "book_id": m["source_id"],
                     "paragraph_id": m["chunk_id"], "chunk_id": m["chunk_id"], "section_id": ""} for m in members]
-        grouped = self.extractor.candidates(matches) if matches else {}
+        grouped = self.extractor.candidates(matches, limit=None) if matches else {}
+        distinct = self._distinctiveness(key[0], group_id) if matches else {}
         lexicon: dict[str, list[dict]] = {}
         for pos in sorted(grouped):
             forms: dict[str, dict] = {}
@@ -800,7 +820,28 @@ class Observe:
                                                  "char_end": prov["chunk_char_end"], "rank": prov.get("rank"),
                                                  "score": prov.get("score")})
             # page references ("p."), abbreviations, single letters, numbers and roman numerals are not words to swap in
-            lexicon[pos] = [f for f in forms.values() if f["occurrences"] and is_swappable_form(f["form"], pos)]
+            kept = [f for f in forms.values() if f["occurrences"] and is_swappable_form(f["form"], pos)]
+            lexicon[pos] = sorted(kept, key=lambda f: swap_order(f, distinct))     # stable: ties keep the extractor's order
         with self._lock:
-            self._lexicons[group_id] = lexicon
+            self._lexicons[group_id] = (key, lexicon)
         return lexicon
+
+    def _distinctiveness(self, db_id: str, group_id: str) -> dict[str, float]:
+        """Folded word -> keyness of the group's passages against the rest of the database (empty when it cannot be
+        scored, for example while the database has no index: the order then falls back to the commoner form)."""
+        if self.keywords is None:
+            return {}
+        try:
+            return self.keywords.word_scores(db_id, {"group_id": group_id})
+        except WispError:
+            return {}
+
+
+def swap_order(form: dict, distinct: dict[str, float]) -> tuple:
+    """Sort key of a lexicon form: best passage (lowest rank, then highest score), then most distinctive first."""
+    ranks = [o["rank"] for o in form["occurrences"] if o.get("rank") is not None]
+    scores = [o["score"] for o in form["occurrences"] if o.get("score") is not None]
+    word = form["form"].casefold().replace("’", "'").split("'", 1)[0]     # as vocab.words reads it
+    z = distinct.get(vocab_mod.fold(word))
+    return (min(ranks) if ranks else 10 ** 9, -max(scores) if scores else 0.0,
+            0 if z is not None and z > 0 else 1, -(z or 0.0))

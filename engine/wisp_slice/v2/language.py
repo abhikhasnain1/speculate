@@ -397,11 +397,13 @@ class LanguageTools:
     # ---- the ranked list
     @staticmethod
     def rank_by_source(items: list[dict], context: dict) -> list[dict]:
-        """Best passage first (the passage ranks come from the group's own search), then the commoner word, then A to Z.
+        """The order a click cycles through: best passage first (the passage ranks come from the group's own search),
+        then, within a passage, the words most distinctive to the group first (the lexicon's order, `observe.swap_order`,
+        which the items arrive in: the sort is stable). Forms made to fit the slot (no passage) come last, A to Z.
         With keep-the-form on, forms that fit the slot come before the rest."""
         def key(i: dict):
             return (0 if i.get("form_match", True) else 1, i["rank"] if i["rank"] is not None else 10 ** 9,
-                    -i["count"], i["form"].casefold())
+                    i["form"].casefold() if i.get("generated") else "")
         return sorted(items, key=key)
 
     RANKERS: dict[str, Callable[[list[dict], dict], list[dict]]] = {}   # filled below; steering.py adds "theme"
