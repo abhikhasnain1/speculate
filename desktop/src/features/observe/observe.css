@@ -2297,6 +2297,11 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Where Distinctive words will be, before anything is searched or selected. */
+.sp-obs-kw-note {
+  margin: 0;
+  padding: 2px 10px;
+}
 .sp-obs-sec__body {
   padding: 2px 10px 10px;
 }
@@ -2327,6 +2332,12 @@
 }
 .sp-obs-kw__word:hover {
   background: var(--hover);
+}
+/* The results of a search: the words are shown, not picked. */
+.sp-obs-kw__word[data-static],
+.sp-obs-kw__word[data-static]:hover {
+  background: var(--paper, var(--sheet));
+  cursor: default;
 }
 .sp-obs-kw__word[aria-pressed='true'] {
   border-color: var(--accent);

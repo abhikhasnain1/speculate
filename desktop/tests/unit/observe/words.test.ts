@@ -2,9 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   activePicks,
+  isSearchResults,
   keywordSelection,
   mustFromPicks,
+  NO_SELECTION_NOTE,
   selectionLabel,
+  showWordsNote,
   togglePick,
 } from '../../../src/features/observe/lib/words';
 import { bridgeText } from '../../../src/features/observe/lib/format';
@@ -91,6 +94,66 @@ describe('what the passages panel asks about (D1)', () => {
       'the region harbour',
     );
     expect(selectionLabel({ ...none, only: ['a'] }, '')).toBe('the filtered passages');
+  });
+});
+
+describe('the results of a search, and the note before anything is chosen', () => {
+  const none = { spec: null, region: null, only: undefined, must: null };
+  const ids = ['chk_2', 'chk_1', 'chk_9'];
+
+  it('the results of every kind of search are the selection', () => {
+    const specs = [
+      text,
+      { kind: 'arithmetic' as const, terms: [{ text: 'king', weight: 1 }] },
+      { kind: 'axis' as const, negative: 'cold', positive: 'warm' },
+      { kind: 'both' as const, terms: ['sea', 'fear'] },
+      { kind: 'examples' as const, like: ['chk_1'] },
+      { kind: 'contrast' as const, target: ['src_1'] },
+      { kind: 'surprise' as const, scope: 'book' as const },
+      { kind: 'bridge' as const },
+    ];
+    for (const spec of specs) {
+      const sel = { ...none, spec, resultIds: ids };
+      expect(keywordSelection(sel)).toEqual({ chunk_ids: ids });
+      expect(isSearchResults(sel)).toBe(true);
+      expect(selectionLabel(sel, '')).toBe('these search results');
+    }
+  });
+
+  it('a group, a region and the filters come before the results', () => {
+    const sel = { ...none, spec: text, resultIds: ids };
+    expect(keywordSelection({ ...sel, groupId: 'g' })).toEqual({ group_id: 'g' });
+    expect(keywordSelection({ ...sel, spec: regionSpec, region })).toEqual({
+      region: { level: 'fine', region: 4 },
+    });
+    expect(keywordSelection({ ...sel, only: ['a'] })).toEqual({ only_sources: ['a'] });
+    expect(keywordSelection({ ...sel, must: { text: 'x', mode: 'word' } })).toEqual({
+      must_contain: { text: 'x', mode: 'word' },
+    });
+    for (const other of [
+      { ...sel, groupId: 'g' },
+      { ...sel, spec: regionSpec, region },
+      { ...sel, only: ['a'] },
+    ])
+      expect(isSearchResults(other)).toBe(false);
+  });
+
+  it('a search with no results, or still loading, asks nothing', () => {
+    expect(keywordSelection({ ...none, spec: text, resultIds: [] })).toBeNull();
+    expect(keywordSelection({ ...none, spec: text })).toBeNull();
+    expect(keywordSelection({ ...none, resultIds: ids })).toBeNull(); // the results of no query on screen
+  });
+
+  it('the note shows only while nothing is searched, selected, filtered or open', () => {
+    expect(NO_SELECTION_NOTE).toBe(
+      'Search, select a region, filter, or open a group to see its distinctive words.',
+    );
+    expect(showWordsNote(none)).toBe(true);
+    expect(showWordsNote({ ...none, spec: text })).toBe(false);
+    expect(showWordsNote({ ...none, spec: text, resultIds: ids })).toBe(false);
+    expect(showWordsNote({ ...none, groupId: 'g' })).toBe(false);
+    expect(showWordsNote({ ...none, only: ['a'] })).toBe(false);
+    expect(showWordsNote({ ...none, must: { text: 'x', mode: 'word' } })).toBe(false);
   });
 });
 

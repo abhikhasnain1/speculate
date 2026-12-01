@@ -15,7 +15,8 @@ export interface DistinctiveWordsProps {
   onRetry?(): void;
   /** The words picked so far (they filter the passages). */
   picked: readonly string[];
-  onPick(word: string): void;
+  /** Absent: the words are shown only, not picked (the results of a search: see `ObserveWorkspace`). */
+  onPick?(word: string): void;
   /** Saves the passages that carry the picked words (the results on screen) as a group. */
   onSave(): void;
   saveDisabledReason?: string;
@@ -23,7 +24,8 @@ export interface DistinctiveWordsProps {
 
 /**
  * The Distinctive words section of the passages panel: the words the selection uses more than the rest of the
- * database. A word is a button: it filters the same selection to the passages that carry it. Not to be confused with
+ * database. A word is a button: it filters the same selection to the passages that carry it (for search results the words
+ * are shown only: picking one would run the search again over other passages). Not to be confused with
  * the Distinctive passages search (More menu), which finds passages that set sources apart.
  */
 export function DistinctiveWords(p: DistinctiveWordsProps) {
@@ -77,6 +79,23 @@ export function DistinctiveWords(p: DistinctiveWordsProps) {
               <ul className="sp-obs-kw__list" data-testid="kw-list" aria-label="Distinctive words">
                 {shown.map((w) => {
                   const on = p.picked.includes(w.word);
+                  const counts = `${w.word}: ${plural(w.count, 'use')} here in ${plural(w.passages, 'passage')}, ${w.rest_count.toLocaleString()} elsewhere.`;
+                  if (!p.onPick)
+                    return (
+                      <li key={w.word}>
+                        <span
+                          className="sp-obs-kw__word"
+                          data-static=""
+                          data-testid="kw-word"
+                          data-word={w.word}
+                          title={counts}
+                        >
+                          {w.word}
+                          <span className="sp-obs-kw__count">{w.count}</span>
+                        </span>
+                      </li>
+                    );
+                  const pick = p.onPick;
                   return (
                     <li key={w.word}>
                       <button
@@ -85,8 +104,8 @@ export function DistinctiveWords(p: DistinctiveWordsProps) {
                         aria-pressed={on}
                         data-testid="kw-word"
                         data-word={w.word}
-                        title={`${w.word}: ${plural(w.count, 'use')} here in ${plural(w.passages, 'passage')}, ${w.rest_count.toLocaleString()} elsewhere. ${on ? 'Click to stop requiring it.' : 'Click to show only passages with this word.'}`}
-                        onClick={() => p.onPick(w.word)}
+                        title={`${counts} ${on ? 'Click to stop requiring it.' : 'Click to show only passages with this word.'}`}
+                        onClick={() => pick(w.word)}
                       >
                         {w.word}
                         <span className="sp-obs-kw__count">{w.count}</span>
@@ -106,19 +125,21 @@ export function DistinctiveWords(p: DistinctiveWordsProps) {
                     {all ? 'Fewer words' : `More words (${words.length - FIRST})`}
                   </Button>
                 ) : null}
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  icon="save"
-                  disabledReason={
-                    p.picked.length === 0 ? 'Pick one or more words first' : p.saveDisabledReason
-                  }
-                  onClick={p.onSave}
-                  data-testid="kw-save"
-                  title="Save the passages that carry the picked words as a paragraph group"
-                >
-                  Save as group
-                </Button>
+                {p.onPick ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    icon="save"
+                    disabledReason={
+                      p.picked.length === 0 ? 'Pick one or more words first' : p.saveDisabledReason
+                    }
+                    onClick={p.onSave}
+                    data-testid="kw-save"
+                    title="Save the passages that carry the picked words as a paragraph group"
+                  >
+                    Save as group
+                  </Button>
+                ) : null}
               </div>
             </>
           )}
