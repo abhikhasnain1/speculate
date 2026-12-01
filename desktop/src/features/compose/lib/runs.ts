@@ -44,7 +44,8 @@ export const FONT_CSS: Record<FontKey, string> = {
 export const FONT_STACK: Record<FontKey, string> = {
   serif: 'var(--font-read)',
   sans: 'var(--font-ui)',
-  display: 'var(--font-display)',
+  // the poem's display face stays Fraunces (what a zine prints); the interface display face is not the poem's
+  display: "'Fraunces', 'Newsreader', Georgia, serif",
   mono: 'var(--font-mono)',
 };
 

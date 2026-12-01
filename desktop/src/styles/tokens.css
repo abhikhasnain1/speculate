@@ -1,7 +1,7 @@
 /*
- * Speculate design tokens. Paper-and-ink studio with risograph accents.
- * Mirrored in src/ui/tokens.ts (a unit test keeps the two in step and checks WCAG contrast).
- * Light is the default; the "Night press" theme is [data-theme="night"].
+ * Speculate design tokens, "Signal": near-black and warm white with violet (accent) and lime (highlight, marks, the
+ * call to action). Mirrored in src/ui/tokens.ts (a unit test keeps the two in step and checks WCAG contrast).
+ * Light is [data-theme="light"]; the "Dark" theme is [data-theme="night"] and is the default for new installs.
  * Zine pages and print routes never use these: they render the zine's own colours.
  */
 
@@ -10,29 +10,41 @@
   color-scheme: light;
 
   /* surfaces */
-  --bg: #faf8f4;
-  --sheet: #ffffff;
-  --sunken: #f2efe9;
+  --bg: #f2f0ea;
+  --sheet: #fbfaf6;
+  --sunken: #e5e2d9;
 
   /* ink */
-  --ink: #1c1a17;
-  --ink-2: #57534e;
-  --ink-3: #78716c;
-  --ink-disabled: #a8a29e;
+  --ink: #0b0b0f;
+  --ink-2: #3a3a44;
+  --ink-3: #5e5e69;
+  --ink-disabled: #9a9aa3;
 
   /* lines and interaction washes */
-  --hairline: rgb(28 26 23 / 8%);
-  --hairline-strong: rgb(28 26 23 / 16%);
-  --hover: rgb(28 26 23 / 5%);
-  --pressed: rgb(28 26 23 / 9%);
-  --scrim: rgb(28 26 23 / 38%);
+  --hairline: rgb(11 11 15 / 14%);
+  --hairline-strong: rgb(11 11 15 / 36%);
+  --hover: rgb(11 11 15 / 5%);
+  --pressed: rgb(11 11 15 / 10%);
+  --scrim: rgb(11 11 15 / 42%);
 
-  /* brand accent: riso fluorescent pink */
-  --accent: #ff48b0;
-  --accent-ink: #1c1a17;
-  --accent-text: #c40f7e;
-  --accent-soft: rgb(255 72 176 / 12%);
-  --focus: #e0278f;
+  /* accent: violet. Active states, selection, numbered hits, links. */
+  --accent: #5b32d6;
+  --accent-ink: #fbfaf6;
+  --accent-text: #5b32d6;
+  --accent-soft: rgb(91 50 214 / 12%);
+  --focus: #5b32d6;
+
+  /* highlight: lime. A marker behind text (swapped words, search matches in a zine). Never text on light. */
+  --highlight: #c6ff3d;
+  --highlight-ink: #0b0b0f;
+  /* how a marked word is drawn: light = lime fill, ink text. */
+  --mark-bg: #c6ff3d;
+  --mark-ink: #0b0b0f;
+  /* call to action: the one primary button on a screen (Search, Export, Open in Compose). */
+  --cta: #0b0b0f;
+  --cta-ink: #c6ff3d;
+  /* meter fill: progress bars, similarity, drift. */
+  --meter: #0b0b0f;
 
   /* status: solid (icons, dots), -bg (tint), -fg (text on the tint) */
   --success: #1f7a4d;
@@ -49,36 +61,49 @@
   --info-bg: #e3f0f9;
   --info-fg: #0b4f80;
 
-  /* elevation */
-  --shadow-1: 0 1px 2px rgb(28 26 23 / 6%), 0 2px 8px rgb(28 26 23 / 5%);
-  --shadow-2: 0 2px 6px rgb(28 26 23 / 8%), 0 12px 32px rgb(28 26 23 / 12%);
-  --paper-grain: 0.5;
+  /* elevation: flat. A hairline does the work a shadow used to. */
+  --shadow-1: 0 0 0 1px rgb(11 11 15 / 14%);
+  --shadow-2: 0 0 0 1px rgb(11 11 15 / 36%), 0 14px 36px rgb(11 11 15 / 16%);
+
+  --paper-grain: 0;
+
+  /* the ink zine citation notes were drawn in before Signal; zine output keeps it (see effects.css) */
+  --zine-notes-ink: #1c1a17;
 }
 
 [data-theme='night'] {
   --swatch-ring: rgb(255 255 255 / 50%);
   color-scheme: dark;
 
-  --bg: #161412;
-  --sheet: #1f1c19;
-  --sunken: #100e0d;
+  --bg: #0b0b0f;
+  --sheet: #121219;
+  --sunken: #07070a;
 
-  --ink: #ede9e3;
-  --ink-2: #b4ada4;
-  --ink-3: #8e877e;
-  --ink-disabled: #5f5953;
+  --ink: #f2f0ea;
+  --ink-2: #b9b9c6;
+  --ink-3: #8f8f9d;
+  --ink-disabled: #5a5a66;
 
-  --hairline: rgb(237 233 227 / 9%);
-  --hairline-strong: rgb(237 233 227 / 18%);
-  --hover: rgb(237 233 227 / 6%);
-  --pressed: rgb(237 233 227 / 10%);
-  --scrim: rgb(0 0 0 / 55%);
+  --hairline: rgb(242 240 234 / 13%);
+  --hairline-strong: rgb(242 240 234 / 30%);
+  --hover: rgb(242 240 234 / 6%);
+  --pressed: rgb(242 240 234 / 11%);
+  --scrim: rgb(0 0 0 / 62%);
 
-  --accent: #ff5fba;
-  --accent-ink: #1c1a17;
-  --accent-text: #ff7cc8;
-  --accent-soft: rgb(255 95 186 / 16%);
-  --focus: #ff5fba;
+  --accent: #a78bfa;
+  --accent-ink: #0b0b0f;
+  --accent-text: #a78bfa;
+  --accent-soft: rgb(167 139 250 / 16%);
+  --focus: #c6ff3d;
+
+  --highlight: #c6ff3d;
+  --highlight-ink: #0b0b0f;
+  /* dark = lime text, no fill, violet underline */
+  --mark-bg: rgb(0 0 0 / 0%);
+  --mark-ink: #c6ff3d;
+  --cta: #c6ff3d;
+  --cta-ink: #0b0b0f;
+  --meter: #c6ff3d;
 
   --success: #4cc38a;
   --success-bg: #14301f;
@@ -94,9 +119,12 @@
   --info-bg: #12293a;
   --info-fg: #9dd2f6;
 
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 22%);
-  --shadow-2: 0 2px 6px rgb(0 0 0 / 40%), 0 12px 32px rgb(0 0 0 / 45%);
-  --paper-grain: 0.2;
+  --shadow-1: 0 0 0 1px rgb(242 240 234 / 13%);
+  --shadow-2: 0 0 0 1px rgb(242 240 234 / 30%), 0 14px 36px rgb(0 0 0 / 55%);
+
+  --paper-grain: 0;
+
+  --zine-notes-ink: #ede9e3;
 }
 
 /* Constants shared by both themes. */
@@ -132,15 +160,19 @@
   /* type */
   --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-read: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-display: 'Fraunces', 'Newsreader', Georgia, serif;
+  --font-display: 'Archivo Black', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  /* shape */
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-xl: 18px;
+  /* shape: square */
+  --r-xs: 0;
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 4px;
+
+  /* data colours for categories on the map, in order; the set for the active theme (mirrored in tokens.ts) */
+  --data-night: #a78bfa, #c6ff3d, #f2f0ea, #5ce1e6, #ff5caa, #ffb547, #5c8dff, #3ddc97;
+  --data-light: #5b32d6, #5e8a00, #0b0b0f, #00808a, #c2185b, #b25e00, #1f4fd8, #0e7a4b;
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

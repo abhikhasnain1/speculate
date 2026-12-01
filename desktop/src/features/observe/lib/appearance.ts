@@ -74,7 +74,7 @@ export const GRADIENT_PRESETS: readonly GradientPreset[] = [
   {
     id: 'lagoon',
     name: 'Lagoon',
-    light: ['#0b3b3a', '#12857e', '#66c4b9'],
+    light: ['#0b3b3a', '#12857e', '#62bfb4'],
     night: ['#d4f5f0', '#5cc6ba', '#18706a'],
   },
   {

@@ -383,4 +383,58 @@ export const steps = {
     await page.waitForTimeout(300);
     await closeToasts(page);
   },
+  /** Compose with a changed word and no drawer open: the marked words on the sheet. */
+  async 'compose-marked'(page) {
+    await composePoem(page);
+    const pm = page.locator('[data-testid="compose-sheet"] .ProseMirror');
+    await pm.focus();
+    await page.keyboard.press('ArrowRight');
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press('Enter');
+      try {
+        await page.locator('.fx-mark').first().waitFor({ timeout: 800 });
+        break;
+      } catch {
+        await page.keyboard.press('ArrowRight');
+      }
+    }
+    await page.waitForTimeout(500);
+    await closeToasts(page);
+  },
+  /** Observe on the first database with a plain query run (pass any route, e.g. /observe). */
+  async 'observe-results'(page) {
+    const id = await page.evaluate(
+      async () => (await (await fetch('/v2/databases')).json()).databases[0].id,
+    );
+    await page.evaluate((d) => {
+      window.location.hash = `/observe/${d}`;
+    }, id);
+    await steps.results(page);
+    await page.waitForTimeout(800);
+  },
+  /** The first zine of the library open in the studio (pass any route, e.g. /zines). */
+  async 'zine-studio'(page) {
+    const id = await page.evaluate(
+      async () => (await (await fetch('/v2/zines?v=2')).json()).zines[0].id,
+    );
+    await page.evaluate((z) => {
+      window.location.hash = `/zines/${z}`;
+    }, id);
+    await page.locator('.studio-page').first().waitFor();
+    await page.waitForTimeout(800);
+  },
+  /** The print route of the first zine: the pages export prints. */
+  async 'zine-print'(page) {
+    const id = await page.evaluate(
+      async () => (await (await fetch('/v2/zines?v=2')).json()).zines[0].id,
+    );
+    await page.evaluate((z) => {
+      window.location.hash = `/print/zine/${z}`;
+    }, id);
+    await page.waitForTimeout(2500);
+    // every page in one picture
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: page.viewportSize().width, height: Math.min(h, 12000) });
+    await page.waitForTimeout(800);
+  },
 };

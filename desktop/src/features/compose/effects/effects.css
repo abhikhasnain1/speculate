@@ -277,6 +277,10 @@
   font-weight: 600;
   color: var(--ink);
 }
+/* in a zine frame (and its print) the notes keep the ink they always had, whatever the interface theme looks like */
+.zf-flow .fx-notes__now {
+  color: var(--zine-notes-ink);
+}
 
 /*
  * Passages. A highlight in a source passage is drawn like a changed word: the same box, border, shadow, layer, skew and

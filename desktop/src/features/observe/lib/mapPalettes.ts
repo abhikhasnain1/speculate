@@ -58,7 +58,7 @@ export const CATEGORY_PALETTES: readonly CategoryPalette[] = [
     name: 'Easy to tell apart',
     note: 'Eight colours chosen to stay apart for the common kinds of colour blindness.',
     checked: true,
-    light: ['#b67c06', '#153551', '#03766a', '#7a6b42', '#1179f9', '#992a04', '#e326b1', '#56101d'],
+    light: ['#a87205', '#153551', '#03766a', '#7a6b42', '#1179f9', '#992a04', '#e326b1', '#56101d'],
     night: ['#eca406', '#4addfa', '#04a65a', '#f2fda1', '#0664da', '#c63405', '#c33a89', '#dcb4b2'],
   },
   {

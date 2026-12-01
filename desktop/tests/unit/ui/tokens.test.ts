@@ -82,6 +82,11 @@ const PAIRS: ReadonlyArray<[TokenName, TokenName, number]> = [
   ['focus', 'sheet', GRAPHIC],
   ['accent', 'bg', 1.5], // fills carry a label; the accent is never the only cue
   ['hairline-strong', 'sheet', 1.2],
+  ['cta-ink', 'cta', TEXT],
+  ['mark-ink', 'bg', TEXT],
+  ['mark-ink', 'sheet', TEXT],
+  ['meter', 'bg', GRAPHIC],
+  ['meter', 'sheet', GRAPHIC],
 ];
 
 describe.each([
@@ -99,6 +104,11 @@ describe.each([
       expect(contrast(t.ink, hex)).toBeGreaterThanOrEqual(TEXT);
       expect(contrast(t['ink-2'], hex)).toBeGreaterThanOrEqual(TEXT);
     }
+  });
+  it('a marked word on its fill stays readable', () => {
+    const ground = over(t['mark-bg'], t.sheet);
+    const hex = `#${[ground.r, ground.g, ground.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+    expect(contrast(t['mark-ink'], hex)).toBeGreaterThanOrEqual(TEXT);
   });
   it('nothing that carries meaning is lighter than #78716C on paper (light theme)', () => {
     if (_name === 'light')
