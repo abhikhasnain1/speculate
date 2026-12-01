@@ -127,7 +127,7 @@
   height: 20px;
   appearance: none;
   border: 1.5px solid var(--ink-3);
-  border-radius: 6px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease);
@@ -518,7 +518,7 @@ button.sp-row__expand:hover {
   gap: 4px;
   padding: 6px 6px 6px 14px;
   transform: translateX(-50%);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: var(--ink);
   color: var(--bg);
   box-shadow: var(--shadow-2);

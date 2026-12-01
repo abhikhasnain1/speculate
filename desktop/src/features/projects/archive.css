@@ -95,7 +95,7 @@
 }
 .sp-archive__bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--r-md);
   background: var(--sunken);
   overflow: hidden;
 }

@@ -59,21 +59,23 @@
   height: 40px;
   padding: 0 18px;
   font-size: 15px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
 }
+/* The call to action: lime on dark, black with lime text on light. */
 .sp-btn--primary {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 600;
 }
 .sp-btn--primary:hover {
-  background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  background: color-mix(in srgb, var(--cta) 86%, var(--bg));
 }
 .sp-btn--secondary {
-  background: var(--sheet);
+  background: transparent;
   border-color: var(--hairline-strong);
 }
 .sp-btn--secondary:hover {
-  background: color-mix(in srgb, var(--hover) 100%, var(--sheet));
+  background: var(--hover);
 }
 .sp-btn--ghost:hover {
   background: var(--hover);
@@ -89,19 +91,17 @@
 .sp-btn--danger:hover {
   background: color-mix(in srgb, var(--danger) 88%, var(--ink));
 }
-/* The studio primary: riso pink with a hard ink offset, like a misregistered second pass. */
+/* The studio primary (Export): the same call to action, flat. */
 .sp-btn--accent {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 600;
 }
 .sp-btn--accent:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
+  background: color-mix(in srgb, var(--cta) 86%, var(--bg));
 }
 .sp-btn--accent:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--ink);
+  background: color-mix(in srgb, var(--cta) 76%, var(--bg));
 }
 .sp-btn[aria-disabled='true'] {
   opacity: 0.5;
@@ -162,17 +162,17 @@
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 .sp-iconbtn--secondary {
-  background: var(--sheet);
+  background: transparent;
   box-shadow: inset 0 0 0 1px var(--hairline-strong);
   color: var(--ink);
 }
 .sp-iconbtn--accent {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--cta);
+  color: var(--cta-ink);
 }
 .sp-iconbtn--accent:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
-  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--cta) 86%, var(--bg));
+  color: var(--cta-ink);
 }
 .sp-iconbtn--danger:hover {
   background: var(--danger-bg);
@@ -189,7 +189,7 @@
   gap: 5px;
   height: 20px;
   padding: 0 8px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--sunken);
   color: var(--ink-2);
   font: 550 12px/1 var(--font-ui);
@@ -244,7 +244,7 @@
   height: 28px;
   padding: 0 4px 0 10px;
   border: 1px solid color-mix(in srgb, var(--tag) 38%, transparent);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: color-mix(in srgb, var(--tag) 14%, var(--sheet));
   color: var(--ink);
   font: 500 13px/1 var(--font-ui);
@@ -340,7 +340,7 @@
   padding: 4px;
   list-style: none;
   border: 1px solid var(--hairline-strong);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   box-shadow: var(--shadow-2);
 }
@@ -458,23 +458,24 @@
   display: none;
 }
 
-/* ───────── Segmented ───────── */
+/* ───────── Segmented: joined square cells on strong hairlines; the chosen one is filled with ink ───────── */
 .sp-seg {
   display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 10px;
-  background: var(--sunken);
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: transparent;
 }
 .sp-seg__item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 28px;
+  height: 30px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink-2);
   font: 500 13px/1 var(--font-ui);
@@ -482,9 +483,11 @@
     background-color var(--dur-fast) var(--ease),
     color var(--dur-fast) var(--ease);
 }
+.sp-seg__item + .sp-seg__item {
+  box-shadow: inset 1px 0 0 var(--hairline-strong);
+}
 .sp-seg--sm .sp-seg__item {
-  height: 24px;
-  border-radius: 6px;
+  height: 26px;
 }
 .sp-seg__item--icon {
   width: 32px;
@@ -493,19 +496,17 @@
 .sp-seg--sm .sp-seg__item--icon {
   width: 28px;
 }
-.sp-seg__item:hover:not(:disabled) {
+.sp-seg__item:hover:not(:disabled):not([data-state='on']) {
   color: var(--ink);
+  background: var(--hover);
 }
 .sp-seg__item:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 .sp-seg__item[data-state='on'] {
-  background: var(--sheet);
-  color: var(--ink);
-  box-shadow:
-    var(--shadow-1),
-    inset 0 0 0 1px var(--hairline);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 /* ───────── Slider ───────── */
@@ -531,24 +532,26 @@
   touch-action: none;
   user-select: none;
 }
+/* The meter shape: a 6px bar on a strong hairline, filled solid. */
 .sp-slider__track {
   position: relative;
   flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--hairline-strong);
+  height: 6px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
 }
 .sp-slider__range {
   position: absolute;
   height: 100%;
-  border-radius: 2px;
-  background: var(--accent);
+  border-radius: 0;
+  background: var(--meter);
 }
 .sp-slider__thumb {
   display: block;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--sheet);
   box-shadow:
     0 0 0 2px var(--ink),
@@ -576,7 +579,7 @@
   margin-top: 1px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--ink-3);
   transition: background-color var(--dur) var(--ease);
 }
@@ -589,7 +592,7 @@
   left: 3px;
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: var(--r-xs);
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
   transition: transform var(--dur) var(--spring);
@@ -739,7 +742,7 @@
   min-width: 200px;
   padding: 4px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   box-shadow: var(--shadow-2);
@@ -874,7 +877,7 @@
   padding: 20px 24px;
   transform: translate(-50%, -50%);
   border: 1px solid var(--hairline-strong);
-  border-radius: 16px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   box-shadow: var(--shadow-2);
@@ -988,7 +991,7 @@
   overscroll-behavior: contain;
   padding: 12px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   box-shadow: var(--shadow-2);
@@ -1027,7 +1030,7 @@
   max-width: 440px;
   padding: 10px 8px 12px 14px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--r-md);
   background: var(--ink);
   color: var(--bg);
   box-shadow: var(--shadow-2);
@@ -1155,7 +1158,7 @@
 
 .sp-skel {
   display: block;
-  border-radius: 6px;
+  border-radius: var(--r-md);
   background: linear-gradient(
     90deg,
     var(--sunken) 0%,
@@ -1291,7 +1294,7 @@
   height: 28px;
   padding: 0 12px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--ink-2);
   font: 500 13px/1 var(--font-ui);
@@ -1333,7 +1336,7 @@
   height: 24px;
   padding: 0;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--r-md);
   box-shadow: inset 0 0 0 1px var(--swatch-ring, rgb(0 0 0 / 14%));
   transition: transform var(--dur-fast) var(--spring);
 }
@@ -1381,7 +1384,7 @@
 .sp-swatches__chip {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 14%);
 }
 .sp-swatches__hex {
@@ -1409,7 +1412,7 @@
 }
 .sp-format--floating {
   border: 1px solid var(--hairline-strong);
-  border-radius: 14px;
+  border-radius: var(--r-md);
   box-shadow: var(--shadow-2);
 }
 .sp-format__group {
@@ -1519,7 +1522,7 @@
 }
 .sp-rte .ProseMirror mark {
   padding: 0 0.12em;
-  border-radius: 3px;
+  border-radius: var(--r-md);
   color: #1c1a17 !important; /* highlights are light riso colours; keep the ink dark in both themes */
   box-decoration-break: clone;
 }

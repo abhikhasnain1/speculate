@@ -268,7 +268,7 @@
 .lib-progress {
   height: 6px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: var(--r-md);
   background: var(--sunken);
 }
 .lib-progress > span {
