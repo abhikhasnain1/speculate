@@ -1254,14 +1254,15 @@
 .sp-pageheader--studio .sp-pageheader__tools {
   flex: none;
 }
-/* The metadata line under a title: a Label (mono, uppercase, wide). */
+/* The metadata line under a title: a Label (mono, uppercase). Tracked a little tighter than a short Label so a long
+   line takes no more room than it did, and the headers keep their height. */
 .sp-pageheader__sub {
   margin: 2px 0 0;
   color: var(--ink-3);
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 20px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .sp-pageheader__tools {

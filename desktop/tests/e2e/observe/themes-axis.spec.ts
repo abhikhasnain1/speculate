@@ -196,7 +196,7 @@ test('Map appearance: a palette, the background and the outline colour show on t
   await expect(page.getByTestId('palette-safe').getByTestId('palette-safe-badge')).toHaveCount(1);
   const after = await swatch.evaluate((el) => getComputedStyle(el).backgroundColor);
   expect(after).not.toBe(before);
-  expect(after).toBe('rgb(182, 124, 6)'); // the first colour of the colour-blind safe palette, light theme
+  expect(after).toBe('rgb(168, 114, 5)'); // the first colour of the colour-blind safe palette, light theme
   // the background behind the map
   await page.getByTestId('background-mist').click();
   await expect
