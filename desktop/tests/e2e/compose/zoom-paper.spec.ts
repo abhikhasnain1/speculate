@@ -178,11 +178,9 @@ test('the text is laid out at its zoom, never scaled as a picture, so it stays s
 test('words still click, cycle and take effects at 50%, 100% and 400%', async ({ page }) => {
   await openCompose(page);
   let marks = 0;
-  const words = { '50': 'salt', '400': 'window', '100': '' } as Record<string, string>;
-  for (const pct of ['50', '400', '100']) {
-    const word = words[pct] || 'tide';
-    await setZoom(page, pct);
-    await page.evaluate((w) => {
+  /** Scrolls the sheet so `w` is in the middle of the window. */
+  const centre = (w: string) =>
+    page.evaluate((w) => {
       const walker = document.createTreeWalker(
         document.querySelector('.ProseMirror')!,
         NodeFilter.SHOW_TEXT,
@@ -201,16 +199,23 @@ test('words still click, cycle and take effects at 50%, 100% and 400%', async ({
         sc.scrollTop += b.top - (s.top + s.height / 2);
         return;
       }
-    }, word);
+    }, w);
+  const words = { '50': 'salt', '400': 'window', '100': '' } as Record<string, string>;
+  for (const pct of ['50', '400', '100']) {
+    const word = words[pct] || 'tide';
+    await setZoom(page, pct);
+    await centre(word);
     const p = await wordPoint(page, word);
     await page.mouse.click(p.x, p.y);
     if (words[pct])
       await expect(page.locator('.fx-mark'), `${pct}%`).toHaveCount(++marks, { timeout: 4000 });
     else await page.waitForTimeout(600);
     // hit-testing agrees with where the word is drawn: the hover underline is on that word
+    // (centred first: at 400% a longer swapped word can push the line, and the word, out of view)
+    await centre('kept');
     const q = await wordPoint(page, 'kept');
     await page.mouse.move(q.x, q.y);
-    await expect(page.locator('.cmp-word--hover')).toHaveCount(1);
+    await expect(page.locator('.cmp-word--hover'), `hover at ${pct}%`).toHaveCount(1);
     expect(await page.locator('.cmp-word--hover').innerText()).toContain('kept');
   }
 });
