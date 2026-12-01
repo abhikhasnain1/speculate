@@ -195,7 +195,7 @@ test('64-page reader zine: open, scroll the strip, step through pages', async ()
   expect(open64).toBeLessThan(5000);
 
   // Riso preview with grain on every thumbnail (one shared SVG filter): the strip must still scroll at frame rate.
-  await page.getByRole('tab', { name: 'Riso' }).click();
+  await page.getByRole('tab', { name: 'Inks' }).click();
   await page.getByRole('switch', { name: /Print with Riso/ }).click();
   await page.getByRole('button', { name: 'Turn on Riso' }).click(); // the confirmation
   await page.getByRole('button', { name: 'Riso preview', exact: true }).click();

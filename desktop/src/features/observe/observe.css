@@ -565,7 +565,7 @@
 .sp-obs-legend__bar {
   width: 72px;
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   border: 1px solid var(--hairline-strong);
 }
 .sp-obs-legend__mk {
@@ -729,9 +729,9 @@
   display: flex;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid var(--hairline-strong);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  background: var(--bg);
+  background: var(--sheet);
   cursor: pointer;
 }
 .sp-obs-card:hover {
@@ -749,14 +749,14 @@
   display: flex;
   align-items: flex-end;
   width: 6px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--hairline);
   overflow: hidden;
 }
 .sp-obs-card__barfill {
   display: block;
   width: 100%;
-  border-radius: 999px;
+  border-radius: var(--r-md);
 }
 /* Block, not a flex column: the action spot floats to the right and the text wraps around it. */
 .sp-obs-card__main {
@@ -767,13 +767,18 @@
 .sp-obs-card__main > :not(.sp-obs-card__spot) + * {
   margin-top: 6px;
 }
+/* The header row is one Label line: mono, uppercase, wide. */
 .sp-obs-card__meta {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   min-width: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink-2);
 }
 /* The whole title is always shown: a long source name wraps. */
@@ -787,11 +792,13 @@
   font-weight: 400;
   color: var(--ink-3);
 }
+/* The passage in the reading face. */
 .sp-obs-card__text {
   margin: 0;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--ink-2);
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
 }
 /* Show context: a little of the passage before, the passage itself (marked), a little of the passage after. */
 .sp-obs-card__around {
@@ -806,17 +813,19 @@
 }
 .sp-obs-card__ctxlabel {
   display: block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 16px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 .sp-obs-card__ctxtext {
   margin: 0;
-  font-size: 13px;
-  line-height: 20px;
+  font-family: var(--font-read);
+  font-size: 15px;
+  line-height: 22px;
   color: var(--ink-3);
 }
 .sp-obs-card__ctxtext[data-empty] {
@@ -827,8 +836,9 @@
   border-left: 3px solid var(--accent);
   color: var(--ink);
 }
+/* A word matched by a search: weight 600 and a 2px violet underline, no lime. */
 .sp-obs-match {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--accent);
@@ -1968,7 +1978,7 @@
   gap: 4px;
   padding: 6px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   font: inherit;
@@ -1993,7 +2003,7 @@
 .sp-obs-mapstyle__bar {
   display: block;
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   border: 1px solid var(--hairline-strong);
 }
 .sp-obs-mapstyle__shapes {
@@ -2008,7 +2018,7 @@
   height: 38px;
   padding: 0;
   border: 1px solid var(--hairline-strong);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   cursor: pointer;
 }
@@ -2060,7 +2070,7 @@
   min-height: 24px;
   padding: 0 6px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 6px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   font: inherit;
@@ -2083,7 +2093,7 @@
   gap: 5px;
   padding: 7px 8px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--sheet);
   color: var(--ink);
   font: inherit;
@@ -2119,7 +2129,7 @@
   flex: 1 1 0;
   min-width: 0;
   height: 12px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   border: 1px solid var(--hairline-strong);
 }
 .sp-obs-mapstyle__pal-note {
@@ -2127,7 +2137,7 @@
 }
 .sp-obs-mapstyle__sw--wide {
   width: 40px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
 }
 .sp-obs-mapstyle__foot {
   display: flex;
@@ -2192,7 +2202,7 @@
   padding: 0 6px;
   border: 1px solid var(--hairline-strong);
   border-radius: var(--r-sm);
-  background: color-mix(in srgb, var(--sheet) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   color: var(--ink);
   font: inherit;
   font-size: 12.5px;
@@ -2318,7 +2328,7 @@
   min-height: 26px;
   padding: 0 8px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--paper, var(--sheet));
   color: var(--ink);
   font: inherit;
@@ -2864,14 +2874,14 @@
   grid-area: bar;
   display: block;
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--hover);
   overflow: hidden;
 }
 .sp-obs-thw__book-fill {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--ink-2);
 }
 .sp-obs-thw__book-fill[data-sign='up'] {
@@ -2898,7 +2908,7 @@
 .sp-obs-thw__bar {
   height: 6px;
   margin: 6px 0;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--hover);
   overflow: hidden;
 }
@@ -2966,7 +2976,7 @@
   gap: 6px;
   padding: 2px 8px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
+  border-radius: var(--r-md);
   font-size: 13px;
 }
 .sp-obs-thw__loo {

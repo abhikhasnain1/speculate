@@ -530,8 +530,11 @@
   min-height: 36px;
   padding: 6px 0;
   font: inherit;
-  font-family: var(--font-ui);
-  font-size: 13px;
+  /* one Label line: source in ink, rank in violet, score in mono */
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--ink-2);
   background: none;
   border: 0;
@@ -549,15 +552,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 .cmp-card__rank {
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--accent-text);
 }
 .cmp-card__meta {
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -585,10 +588,10 @@
 }
 .cmp-card__cap {
   margin: 0 0 2px;
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-2);
 }

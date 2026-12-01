@@ -135,7 +135,7 @@ export function ExportDialog({
         const applied = await applyRiso({ inks: tried.inks, paper: tried.paper });
         if (!applied) {
           setError(
-            'The new inks could not be applied, so nothing was exported. Apply them in the Riso panel to see why.',
+            'The new inks could not be applied, so nothing was exported. Apply them in the Inks panel to see why.',
           );
           return;
         }

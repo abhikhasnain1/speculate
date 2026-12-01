@@ -34,7 +34,7 @@
 .sp-flt__count {
   min-width: 18px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: 12px;
@@ -216,7 +216,7 @@
   min-height: 28px;
   padding: 0 2px 0 10px;
   border: 1px solid var(--accent-text);
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: var(--accent-soft);
   color: var(--ink);
   font-size: 13px;
@@ -251,7 +251,7 @@
   min-height: 22px;
   padding: 0 6px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--r-md);
   background: none;
   color: var(--ink-2);
   font: inherit;

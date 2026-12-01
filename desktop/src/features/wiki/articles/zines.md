@@ -35,7 +35,7 @@ With the same project active, choose **New zine**, call it "Pocket Tyger", and c
 
 ## The studio
 
-The studio is a freeform canvas. Tools run down the left (Select, Text, Composition, Paragraph group, Context, Picture, Shape, Hand), the pages are in a strip underneath with **Layout**, add, duplicate and delete page, and the right panel has **Inspector**, **Layers** and **Riso** tabs. Spreads show as facing pages; the arrows beside the spread, or a click on a page in the strip, turn to other pages (with Reduce motion on, the pages change at once). Zoom with the controls at the bottom right. The shortcuts are in [Keyboard shortcuts](/wiki/keyboard-shortcuts).
+The studio is a freeform canvas. Tools run down the left (Select, Text, Composition, Paragraph group, Context, Picture, Shape, Hand), the pages are in a strip underneath with **Layout**, add, duplicate and delete page, and the right panel has **Inspector**, **Layers** and **Inks** tabs. Spreads show as facing pages; the arrows beside the spread, or a click on a page in the strip, turn to other pages (with Reduce motion on, the pages change at once). Zoom with the controls at the bottom right. The shortcuts are in [Keyboard shortcuts](/wiki/keyboard-shortcuts).
 
 ![Turning from pages 2 and 3 to pages 4 and 5 and back with the spread arrows.](images/zines-page-turn-anim.webp)
 
@@ -169,7 +169,7 @@ An empty picture frame says **Choose picture…**. Click it, double-click it, or
 
 ## Riso mode
 
-Riso mode limits a zine to up to three ink colours and shows how they overprint. Open the **Riso** tab and switch on **Print with Riso**. Speculate asks first: every colour in the zine is converted to the nearest ink, and the undo history is cleared, so you cannot step back past that point. Then click inks to try them. The preview shows them at once, but nothing is converted until you press **Apply inks** (or **Discard**). **Show riso preview** shows the spread as it would print on the chosen paper, with **Offset (misregistration)** and **Grain** sliders; fluorescent inks look brighter on paper than on screen. The colours on screen approximate real inks; the separation plates are what a print studio should use.
+Riso mode limits a zine to up to three ink colours and shows how they overprint. Open the **Inks** tab and switch on **Print with Riso**. Speculate asks first: every colour in the zine is converted to the nearest ink, and the undo history is cleared, so you cannot step back past that point. Then click inks to try them. The preview shows them at once, but nothing is converted until you press **Apply inks** (or **Discard**). **Show riso preview** shows the spread as it would print on the chosen paper, with **Offset (misregistration)** and **Grain** sliders; fluorescent inks look brighter on paper than on screen. The colours on screen approximate real inks; the separation plates are what a print studio should use.
 
 **Example 16: two inks.** Switch Riso on, choose **Blue** and **Fluorescent Pink** (2 of 3 inks), press **Apply inks**. The text turns blue, the superscripts and marks of the Compose effects print in pink, and the pictures follow the paper.
 

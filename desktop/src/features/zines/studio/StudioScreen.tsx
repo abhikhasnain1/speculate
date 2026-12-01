@@ -35,7 +35,7 @@ import './studio.css';
 const TABS: { id: PanelTab; label: string }[] = [
   { id: 'inspector', label: 'Inspector' },
   { id: 'layers', label: 'Layers' },
-  { id: 'riso', label: 'Riso' },
+  { id: 'riso', label: 'Inks' },
 ];
 
 function SaveIndicator() {
@@ -446,7 +446,7 @@ export function StudioScreen({ id }: { id: string }) {
               local="riso"
               pressed={previewMode === 'riso'}
               disabledReason={
-                zine.riso.enabled ? undefined : 'Turn on Print with Riso in the Riso panel first.'
+                zine.riso.enabled ? undefined : 'Turn on Print with Riso in the Inks panel first.'
               }
               onClick={() =>
                 useView.getState().set({ previewMode: previewMode === 'riso' ? 'none' : 'riso' })

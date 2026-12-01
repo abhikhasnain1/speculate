@@ -479,7 +479,7 @@ test('studio: riso mode converts colours to inks, shows ink + tint controls, and
     ],
   ]);
   await studio(page, id);
-  await page.getByRole('tab', { name: 'Riso' }).click();
+  await page.getByRole('tab', { name: 'Inks' }).click();
   await page.getByRole('switch', { name: /Print with Riso/ }).click();
   await page.getByRole('button', { name: 'Turn on Riso' }).click(); // the confirmation
   await expect(page.getByTestId('riso-report')).toContainText('moved to the nearest ink');

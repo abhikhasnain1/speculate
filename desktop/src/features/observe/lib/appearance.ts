@@ -97,7 +97,7 @@ export const GRADIENT_PRESETS: readonly GradientPreset[] = [
   },
 ];
 
-export const DEFAULT_GRADIENT = 'blue';
+export const DEFAULT_GRADIENT = 'violet';
 
 /** The two ends of an axis: the low side and the high side. The middle is the theme's neutral. */
 export interface AxisEnds {

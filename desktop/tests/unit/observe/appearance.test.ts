@@ -39,7 +39,7 @@ const THEMES: [MapTheme, Record<string, string>][] = [
 describe('the gradient ramp', () => {
   it('the built-in blue preset is the original ramp, in both themes', () => {
     for (const [theme] of THEMES) {
-      const blue = resolveStyle(DEFAULT_APPEARANCE, theme);
+      const blue = resolveStyle({ ...DEFAULT_APPEARANCE, gradient: 'blue' }, theme);
       expect(blue.stops).toEqual([...RANK_RAMP[theme]]);
     }
   });
