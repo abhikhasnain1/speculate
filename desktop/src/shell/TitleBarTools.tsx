@@ -7,11 +7,11 @@ import { SoundSliders } from './SoundSliders';
 
 const THEMES: Record<ThemePreference, { label: string; icon: IconName }> = {
   light: { label: 'Light', icon: 'sun' },
-  night: { label: 'Night', icon: 'moon' },
+  night: { label: 'Dark', icon: 'moon' },
   system: { label: 'System', icon: 'monitor' },
 };
 
-/** The theme button: one click steps Light, Night, System. Its icon and tooltip name the current setting and the next. */
+/** The theme button: one click steps Light, Dark, System. Its icon and tooltip name the current setting and the next. */
 export function ThemeButton() {
   const theme = usePrefs((p) => p.theme);
   const current = THEMES[theme] ?? THEMES.system;

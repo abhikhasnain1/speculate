@@ -218,7 +218,7 @@ for (const theme of ['light', 'night'] as const) {
 
 test('theme switching in Settings applies immediately and survives a reload', async () => {
   const page = await open(browser, MOCK, '/settings', { theme: 'light' });
-  await page.getByRole('radio', { name: 'Night' }).click();
+  await page.getByRole('radio', { name: 'Dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
   await page.reload();
   await page.waitForSelector('[data-testid="shell"]');

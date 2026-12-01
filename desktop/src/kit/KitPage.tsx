@@ -57,8 +57,8 @@ export default function KitPage() {
               onValueChange={setMode}
               options={[
                 { value: 'pair', label: 'Both', icon: 'layers' },
-                { value: 'light', label: 'Paper', icon: 'sun' },
-                { value: 'night', label: 'Night', icon: 'moon' },
+                { value: 'light', label: 'Light', icon: 'sun' },
+                { value: 'night', label: 'Dark', icon: 'moon' },
               ]}
             />
             <IconButton

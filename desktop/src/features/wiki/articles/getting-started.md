@@ -71,7 +71,7 @@ The files you import are not copied there. Speculate remembers where they are an
 - **Search** ([[Mod+Shift+F]]) looks through titles, authors, tags, descriptions and the text of your own writing.
 - **Jobs** (the ring at the bottom of the sidebar) shows long tasks such as embedding, exporting and importing while they run. When nothing is running the panel says "Nothing running".
 - **Settings** ([[Mod+,]]) holds appearance, sound, models, data, tags, the shortcut list and About.
-- **The top bar** always has two small icons beside the **Menu** button: the theme and sound. The theme button cycles **System**, **Light** and **Night** with one click, and its label says what the next click will do. Sound is muted until you turn it on: click the icon to mute or unmute; right-click or the small arrow opens the two volume sliders. The Menu has the same two under View: **Switch theme** and **Mute sound** (it reads **Unmute sound** while sound is off).
+- **The top bar** always has two small icons beside the **Menu** button: the theme and sound. The theme button cycles **System**, **Light** and **Dark** with one click, and its label says what the next click will do. Sound is muted until you turn it on: click the icon to mute or unmute; right-click or the small arrow opens the two volume sliders. The Menu has the same two under View: **Switch theme** and **Mute sound** (it reads **Unmute sound** while sound is off).
 - **Escape** closes dialogs and sheets. If you have typed something, Speculate asks "Discard changes?" first. See [Keyboard shortcuts](/wiki/keyboard-shortcuts).
 - Each screen comes back the way you left it: the space you were in, its lists with their search, sort and filters, a zine on the page you were editing, and the tab you were on in Settings.
 - Something not working? See [Troubleshooting](/wiki/troubleshooting).
@@ -86,7 +86,7 @@ The files you import are not copied there. Speculate remembers where they are an
 
 ### The theme button
 
-Click the theme icon in the top bar three times and you go through **Light**, **Night** and back to **System**, which follows Windows. Nothing else changes, so it is a quick way to check a zine page or a map in both.
+Click the theme icon in the top bar three times and you go through **Light**, **Dark** and back to **System**, which follows Windows. Nothing else changes, so it is a quick way to check a zine page or a map in both.
 
 ![The top-bar theme button cycling the app from System to Light to Night and back.](images/getting-started-theme-anim.webp)
 

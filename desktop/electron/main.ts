@@ -152,7 +152,7 @@ function createWindow(): BrowserWindow {
     minHeight: MIN_SIZE.height,
     show: false,
     title: 'Speculate',
-    backgroundColor: '#14120f',
+    backgroundColor: '#0b0b0f',
     ...customTitleBar(),
     webPreferences: { ...SECURE_WEB_PREFERENCES, preload: path.join(__dirname, 'preload.cjs') },
   });

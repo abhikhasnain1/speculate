@@ -1139,13 +1139,13 @@
   overflow: visible;
 }
 .sp-illo__pink {
-  fill: var(--riso-fluorescent-pink);
+  fill: var(--accent);
   opacity: 0.9;
   mix-blend-mode: multiply;
   transform: translate(4px, 3px);
 }
 .sp-illo__blue {
-  fill: var(--riso-blue);
+  fill: var(--highlight);
   opacity: 0.8;
   mix-blend-mode: multiply;
   transform: translate(-2px, 2px);

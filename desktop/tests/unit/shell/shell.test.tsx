@@ -177,7 +177,7 @@ describe('Command palette', () => {
     fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('Go to Sources')).toBeTruthy();
-    expect(within(dialog).getByText('Switch theme (Light, Night, System)')).toBeTruthy();
+    expect(within(dialog).getByText('Switch theme (Light, Dark, System)')).toBeTruthy();
     const user = userEvent.setup();
     await user.type(within(dialog).getByRole('combobox'), 'probe');
     await user.click(await within(dialog).findByText('Probe command'));
@@ -296,15 +296,15 @@ describe('Title bar', () => {
     const menu = within(bar).getByTestId('app-menu');
     expect(theme.compareDocumentPosition(menu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(sound.compareDocumentPosition(menu) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // theme: one click steps Light, Night, System; the icon and tooltip name the current setting and the next
+    // theme: one click steps Light, Dark, System; the icon and tooltip name the current setting and the next
     expect(theme.getAttribute('aria-label')).toBe('Theme: System. Click for Light');
     await user.click(theme);
     expect(prefsStore.get().theme).toBe('light');
-    expect(theme.getAttribute('aria-label')).toBe('Theme: Light. Click for Night');
+    expect(theme.getAttribute('aria-label')).toBe('Theme: Light. Click for Dark');
     expect(screen.queryByRole('menuitem')).toBeNull();
     await user.click(theme);
     expect(prefsStore.get().theme).toBe('night');
-    expect(theme.getAttribute('aria-label')).toBe('Theme: Night. Click for System');
+    expect(theme.getAttribute('aria-label')).toBe('Theme: Dark. Click for System');
     await user.click(theme);
     expect(prefsStore.get().theme).toBe('system');
     // the keyboard works too
@@ -500,7 +500,7 @@ describe('Settings', () => {
     });
     mount(<SettingsScreen />, '#/settings');
     const user = userEvent.setup();
-    await user.click(screen.getByRole('radio', { name: 'Night' }));
+    await user.click(screen.getByRole('radio', { name: 'Dark' }));
     expect(document.documentElement.getAttribute('data-theme')).toBe('night');
     expect(prefsStore.get().theme).toBe('night');
     expect(setThemeSource).toHaveBeenCalledWith('dark');

@@ -26,7 +26,8 @@ export interface Prefs {
 }
 
 export const DEFAULT_PREFS: Prefs = {
-  theme: 'system',
+  // Dark for a new install; a saved preference (every install that has run once) keeps its own
+  theme: 'night',
   zoom: 1,
   reducedMotion: false,
   railCollapsed: false,

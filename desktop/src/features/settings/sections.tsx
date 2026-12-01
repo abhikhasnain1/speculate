@@ -32,7 +32,7 @@ export function Appearance() {
           options={[
             { value: 'system', label: 'System', icon: 'monitor' },
             { value: 'light', label: 'Light', icon: 'sun' },
-            { value: 'night', label: 'Night', icon: 'moon' },
+            { value: 'night', label: 'Dark', icon: 'moon' },
           ]}
         />
       </div>

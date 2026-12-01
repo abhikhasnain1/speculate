@@ -30,7 +30,7 @@ export function Pair({
           className="kit-panel"
           aria-label={label ? `${label}, ${t === 'light' ? 'light' : 'night'}` : undefined}
         >
-          <span className="kit-panel__tag">{t === 'light' ? 'Paper' : 'Night press'}</span>
+          <span className="kit-panel__tag">{t === 'light' ? 'Light' : 'Dark'}</span>
           <div className="kit-panel__body">{children}</div>
         </ThemeScope>
       ))}

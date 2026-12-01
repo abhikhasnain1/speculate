@@ -139,3 +139,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+/* The first-run title is the wordmark: a violet copy up-left and a lime copy down-right. */
+.sp-welcome__hero > .t-hero {
+  text-shadow:
+    -3px -3px 0 var(--accent),
+    3px 3px 0 var(--wordmark-lime);
+}

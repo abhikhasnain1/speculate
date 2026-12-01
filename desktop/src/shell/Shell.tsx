@@ -195,7 +195,7 @@ function shellCommands(goToSpace: (item: NavItem) => void): Command[] {
     },
     {
       id: 'view.theme',
-      title: 'Switch theme (Light, Night, System)',
+      title: 'Switch theme (Light, Dark, System)',
       section: 'View',
       icon: 'sun',
       keywords: ['dark', 'night', 'light', 'appearance'],

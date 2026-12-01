@@ -88,9 +88,13 @@
   text-decoration: none;
   flex: none;
 }
+/* The wordmark: a violet copy up-left and a lime copy down-right. */
 .sp-rail__wordmark {
   font-size: 22px;
   line-height: 1;
+  text-shadow:
+    -2px -2px 0 var(--accent),
+    2px 2px 0 var(--wordmark-lime);
 }
 .sp-rail__scroll {
   flex: 1;

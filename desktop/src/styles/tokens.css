@@ -45,6 +45,8 @@
   --cta-ink: #c6ff3d;
   /* meter fill: progress bars, similarity, drift. */
   --meter: #0b0b0f;
+  /* the lime copy behind the wordmark (a deeper lime on light) */
+  --wordmark-lime: #9bd400;
 
   /* status: solid (icons, dots), -bg (tint), -fg (text on the tint) */
   --success: #1f7a4d;
@@ -104,6 +106,7 @@
   --cta: #c6ff3d;
   --cta-ink: #0b0b0f;
   --meter: #c6ff3d;
+  --wordmark-lime: #c6ff3d;
 
   --success: #4cc38a;
   --success-bg: #14301f;

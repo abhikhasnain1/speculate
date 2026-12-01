@@ -11,7 +11,7 @@ Steering needs a [paragraph group](/wiki/groups) on the text first. The themes a
 
 ## Choosing a theme
 
-Open **Steer by theme** in the Compose toolbar. (The button is named so that it is never confused with the app's Light, Night and System **Theme** button in the top bar.) In a narrow window it is a small sliders icon; in a wide one it carries its name. In the panel, the **Theme** menu offers:
+Open **Steer by theme** in the Compose toolbar. (The button is named so that it is never confused with the app's Light, Dark and System **Theme** button in the top bar.) In a narrow window it is a small sliders icon; in a wide one it carries its name. In the panel, the **Theme** menu offers:
 
 - **No theme**;
 - each **Saved theme** of the database;

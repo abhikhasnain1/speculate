@@ -71,7 +71,7 @@ for (const theme of ['light', 'night'] as const) {
     await openKit(page, theme);
     await page
       .getByRole('radiogroup', { name: 'Theme view' })
-      .getByRole('radio', { name: theme === 'light' ? 'Paper' : 'Night' })
+      .getByRole('radio', { name: theme === 'light' ? 'Light' : 'Dark' })
       .click();
     await page.waitForTimeout(200);
     const results = await new AxeBuilder({ page }).disableRules(['region']).analyze();

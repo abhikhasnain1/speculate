@@ -203,7 +203,7 @@ export function InputsSection() {
             options={[
               { value: 'system', label: 'System', icon: 'monitor', iconOnly: true },
               { value: 'light', label: 'Light', icon: 'sun', iconOnly: true },
-              { value: 'night', label: 'Night', icon: 'moon', iconOnly: true },
+              { value: 'night', label: 'Dark', icon: 'moon', iconOnly: true },
             ]}
           />
         </Row>
