@@ -60,11 +60,11 @@ The switch is set in the word's panel, here with the language tools open:
 
 ## All candidates
 
-**All candidates…** opens the ranked list of every candidate for this word, with **Search candidates** to narrow it. Choosing a word from the list is exactly the same as clicking to it. Use it when the next click is not the word you want. When a theme is being [steered toward](/wiki/compose-steering), each row also carries a small bar for how well the word fits the theme.
+**All candidates…** opens the ranked list of every candidate for this word, with **Search candidates** to narrow it. It is in the order clicks go through: best passage first, and within a passage the words most distinctive to the group first. The count is every candidate; when there are more than 500, the list shows the first 500 and says so, and the search looks through all of them. Choosing a word from the list is exactly the same as clicking to it. Use it when the next click is not the word you want. When a theme is being [steered toward](/wiki/compose-steering), each row also carries a small bar for how well the word fits the theme.
 
 ### Example 4: choosing from the whole list
 
-Right-click the verb *flow* in "Near where the chartered Thames does flow" and open **All candidates…**. The list is headed "Words for "flow"" and counts 98 verbs. Each row shows the word, its dictionary form and its passage rank (*turned* is #2, *saw* #3, *equipped* #7), and words made from a form rather than found in your books say "not in your sources". With a theme being steered toward, each row has a small bar for how well it fits, as here. Type in **Search these words** to narrow 98 words to the few you want.
+Right-click the verb *flow* in "Near where the chartered Thames does flow" and open **All candidates…**. The list is headed "Words for "flow"" and counts 435 verbs. Each row shows the word, its dictionary form and its passage rank (*turned* is #2, *saw* #3, *equipped* #7), and words made from a form rather than found in your books say "not in your sources". With a theme being steered toward, each row has a small bar for how well it fits, as here. Type in **Search these words** to narrow 435 words to the few you want.
 
 ![The ranked candidate list for the verb flow: 154 verbs, each with a rank, the rows not in the sources marked, and the Search candidates box.](images/compose-language-candidates.webp)
 

@@ -22,6 +22,7 @@ Under the title bar the toolbar holds the variant menu, the group, **Swap words*
 Click a word and Speculate replaces it with a word of the same part of speech taken from the group.
 
 - Click again to move to the next candidate.
+- The candidates are every word of that part of speech in the group's passages. They come in the order of the passage each was found in, best first; within one passage, the words most distinctive to the group come first (the words its passages use more than the rest of the database, as in Observe's [Distinctive words](/wiki/observe#distinctive-words)). Each word you click starts at its own point in that order, so two words rarely offer the same first swap.
 - Shift-click to go back.
 - Next and Previous always move, through every candidate and back through the original word. The original comes round again after the last candidate.
 - A group with only one candidate for a word switches between that candidate and the original.
