@@ -130,7 +130,10 @@ export function Rail({
           aria-label="Speculate: Welcome"
           data-testid="rail-wordmark"
         >
-          <span className="sp-rail__wordmark t-display">Speculate</span>
+          {/* data-text feeds the violet and lime plates of the glitch (CSS ::before and ::after) */}
+          <span className="sp-rail__wordmark t-display" data-text="Speculate">
+            Speculate
+          </span>
         </a>
       )}
       <div className="sp-rail__scroll">

@@ -42,11 +42,19 @@
   z-index: 35;
   background: color-mix(in srgb, var(--ink) 28%, transparent);
 }
-.sp-shell__reveal {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 20;
+/* A studio screen's hidden sidebar leaves this strip: the Show sidebar button sits at the bottom, where the sidebar's
+   own toggle was, and the page starts after it, so the button never lies over a title or a tool. */
+.sp-shell__revealstrip {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  flex: none;
+  width: 48px;
+  height: 100%;
+  padding-bottom: 8px;
+  background: var(--bg);
+  border-right: 1px solid var(--hairline);
 }
 .sp-screen {
   display: flex;
@@ -82,19 +90,260 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 44px;
-  padding: 0 20px;
+  height: 56px;
+  padding: 0 18px;
   color: var(--ink);
   text-decoration: none;
   flex: none;
 }
 /* The wordmark: a violet copy up-left and a lime copy down-right. */
 .sp-rail__wordmark {
-  font-size: 22px;
+  position: relative;
+  display: inline-block;
+  font-size: 32px;
   line-height: 1;
   text-shadow:
     -2px -2px 0 var(--accent),
     2px 2px 0 var(--wordmark-lime);
+  animation: sp-wm-jolt 560ms steps(1, end) 300ms both;
+}
+/* The glitch of the logo reveal film, small: slices of a violet and a lime plate jump out of register in steps of
+   about 25 a second, and the word jolts with them. Once when the sidebar appears and again on hover. */
+.sp-rail__wordmark::before,
+.sp-rail__wordmark::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  text-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+.sp-rail__wordmark::before {
+  color: var(--accent);
+  animation: sp-wm-plate-a 560ms steps(1, end) 300ms both;
+}
+.sp-rail__wordmark::after {
+  color: var(--wordmark-lime);
+  animation: sp-wm-plate-b 560ms steps(1, end) 300ms both;
+}
+/* Hover restarts it: the same frames under other names, so the browser plays them again. */
+.sp-rail__brand:hover .sp-rail__wordmark {
+  animation-name: sp-wm-jolt-h;
+  animation-delay: 0ms;
+}
+.sp-rail__brand:hover .sp-rail__wordmark::before {
+  animation-name: sp-wm-plate-a-h;
+  animation-delay: 0ms;
+}
+.sp-rail__brand:hover .sp-rail__wordmark::after {
+  animation-name: sp-wm-plate-b-h;
+  animation-delay: 0ms;
+}
+:root[data-motion='reduced'] .sp-rail__wordmark,
+:root[data-motion='reduced'] .sp-rail__wordmark::before,
+:root[data-motion='reduced'] .sp-rail__wordmark::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-rail__wordmark,
+  .sp-rail__wordmark::before,
+  .sp-rail__wordmark::after {
+    animation: none;
+  }
+}
+@keyframes sp-wm-jolt {
+  0% {
+    transform: translateX(3px);
+  }
+  14% {
+    transform: translateX(-2px);
+  }
+  29% {
+    transform: translateX(0);
+  }
+  43% {
+    transform: translateX(4px);
+  }
+  57% {
+    transform: translateX(-1px);
+  }
+  71%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes sp-wm-jolt-h {
+  0% {
+    transform: translateX(3px);
+  }
+  14% {
+    transform: translateX(-2px);
+  }
+  29% {
+    transform: translateX(0);
+  }
+  43% {
+    transform: translateX(4px);
+  }
+  57% {
+    transform: translateX(-1px);
+  }
+  71%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes sp-wm-plate-a {
+  0% {
+    opacity: 1;
+    clip-path: inset(8% 0 62% 0);
+    transform: translate(-6px, -2px);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(55% 0 18% 0);
+    transform: translate(5px, 1px);
+  }
+  29% {
+    opacity: 1;
+    clip-path: inset(30% 0 44% 0);
+    transform: translate(-3px, 0);
+  }
+  43% {
+    opacity: 1;
+    clip-path: inset(70% 0 4% 0);
+    transform: translate(7px, -1px);
+  }
+  57% {
+    opacity: 1;
+    clip-path: inset(0 0 74% 0);
+    transform: translate(-4px, 1px);
+  }
+  71% {
+    opacity: 1;
+    clip-path: inset(40% 0 34% 0);
+    transform: translate(2px, 0);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    clip-path: none;
+    transform: none;
+  }
+}
+@keyframes sp-wm-plate-a-h {
+  0% {
+    opacity: 1;
+    clip-path: inset(8% 0 62% 0);
+    transform: translate(-6px, -2px);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(55% 0 18% 0);
+    transform: translate(5px, 1px);
+  }
+  29% {
+    opacity: 1;
+    clip-path: inset(30% 0 44% 0);
+    transform: translate(-3px, 0);
+  }
+  43% {
+    opacity: 1;
+    clip-path: inset(70% 0 4% 0);
+    transform: translate(7px, -1px);
+  }
+  57% {
+    opacity: 1;
+    clip-path: inset(0 0 74% 0);
+    transform: translate(-4px, 1px);
+  }
+  71% {
+    opacity: 1;
+    clip-path: inset(40% 0 34% 0);
+    transform: translate(2px, 0);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    clip-path: none;
+    transform: none;
+  }
+}
+@keyframes sp-wm-plate-b {
+  0% {
+    opacity: 1;
+    clip-path: inset(60% 0 12% 0);
+    transform: translate(6px, 2px);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(18% 0 58% 0);
+    transform: translate(-5px, -1px);
+  }
+  29% {
+    opacity: 1;
+    clip-path: inset(48% 0 26% 0);
+    transform: translate(4px, 1px);
+  }
+  43% {
+    opacity: 1;
+    clip-path: inset(5% 0 70% 0);
+    transform: translate(-7px, 0);
+  }
+  57% {
+    opacity: 1;
+    clip-path: inset(72% 0 0 0);
+    transform: translate(3px, 1px);
+  }
+  71% {
+    opacity: 1;
+    clip-path: inset(25% 0 50% 0);
+    transform: translate(-2px, 0);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    clip-path: none;
+    transform: none;
+  }
+}
+@keyframes sp-wm-plate-b-h {
+  0% {
+    opacity: 1;
+    clip-path: inset(60% 0 12% 0);
+    transform: translate(6px, 2px);
+  }
+  14% {
+    opacity: 1;
+    clip-path: inset(18% 0 58% 0);
+    transform: translate(-5px, -1px);
+  }
+  29% {
+    opacity: 1;
+    clip-path: inset(48% 0 26% 0);
+    transform: translate(4px, 1px);
+  }
+  43% {
+    opacity: 1;
+    clip-path: inset(5% 0 70% 0);
+    transform: translate(-7px, 0);
+  }
+  57% {
+    opacity: 1;
+    clip-path: inset(72% 0 0 0);
+    transform: translate(3px, 1px);
+  }
+  71% {
+    opacity: 1;
+    clip-path: inset(25% 0 50% 0);
+    transform: translate(-2px, 0);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    clip-path: none;
+    transform: none;
+  }
 }
 .sp-rail__scroll {
   flex: 1;

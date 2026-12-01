@@ -30,6 +30,8 @@ import { bindTitleBarColors } from './windowChrome';
 const NO_RECORD = ['/', '/search', '/kit', '/settings', '/trash'];
 /** Below this width (CSS px) the sidebar is icons only; the toggle then opens it over the content. */
 export const NARROW_PX = 900;
+/** Width of the strip left in the sidebar's place when a studio screen hides it. */
+export const REVEAL_STRIP_PX = 48;
 let booted = false;
 
 /** Pure: the window title. */
@@ -360,7 +362,13 @@ export function Shell({ children }: { children: ReactNode }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [overlay]);
-  const railWidth = hideRail ? 0 : collapsed ? RAIL_COLLAPSED_PX : RAIL_EXPANDED_PX;
+  const railWidth = hideRail
+    ? focus
+      ? 0
+      : REVEAL_STRIP_PX
+    : collapsed
+      ? RAIL_COLLAPSED_PX
+      : RAIL_EXPANDED_PX;
   return (
     <ActiveProjectProvider>
       <div
@@ -390,13 +398,17 @@ export function Shell({ children }: { children: ReactNode }) {
             />
           ) : null}
           {hideRail && !focus ? (
-            <IconButton
-              icon="panel-right"
-              label="Show sidebar"
-              shortcut="Mod+\"
-              className="sp-shell__reveal"
-              onClick={toggleRail}
-            />
+            // A thin strip in the sidebar's place, its button where the sidebar's own toggle was, so it covers nothing
+            <div className="sp-shell__revealstrip">
+              <IconButton
+                icon="panel-right"
+                label="Show sidebar"
+                shortcut="Mod+\"
+                size="lg"
+                className="sp-shell__reveal"
+                onClick={toggleRail}
+              />
+            </div>
           ) : null}
           <main className="sp-shell__main" id="main">
             {route.path === '/search' ? <SearchPage /> : children}
