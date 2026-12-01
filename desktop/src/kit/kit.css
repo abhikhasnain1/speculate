@@ -38,8 +38,9 @@
   gap: 10px;
 }
 .kit-top__name {
-  font: 560 18px/1 var(--font-display);
-  letter-spacing: -0.01em;
+  font: 400 18px/1 var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.02em;
   font-variation-settings:
     'opsz' 36,
     'SOFT' 60,
@@ -206,7 +207,8 @@
 }
 .kit-section__title {
   margin: 0 0 8px;
-  font: 520 36px/42px var(--font-display);
+  font: 400 36px/42px var(--font-display);
+  font-synthesis: none;
   letter-spacing: -0.02em;
   font-variation-settings:
     'opsz' 96,
@@ -585,7 +587,9 @@
   display: grid;
   place-items: center;
   height: 100%;
-  font: 560 15px/1 var(--font-display);
+  font: 400 18px/1 var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.02em;
 }
 .kit-pane--main {
   background: var(--bg);

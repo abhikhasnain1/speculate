@@ -6,9 +6,14 @@ export const LICENCES: readonly { name: string; licence: string; note: string }[
     note: 'Interface typeface (assets/fonts/OFL-Inter.txt).',
   },
   {
+    name: 'Archivo Black',
+    licence: 'SIL OFL 1.1',
+    note: 'Display typeface (assets/fonts/OFL-ArchivoBlack.txt).',
+  },
+  {
     name: 'Fraunces',
     licence: 'SIL OFL 1.1',
-    note: 'Display typeface (assets/fonts/OFL-Fraunces.txt).',
+    note: 'Zine and poem display typeface (assets/fonts/OFL-Fraunces.txt).',
   },
   { name: 'Newsreader', licence: 'SIL OFL 1.1', note: 'Reading typeface.' },
   {

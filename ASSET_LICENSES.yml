@@ -12,20 +12,32 @@ assets:
     source: "https://raw.githubusercontent.com/google/fonts/main/ofl/ (newsreader, fraunces, jetbrainsmono), downloaded 2026-11-16; Inter variable TTFs from the google/fonts ofl/inter directory (also kept as engine/wisp_slice/resources/fonts/inter). TTF sha256 recorded when they were added."
     author: "The Newsreader Project Authors (Production Type); The Fraunces Project Authors (Undercase Type); The JetBrains Mono Project Authors; The Inter Project Authors"
     license: "OFL-1.1"
-    usage: "Local @font-face files for the Electron desktop UI: Inter (UI), Newsreader (reading), Fraunces (display), JetBrains Mono (mono option). Embedded by Chromium when printing."
+    usage: "Local @font-face files for the Electron desktop UI: Inter (UI), Newsreader (reading), Fraunces (zine and poem display), JetBrains Mono (mono and labels); Archivo Black has its own entry below. Embedded by Chromium when printing."
     modifications: "Container conversion only: variable TTF to WOFF2 with fontTools (brotli); glyph data and axes unchanged."
     redistribution: "May be bundled with the application under OFL-1.1 with the supplied notices; fonts must not be sold by themselves."
     evidence: "desktop/assets/fonts/OFL-*.txt"
     attribution_required: true
 
+  - path: "desktop/assets/fonts/ArchivoBlack-Regular.woff2"
+    status: verified
+    source: "Archivo Black Regular (static, one weight) from the approved Signal design handoff, 2026-12-01; licence notice from https://raw.githubusercontent.com/Omnibus-Type/ArchivoBlack/master/OFL.txt."
+    author: "The Archivo Black Project Authors (Omnibus-Type)"
+    license: "OFL-1.1"
+    usage: "Local @font-face for the interface display face: the wordmark and screen titles. Embedded by Chromium when printing."
+    modifications: "None made here; used as supplied (WOFF2)."
+    redistribution: "May be bundled with the application under OFL-1.1 with the supplied notice; must not be sold by itself."
+    evidence: "desktop/assets/fonts/OFL-ArchivoBlack.txt"
+    sha256: "25f33e61cf995abd6be62931cf03bf427286259177b43618cc410ee0157cfd30"
+    attribution_required: true
+
   - path: "desktop/assets/fonts/OFL-*.txt"
     path_kind: glob
     status: verified
-    source: "Unmodified OFL notices from the google/fonts directories of each family (Inter from the google/fonts ofl/inter directory)."
+    source: "Unmodified OFL notices from the google/fonts directories of each family (Inter from the google/fonts ofl/inter directory). OFL-ArchivoBlack.txt is from the upstream Omnibus-Type/ArchivoBlack repository."
     author: "The font project authors named in each notice; SIL International"
     license: "OFL-1.1"
     usage: "Complete copyright and licence notices distributed with the bundled fonts."
-    modifications: "None."
+    modifications: "None, except OFL-ArchivoBlack.txt: the upstream file holds the licence twice between unresolved merge markers; it is kept once, with both upstream copyright lines, LF line endings."
     redistribution: "Retain these notices with bundled fonts."
     attribution_required: true
 

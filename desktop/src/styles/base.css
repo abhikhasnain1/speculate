@@ -91,11 +91,13 @@ button {
   color: var(--ink-3);
   letter-spacing: 0.01em;
 }
+/* Label: machine type. Mono, 11px, uppercase, wide tracking, Ink 3. */
 .t-label {
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
@@ -108,13 +110,12 @@ button {
   line-height: 28px;
   font-variation-settings: 'opsz' 16;
 }
+/* The display face (Archivo Black) has one weight: never synthesise bold or italic from it, never below 18px. */
 .t-display {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  font-variation-settings:
-    'opsz' 72,
-    'SOFT' 50;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.02em;
 }
 .t-mono {
   font-family: var(--font-mono);
@@ -124,22 +125,17 @@ button {
   font-family: var(--font-display);
   font-size: 22px;
   line-height: 30px;
-  font-weight: 560;
-  letter-spacing: -0.01em;
-  font-variation-settings:
-    'opsz' 36,
-    'SOFT' 40;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.02em;
 }
 .t-hero {
   font-family: var(--font-display);
   font-size: 48px;
   line-height: 54px;
-  font-weight: 500;
+  font-weight: 400;
+  font-synthesis: none;
   letter-spacing: -0.02em;
-  font-variation-settings:
-    'opsz' 144,
-    'SOFT' 60,
-    'WONK' 1;
 }
 
 /* Focus: 2px accent ring, always visible for keyboard users. */

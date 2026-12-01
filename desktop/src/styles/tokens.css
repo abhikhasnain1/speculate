@@ -161,6 +161,8 @@
   --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-read: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font-display: 'Archivo Black', 'Inter', system-ui, sans-serif;
+  /* the display face a poem or zine offers (Compose's Display font, rich-text headings): not the interface's */
+  --font-poem-display: 'Fraunces', 'Newsreader', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   /* shape: square */

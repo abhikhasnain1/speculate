@@ -26,7 +26,7 @@ test('kit renders both themes with no console errors and no horizontal overflow'
   );
   expect(overflow).toBeLessThanOrEqual(0);
   const fonts = await page.evaluate(() =>
-    ['Inter', 'Newsreader', 'Fraunces', 'JetBrains Mono'].map((f) => [
+    ['Inter', 'Newsreader', 'Fraunces', 'JetBrains Mono', 'Archivo Black'].map((f) => [
       f,
       document.fonts.check(`16px "${f}"`),
     ]),
@@ -36,6 +36,7 @@ test('kit renders both themes with no console errors and no horizontal overflow'
     ['Newsreader', true],
     ['Fraunces', true],
     ['JetBrains Mono', true],
+    ['Archivo Black', true],
   ]);
 });
 

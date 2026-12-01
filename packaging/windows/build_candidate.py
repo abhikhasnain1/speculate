@@ -143,7 +143,8 @@ def stage_package(stage, *, frozen, logs, python_license, release_version):
     notices.mkdir()
     for name in ("PYPDFIUM2_ATTRIBUTION.txt", "PYPDFIUM2_BSD_3_CLAUSE.txt"):
         shutil.copy2(HERE / "notices" / name, notices / name)
-    for name in ("OFL-Inter.txt", "OFL-Newsreader.txt", "OFL-Fraunces.txt", "OFL-JetBrainsMono.txt"):
+    for name in ("OFL-Inter.txt", "OFL-Newsreader.txt", "OFL-Fraunces.txt", "OFL-JetBrainsMono.txt",
+                 "OFL-ArchivoBlack.txt"):
         shutil.copy2(DESKTOP / "assets" / "fonts" / name, notices / name)
     shutil.copy2(ENGINE / "wisp_slice" / "resources" / "fonts" / "LICENSE_DEJAVU", notices / "LICENSE_DEJAVU.txt")
     shutil.copy2(python_license, notices / "PYTHON_LICENSE.txt")
