@@ -2226,6 +2226,13 @@
   outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
+/* A plate in the page colour behind each region label, so the name reads over the densest part of the cloud (dark
+   points on the light theme swamped the halo alone). */
+.sp-obs-rgn3d__plate {
+  fill: var(--sheet);
+  fill-opacity: 0.78;
+  pointer-events: none;
+}
 .sp-obs-rgn3d__label {
   font-size: 12.5px;
   font-weight: 600;

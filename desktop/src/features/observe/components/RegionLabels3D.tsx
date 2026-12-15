@@ -94,6 +94,18 @@ export function RegionLabels3D({
   return (
     <g data-testid="region-labels-3d" data-level={level}>
       {placed.map((l) => (
+        <rect
+          key={`plate-${l.id}`}
+          x={l.box.x}
+          y={l.box.y}
+          width={l.box.w}
+          height={l.box.h}
+          rx={3}
+          className="sp-obs-rgn3d__plate"
+          aria-hidden="true"
+        />
+      ))}
+      {placed.map((l) => (
         <text
           key={l.id}
           x={l.box.x + l.box.w / 2}

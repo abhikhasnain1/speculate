@@ -193,6 +193,10 @@ test('3D map: the Regions button names the regions, Colour: map region tints the
   await expect(page.getByTestId('region-label-3d').first()).toBeVisible();
   const names = await page.getByTestId('region-label-3d').allTextContents();
   expect(names.every((t) => t.includes('\u00b7'))).toBe(true);
+  // each name sits on a plate in the page colour, so it reads over the densest part of the cloud
+  await expect(page.locator('[data-testid="region-labels-3d"] .sp-obs-rgn3d__plate')).toHaveCount(
+    names.length,
+  );
   await toggle.click();
   await expect(page.getByTestId('region-label-3d')).toHaveCount(0);
   await page.getByRole('combobox', { name: 'Colour by' }).click();
