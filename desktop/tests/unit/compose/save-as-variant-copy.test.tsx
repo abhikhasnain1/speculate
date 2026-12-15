@@ -49,7 +49,8 @@ describe('Save as variant (mock engine)', () => {
       pc.map((x) => [x.kind, x.before, x.after, x.chunk_id]),
     );
     expect(cc.every((x) => x.variant_id === c.id)).toBe(true);
-    expect(new Set(cc.map((x) => x.id)).isDisjointFrom(new Set(pc.map((x) => x.id)))).toBe(true);
+    const parentIds = new Set(pc.map((x) => x.id));
+    expect(cc.some((x) => parentIds.has(x.id))).toBe(false);
   });
 });
 
