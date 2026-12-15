@@ -9,7 +9,7 @@ Observe is where you ask a database questions. Open it from the sidebar or press
 
 The examples in this article all use the bundled sample project, the database **Science fiction, 1666 to 1935**: 21 books and stories cut into 17,944 paragraphs. Open the sample ([Sample project](/wiki/sample-project)) and you can repeat every one of them.
 
-![The 3D map of the sample database after the search "a machine that thinks": every paragraph is a grey point, and the ten best matches are numbered blue markers.](images/observe-3d-machines.webp)
+![The 3D map of the sample database after the search "a machine that thinks": every paragraph is a pale point, and the ten best matches are numbered violet markers.](images/observe-3d-machines.webp)
 
 Observe remembers where you were in each database: the view, the query, the filters, the selection and the camera. Leave for another screen and come back, and it opens where you left it. The database chooser shows databases that are still embedding, failed, empty or out of date, and does not open the broken ones. Beside the map, a second panel holds **Passages** and **Theme words**; see [Theme words and labels](/wiki/theme-words-and-labels).
 
@@ -98,13 +98,13 @@ The passages you picked never appear in the results. Examples belong to one data
 
 ![The Like these, not those bar: three liked passages about Martians and machines, two rejected ones about thought, and the Run button.](images/observe-like-examples.webp)
 
-Run it, and the results are war machines and Martians, almost all from _Edison's Conquest of Mars_ and _The War of the Worlds_ (0.76 for the best), with none of the passages you picked repeated. The brain passages pushed the search away from philosophy and toward hardware.
+Run it, and the results are war machines and Martians, almost all from _Edison's Conquest of Mars_ and _The War of the Worlds_ (0.74 for the best), with none of the passages you picked repeated. The brain passages pushed the search away from philosophy and toward hardware.
 
-![The results of the Like these search: the Martian machine passages cluster at the lower right of the map.](images/observe-like-results.webp)
+![The results of the Like these search: the Martian machine passages cluster at the right edge of the map.](images/observe-like-results.webp)
 
 **Example 2: a saved group as examples.** Choose the group _Stars and the night sky_ under **Use a saved group as examples** (it holds 40 passages, so the first 20 are loaded) and Run. The results are _The House on the Borderland_, one passage after another, at 0.90: the night-sky visions of that novel, the passages most like the group's own. A group is a good way to say "more like this whole set".
 
-![The Like these search started from the saved group "Stars and the night sky": the best matches, 0.90 and above, are from The House on the Borderland.](images/observe-like-group.webp)
+![The Like these search started from the saved group "Stars and the night sky": the best matches, about 0.90, are from The House on the Borderland.](images/observe-like-group.webp)
 
 When your examples say what you mean, **Save as label** turns them into a saved label that ranks every passage. See [Theme words and labels](/wiki/theme-words-and-labels).
 
@@ -177,9 +177,9 @@ Every passage in the database appears as a point in one 3D map. It turns as a wh
 - The **Regions** button in the map toolbar names the regions of the map (see The Overview below), and **Colour: map region** tints the dots by region.
 - The "?" in the map toolbar lists the gestures.
 
-**Example 1: following neighbours.** Select the best result of `a machine that thinks` (the Psychologist's "machine" in _The Time Machine_), pan it to the middle and scroll in. Its nearest neighbours are labelled with their book and passage number, and every one is another passage of _The Time Machine_: a book's own voice keeps its paragraphs together, which is why a map arranged by similarity gathers books into islands.
+**Example 1: following neighbours.** Select the best result of `a machine that thinks` (the Psychologist's "machine" in _The Time Machine_), pan it to the middle and scroll in. Its nearest neighbours are labelled with their book and passage number, and all but one are other passages of _The Time Machine_ (the fifth is from _A Princess of Mars_): a book's own voice keeps its paragraphs together, which is why a map arranged by similarity gathers books into islands.
 
-![Zoomed in on the best result of "a machine that thinks": its nearest neighbours are joined to it by dashed lines and labelled The Time Machine, Passage 3, 35, 10 and 239.](images/observe-3d-neighbours.webp)
+![Zoomed in on the best result of "a machine that thinks": its nearest neighbours are joined to it by dashed lines and labelled The Time Machine, Passage 3, 35, 10 and 239, and A Princess of Mars, Passage 649.](images/observe-3d-neighbours.webp)
 
 **Example 2: turning the map.** Drag across the map and the whole cloud turns. The numbered markers stay on their passages while the cloud turns, so you can look at a result from every side, and see which of the others lie near it from one angle and far from it from another.
 
@@ -228,9 +228,9 @@ Hover or select a dot as on any other view. Unlike the other maps, where a dot s
 
 **Example 1: calm to violent.** The strip is a bell: nearly every passage is near the middle, and the 10 best results are a thin tail at the violent end. With the words on, "mind", "know" and "thought" sit toward the calm end (about 15 to 20 % of the way along), "man", "day" and "time" in the crowd in the middle, and "world", "love", "far", "father" and "quite" lean toward the violent side. The words are the library's common ones, so they say how the whole library reads: words of thought read as calm.
 
-![The Axis view for calm to violent, with Words on the line on: a bell of passages with mind, know and thought at the calm end and blood and force at the violent end.](images/observe-axis-middle.webp)
+![The Axis view for calm to violent, with Words on the line on: a bell of passages with mind, know and thought at the calm end and love, father and quite toward the violent end.](images/observe-axis-middle.webp)
 
-**Example 2: machine to nature.** `machine <-> nature` puts "martians" farthest toward machine, with "men", "man" and "mother" close by, and "water", "night" and "world" toward nature. The best results are passages about nature itself ("Nature is but one Infinite Self-moving Body", in _The Blazing World_), because the end is the word.
+**Example 2: machine to nature.** `machine <-> nature` puts "martians" farthest toward machine, with "men", "man" and "mother" close by, and "water", "night" and "world" toward nature. The best results are passages about nature itself (a speech on human natures in _Mizora_, then "Nature is but one Infinite Self-moving Body", in _The Blazing World_), because the end is the word.
 
 ![The Axis view for machine to nature: martians at the machine end, water, night and world toward nature.](images/observe-axis-machine-nature.webp)
 
@@ -266,7 +266,7 @@ Hover or select a dot as on any other view. Unlike the other maps, where a dot s
 
 **Example 2: reading a region.** Click "sea · water · sun". Its 100 most central passages become the results, led by Captain Nemo's talk of the Mediterranean in _Twenty Thousand Leagues under the Sea_ (0.88), and the passages panel lists the words that mark the region (see Distinctive words below): sea, water, captain, sun, land, ocean, island, boat, comet, ice. Words you might not expect are there too: captain, comet, ice.
 
-![The region "sea · water · sun" selected on the Overview: it is outlined in pink with its 100 passages as markers, and the panel lists its distinctive words.](images/observe-region-selected.webp)
+![The region "sea · water · sun" selected on the Overview: it is outlined in lime green with its 100 passages as markers, and the panel lists its distinctive words.](images/observe-region-selected.webp)
 
 ![Clicking a region's name: its passages become the results and the rest of the map steps back.](images/observe-region-click-anim.webp)
 
@@ -382,7 +382,7 @@ The **Appearance** button above the map changes how the 3D map, the Overview and
 - Numbers on markers always turn black or white, whichever reads better on the colour behind them, so they stay legible with any gradient.
 - **Reset to defaults** puts everything back.
 
-**Example 1: colour-blind safe books.** Colour the map by source and choose **Easy to tell apart** with the **Dusk** background: the books take eight colours that stay apart for most colour blindness, against a violet-grey ground. With 21 books the eight colours repeat, so use the legend, not the colour alone, to name a book.
+**Example 1: colour-blind safe books.** Colour the map by source and choose **Easy to tell apart** with the **Dusk** background: the books take eight colours that stay apart for most colour blindness, against a dark blue-black ground. With 21 books the eight colours repeat, so use the legend, not the colour alone, to name a book.
 
 ![The Overview coloured by source with the Easy to tell apart palette on the Dusk background: each book has one of eight colours and the legend names the first six with their result counts.](images/observe-appearance-safe-map.webp)
 

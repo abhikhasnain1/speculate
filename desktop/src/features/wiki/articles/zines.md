@@ -7,7 +7,7 @@ summary: Lay out a zine in the studio with frames, Context frames, pictures and 
 
 A zine is a small printed booklet. Open **Zines** from the sidebar or press [[Mod+7]]. The library shows your zines as cards with live cover thumbnails; select one to see its cover, format, size, status and projects.
 
-![The Zines library with two cards, London, off register and The Machine Tyger, and the detail panel with Open, Export and the project the zine belongs to.](images/zines-library.webp)
+![The Zines library with London, off register selected among the sample's zines, and the detail panel with Open, Export and the project the zine belongs to.](images/zines-library.webp)
 
 The worked example on this page is a new zine, **London, off register**: the reworked *London* from [Compose](/wiki/compose), placed beside the words it replaced, printed in two riso inks and exported as PDF. The sample project also contains a finished zine, **The Machine Tyger**.
 
@@ -25,13 +25,13 @@ A zine can belong to a [project](/wiki/projects). Select it and use **Add to pro
 
 ### Example 1: the sample's zines
 
-Open **Zines** with "What's in a Sci-Fi Poem" active: the pink chip says "In project ▸ What's in a Sci-Fi Poem" and the library lists only that project's zines. Select one and its detail panel ends with **Projects** and the project's name, as in the first picture on this page.
+Open **Zines** with "What's in a Sci-Fi Poem" active: the chip says "In project ▸ What's in a Sci-Fi Poem" and the library lists only that project's zines. Select one and its detail panel ends with **Projects** and the project's name, as in the first picture on this page.
 
 ### Example 2: a new zine joins the project by itself
 
-With the same project active, choose **New zine**, call it "Pocket Tyger", and create it. Nothing else to do: back in the library there are three cards, the new one first, and its detail panel lists the project under **Projects**, with a cross to take it out and **Add to project** to put it in another. Nothing is deleted by detaching: the zine is only no longer part of that line of work.
+With the same project active, choose **New zine**, call it "Pocket Tyger", and create it. Nothing else to do: back in the library the new card is first, and its detail panel lists the project under **Projects**, with a cross to take it out and **Add to project** to put it in another. Nothing is deleted by detaching: the zine is only no longer part of that line of work.
 
-![The Zines library with Pocket Tyger selected beside the two earlier zines: the project chip above the cards and the project's name under Projects in the detail panel.](images/zines-library-project.webp)
+![The Zines library with Pocket Tyger selected beside London, off register and the sample's zines: the project chip above the cards and the project's name under Projects in the detail panel.](images/zines-library-project.webp)
 
 ## The studio
 
@@ -77,13 +77,13 @@ Drag a frame to move it, and snap it to the page, its margins, guides and the ot
 
 #### Example 7: copying a line with Alt
 
-On page 2 select the box with the line from *The Tyger*, hold [[Alt]] and drag it down the page. The original stays where it was, you carry a copy, and long pink guide lines show where the copy lines up with the page margins and the other box as it passes. Let go and the page holds two frames with the same line; the copy is the selected one.
+On page 2 select the box with the line from *The Tyger*, hold [[Alt]] and drag it down the page. The original stays where it was, you carry a copy, and long violet guide lines show where the copy lines up with the page margins and the other box as it passes. Let go and the page holds two frames with the same line; the copy is the selected one.
 
 ![Dragging a text box with Alt held: the original stays, a copy follows the pointer with snapping guides, and it lands lower on the page.](images/zines-copy-alt-anim.webp)
 
 #### Example 8: moving a caption across the spine
 
-Select the caption at the foot of page 2 and drag it right. It is drawn whole over both pages, so you see where the line would break across the fold; once its middle passes the spine, page 3 is outlined in pink and its label at the top turns pink. Let go and the caption belongs to page 3: page 3 now holds it, and page 2 keeps only the other frames.
+Select the caption at the foot of page 2 and drag it right. It is drawn whole over both pages, so you see where the line would break across the fold; once its middle passes the spine, page 3 is outlined in violet. Let go and the caption belongs to page 3: page 3 now holds it, and page 2 keeps only the other frames.
 
 ![Dragging the caption across the spine of a spread: page 3 is outlined while the frame is over it, and the frame lands on page 3.](images/zines-cross-spine-anim.webp)
 
@@ -97,7 +97,7 @@ A **Context frame** tells what happened in a composition: which words were repla
 
 ### Example 9: the Context beside the poem
 
-On page 4 the poem is on the left half of the page and its Context beside it. Each replaced word (*street*, *manacles*, *church*, *sigh*, *blood*, *curse*, *marriage-hearse*) stands level with the line it was replaced in, in the same pink-block style as the new word, so each new word and the pink *street*, *manacles* or *church* beside it are visibly the same slot. (This zine was placed from an earlier draft whose first swap was a page reference, *p.*; Compose no longer offers those.)
+On page 4 the poem is on the left half of the page and its Context beside it. Each replaced word (*street*, *Thames*, *face*, *cry*, *man*, *manacles*, *church*, *blood*, *plagues*) stands level with the line it was replaced in, in the same ink-bleed block as the new word, so each new word and the *street*, *Thames* or *face* beside it are visibly the same slot.
 
 ![A composition frame with its Context frame beside it on the same page: the replaced words stand level with the lines they were replaced in.](images/zines-context-beside.webp)
 
@@ -117,13 +117,13 @@ Put *The Tyger* in a frame on page 4 ("Choose a composition", then the text and 
 
 #### Example 12: numbers in the margin
 
-Put the reworked *London* on page 6, open **Effects**, choose **Superscript citation** and set its placement to **Margin**, and pick Riso blue. Each swap now carries a small number after the word and the same number at the right edge of its line: *touch* 1, *wig* 2, *pterodactyls* 3, *beast* 4, *elbow* 5. They run in the order the swaps were made, not down the page: *elbow* (the fifth swap) is in the line above *beast* (the fourth), so the numbers in the margin read 3, 5, 4. The numbers do not depend on a Context: this frame has none yet.
+Put the reworked *London* on page 6, open **Effects**, choose **Superscript citation** and set its placement to **Margin**, and pick Riso blue. Each swap now carries a small number after the word and the same number at the right edge of its line: *touch* 1, *Jarvis* 2, *silicon* 3, *idea* 4, *silicon* 5, *ideas* 6, *elbow* 7, *idea* 8, *elbows* 9. Swaps 4 and 5 share a line, so the margin beside it reads 4, 5. The numbers do not depend on a Context: this frame has none yet.
 
-![London on a zine page with superscript citation numbers in the margin: touch 1, wig 2, pterodactyls 3, elbow 5, beast 4, in blue.](images/zines-margin-numbers.webp)
+![London on a zine page with superscript citation numbers in blue: touch 1, Jarvis 2, silicon 3, idea 4 and silicon 5 on one line (4, 5 in the margin), ideas 6, elbow 7, idea 8, elbows 9.](images/zines-margin-numbers.webp)
 
 #### Example 13: a Context only once
 
-Select that frame, open **Context** and choose **Add on facing page**: the Context appears on page 7, level with its lines, and its rows carry the same numbers in circles (1 street, 2 Thames, 3 manacles, 5 church, 4 blood). Press **Add on facing page** a second time and nothing is added: Speculate selects the Context that is there and says "Already there. This composition already has a Context on page 7. It is selected."
+Select that frame, open **Context** and choose **Add on facing page**: the Context appears on page 7, level with its lines, and its rows carry the same numbers in circles (1 street, 2 Thames, 3 face, 4 cry, 5 man, 6 manacles, 7 church, 8 blood, 9 plagues). Press **Add on facing page** a second time and nothing is added: Speculate selects the Context that is there and says "Already there. This composition already has a Context on page 7. It is selected."
 
 ![The Context on page 7 selected after pressing Add on facing page a second time, with the notice: Already there, this composition already has a Context on page 7.](images/zines-context-already-there.webp)
 
@@ -151,11 +151,11 @@ A Context whose rows stand level with a poem that runs past the frame offers **S
 
 A poem you place on a page stays the version you placed. If the original changes, select the frame: a note in the Inspector says which version it shows ("Showing version from revision 338"), and **Match Compose** in the toolbar moves that one frame forward to the latest. Nothing is written over the page.
 
-**Example 14, matching a changed look.** In Compose, apply the **Yellow bleed** preset to *The Tyger*. In the zine **The Machine Tyger**, select the poem on page 2: the Inspector says it shows an older version. Press **Match Compose**; the note goes and the toolbar reads **Effects: From Compose**.
+**Example 14, matching a changed look.** In Compose, apply the **Yellow bleed** preset to *The Tyger*. In the zine **The Machine Tyger**, select the poem on page 2: the Inspector says it shows an older version. Press **Match Compose**; the note goes and the toolbar reads **Effects: Yellow bleed (Compose)**.
 
 ![The poem frame of The Machine Tyger selected before matching: the Inspector says Showing version from revision 338 and the toolbar reads Effects: Standard.](images/zines-match-compose-before.webp)
 
-![The same frame after Match Compose: the note is gone and the toolbar reads Effects: From Compose.](images/zines-match-compose-after.webp)
+![The same frame after Match Compose: the note is gone and the toolbar reads Effects: Yellow bleed (Compose).](images/zines-match-compose-after.webp)
 
 The effects are separate from the zine's Riso inks, and in a Riso zine their colours print in the inks you chose. The page, the thumbnails and the PDF all match Compose.
 
@@ -163,9 +163,9 @@ The effects are separate from the zine's Riso inks, and in a Riso zine their col
 
 An empty picture frame says **Choose picture…**. Click it, double-click it, or drop an image file on the page. PNG, JPEG, WebP and GIF work; WebP and GIF are stored as PNG. A selected picture's toolbar has **Fill the frame**, **Show the whole picture**, **Crop**, **Replace picture**, **Remove picture** and **Picture filter**.
 
-**Example 15.** Give page 6 the **Full picture** layout and choose an image (here a halftone ring made for the example). It fills the page edge to edge. In a Riso zine the filter menu offers **Original**, **Greyscale**, one entry for each ink (here "fluorescent pink ink" and "blue ink") and **Duotone**:
+**Example 15.** Give page 6 the **Full picture** layout and choose an image (here a halftone ring made for the example). It fills the page edge to edge. In a Riso zine the filter menu offers **Original**, **Greyscale**, one entry for each ink (here "blue ink" and "fluorescent pink ink") and **Duotone**:
 
-![The Picture filter menu on a picture frame of a two-ink zine: Original, Greyscale, fluorescent pink ink, blue ink and Duotone.](images/zines-picture-filter.webp)
+![The Picture filter menu on a picture frame of a two-ink zine: Original, Greyscale, blue ink, fluorescent pink ink and Duotone.](images/zines-picture-filter.webp)
 
 ## Riso mode
 
@@ -173,7 +173,7 @@ Riso mode limits a zine to up to three ink colours and shows how they overprint.
 
 **Example 16: two inks.** Switch Riso on, choose **Blue** and **Fluorescent Pink** (2 of 3 inks), press **Apply inks**. The text turns blue, the superscripts and marks of the Compose effects print in pink, and the pictures follow the paper.
 
-![The Riso tab with Print with Riso on and two inks chosen, Blue and Fluorescent Pink, beside the spread.](images/zines-riso-panel.webp)
+![The Inks tab with Print with Riso on and two inks chosen, Blue and Fluorescent Pink, beside the spread.](images/zines-riso-panel.webp)
 
 ![The riso preview of the spread: blue text with pink underlines and numbers slightly off register on cream paper.](images/zines-riso-preview.webp)
 
@@ -195,7 +195,7 @@ Print preview ([[Mod+Alt+P]]) shows the imposed sheet at full size, with the fol
 
 Export the reader PDF and open it. It has eight pages of about 69 × 94.5 mm, as the studio shows them. The spread of the poem and its Context:
 
-![Pages 2 and 3 of the exported reader PDF: the poem with its margin numbers and the numbered replaced words, in blue and pink.](images/zines-pdf-spread.webp)
+![Pages 2 and 3 of the exported reader PDF: the poem in blue with its margin numbers and the numbered replaced words, the numbers and the marks under the words in orange-red.](images/zines-pdf-spread.webp)
 
 and the other pages (cover, "How it was made", the picture, the colophon and the closing page):
 
@@ -205,8 +205,8 @@ The booklet export is one A4 sheet with the pages upside down where the fold nee
 
 ![The exported booklet sheet: eight pages imposed on A4, the cut line, dashed fold lines and the instruction line below.](images/zines-pdf-booklet.webp)
 
-In riso mode **One file per ink** writes one plate per ink, and with it off **Riso separations** writes one PDF with every plate in it, sheet by sheet, ink by ink. Each plate carries only the marks printed in its own ink. I exported *London, off register* both ways with Blue and Fluorescent Pink, and looked at every plate: the blue plate holds the text, the picture and the circled numbers of the Context; the pink plate holds the solid blocks behind the swapped words, the small margin numbers and the screened words of the Context pages, and none of the text. The two plates of the single PDF are the same two plates as the separate files. Open each plate before you take it to a print studio and check that every ink has its marks and that none is empty.
+In riso mode **One file per ink** writes one plate per ink, and with it off **Riso separations** writes one PDF with every plate in it, sheet by sheet, ink by ink. Each plate carries only the marks printed in its own ink. I exported *London, off register* both ways with Blue and Fluorescent Pink, and looked at every plate: the blue plate holds the text, the picture, the circled numbers of the Context and a light screen under the marked words; the pink plate holds the ink-bleed blocks behind the swapped words, the small margin numbers and the screened words of the Context pages, and none of the text. The two plates of the single PDF are the same two plates as the separate files. Open each plate before you take it to a print studio and check that every ink has its marks and that none is empty.
 
-![The two plates of the exported zine, blue above and fluorescent pink below: the blue plate holds the text and the picture, the pink plate the blocks behind the swapped words, the margin numbers and the screened Context words.](images/zines-pdf-plates.webp)
+![The two plates of the exported zine, blue above and fluorescent pink below: the blue plate holds the text, the picture and a light screen under the marked words, the pink plate the blocks behind the swapped words, the margin numbers and the screened Context words.](images/zines-pdf-plates.webp)
 
 Right-to-left layout is not supported.

@@ -28,11 +28,11 @@ The same panel without the lemma lit shows what is inside it: the role ("the obj
 
 ![The word panel for beast with the language tools open: the line noun, singular, lemma beast, then Other forms, Keep the form and All candidates.](images/compose-language-panel.webp)
 
-### Example 2: a verb whose forms are not in the sources
+### Example 2: a verb whose forms are mostly not in the sources
 
-Right-click the verb at the start of line 1 (*wandered* before any swap), open the language line and click the lemma. The panel says "verb · past tense · lemma wander" and "No form of "wander" in the passages". That is a useful answer: the verb you started with does not occur in the group, so a replacement has to come from another word, and the lighter forms in the list below it (*wander, wanders, wandering*) are made from the word, not found in your books.
+Right-click the verb at the start of line 1 (*wandered* before any swap), open the language line and click the lemma. The panel says "verb · past tense · lemma wander", the role "the main verb of its sentence", and "In the passages wandered ×1, wandering ×1". That is a useful answer: the verb you started with is rare in the group, and the lighter forms in the list below it (*wander, wanders*) are made from the word, not found in your books.
 
-![The word panel for the verb wandered: lemma wander, the role the main verb of its sentence, the note that no form of wander is in the passages, and the form list.](images/compose-language-lemma-verb.webp)
+![The word panel for the verb wandered: lemma wander, the role the main verb of its sentence, the count of its forms in the passages (wandered once, wandering once), and the form list.](images/compose-language-lemma-verb.webp)
 
 ## Other forms
 
@@ -46,13 +46,13 @@ The forms come from an English word-form dictionary, not from guesswork, so irre
 
 ### Example 3: the same word, with Keep the form on and off
 
-The test is the verb at the start of line 1 of *London*, *wandered*, a past-tense verb. Four clicks with **Keep the form** on give *hissed*, *motioned*, *seated* and *signaled*: every one is a past-tense verb, because the slot is.
+The test is the verb at the start of line 1 of *London*, *wandered*, a past-tense verb. Four clicks with **Keep the form** on give *lost*, *began*, *agreed* and *dearered*: every one is put in the past tense, because the slot is. *Dearered* shows that a form made by rule can be wrong.
 
-![Four clicks on wandered with Keep the form on: hissed, motioned, seated, signaled, all past tense.](images/compose-language-keepform-anim.webp)
+![Four clicks on wandered with Keep the form on: lost, began, agreed, dearered, all past tense.](images/compose-language-keepform-anim.webp)
 
-Revert the line, switch it off and click four more times, and the verbs come in whatever form the passages happen to use: *went*, *seemed*, *give*, *lived*. Some are past tense and some are not, so the line reads "I give through each chartered street". So off does not mean "base forms": it means no matching, and what you get depends on how each passage wrote the verb. The two sets of words differ too, not only their endings.
+Revert the line, switch it off and click four more times, and the verbs come in whatever form the passages happen to use: *arched*, *lumbered*, *preserved*, *resounded*. Here all four happen to be past tense, because the passages tell their stories in the past tense; nothing made them so. So off does not mean "base forms": it means no matching, and what you get depends on how each passage wrote the verb. The two sets of words differ too, not only their endings.
 
-![Four clicks on wandered with Keep the form off: went, seemed, give, lived, in mixed tenses.](images/compose-language-keepform-off-anim.webp)
+![Four clicks on wandered with Keep the form off: arched, lumbered, preserved, resounded, each as the passages wrote it.](images/compose-language-keepform-off-anim.webp)
 
 The switch is set in the word's panel, here with the language tools open:
 
@@ -64,9 +64,9 @@ The switch is set in the word's panel, here with the language tools open:
 
 ### Example 4: choosing from the whole list
 
-Right-click the verb *flow* in "Near where the chartered Thames does flow" and open **All candidates…**. The list is headed "Words for "flow"" and counts 435 verbs. Each row shows the word, its dictionary form and its passage rank (*turned* is #2, *saw* #3, *equipped* #7), and words made from a form rather than found in your books say "not in your sources". With a theme being steered toward, each row has a small bar for how well it fits, as here. Type in **Search these words** to narrow 435 words to the few you want.
+Right-click the verb *flow* in "Near where the chartered Thames does flow" and open **All candidates…**. The list is headed "Words for "flow"" and counts 435 verbs. Each row shows the word, its dictionary form and its passage rank (*turned* is #2, *saw* #3, *equipped* #7), and a word made from a form rather than found in your books would say "not in your sources" (none does at the top of this list). With a theme being steered toward, each row has a small bar for how well it fits, as here. Type in **Search these words** to narrow 435 words to the few you want.
 
-![The ranked candidate list for the verb flow: 154 verbs, each with a rank, the rows not in the sources marked, and the Search candidates box.](images/compose-language-candidates.webp)
+![The ranked candidate list for the verb flow: 435 verbs, each with its dictionary form, a bar for its fit with the theme and its passage rank, and the Search these words box.](images/compose-language-candidates.webp)
 
 ## Matching a stretch of grammar
 

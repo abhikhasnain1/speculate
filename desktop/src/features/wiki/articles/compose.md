@@ -100,13 +100,13 @@ The history sheet lists every replacement and edit with its source rank and scor
 
 ### Example 7: reading the change log
 
-Make a few swaps in *London*, cycle one word and undo it, then open **History**. The sheet shows the group the variant is bound to, with its description and its query, and under **Change log** one row per change, newest first ("blood → beast, noun, rank 1, score 0.7260"). The run of clicks that was undone appears twice: once as a struck-through replacement ("cry → elbow", marked "undone") and once as the undo that took it back ("Undo → elbow → cry"). Everything that ever happened to the text is listed, including the times you reverted it, so the count at the top ("108 changes" in the picture) grows with the text's life, not with the poem on the page. That is the whole audit trail: each word has a source rank, and each rank points at a passage. The sheet is as wide as its panel and never scrolls sideways.
+Make a few swaps in *London*, cycle one word and undo it, then open **History**. The sheet shows the group the variant is bound to, with its description and its query, and under **Change log** one row per change, newest first ("blood → beast, noun, rank 1, score 0.7260"). The run of clicks that was undone appears twice: once as a struck-through replacement ("cry → silicon", marked "undone") and once as the undo that took it back ("Undo → silicon → cry"). Everything that ever happened to the text is listed, including the times you reverted it, so the count at the top ("8 changes" in the picture) grows with the text's life, not with the poem on the page. That is the whole audit trail: each word has a source rank, and each rank points at a passage. The sheet is as wide as its panel and never scrolls sideways.
 
 ## Variants and the More menu
 
 A text can have several variants, each with its own group, swaps and [effects](/wiki/compose#effects). Pick one from the variant menu at the left of the toolbar, which lists Original, each variant and **New variant**.
 
-![The variant menu open: Original, Variant 1 with a tick, and New variant.](images/compose-variant-menu.webp)
+![The variant menu open: Original, Variant 1, Variant 2, Variant 3 with a tick, and New variant.](images/compose-variant-menu.webp)
  **More Compose actions** holds **Save as variant**, **Rename variant…**, **Add to zine…**, **Export as text** and **Revert whole text**.
 
 ![The More Compose actions menu open: Save as variant, Rename variant, Add to zine, Export as text and Revert whole text.](images/compose-more-menu.webp)
@@ -127,7 +127,7 @@ Press [[F11]] in *London*: the sidebar, toolbar and passages go, the poem stays 
 
 ### Example 9: where did this word come from, without leaving focus
 
-In focus mode right-click a swapped word, here *touch* in the first line. The word panel opens beside it, with the candidates ("12 of 67 nouns"), the line "Leaning toward Machines and apparatus" with **Turn off**, "Was street · The Lost World · #2", and the source card inside the panel: the passage with *touch* marked, then the text before it and after it. The Passages pane is not shown in focus mode, so the card comes to you. Escape closes the panel, and Escape again leaves focus.
+In focus mode right-click a swapped word, here *touch* in the first line. The word panel opens beside it, with the candidates ("12 of 496 nouns"), the line "Leaning toward Machines and apparatus" with **Turn off**, "Was street · The Lost World · #2", and the source card inside the panel: the passage with *touch* marked, then the text before it and after it. The Passages pane is not shown in focus mode, so the card comes to you. Escape closes the panel, and Escape again leaves focus.
 
 ![Focus mode with the word panel open on touch: it was street, from The Lost World, rank 2, and the passage it came from is shown inside the panel.](images/compose-focus-word-panel.webp)
 

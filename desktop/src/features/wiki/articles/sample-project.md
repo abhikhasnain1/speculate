@@ -5,7 +5,7 @@ order: 2
 summary: A ready-made project to explore before you import anything, and what is inside it.
 ---
 
-**What's in a Sci-Fi Poem** is a sample project that comes with Speculate. It exists so you can see a finished map, some reworked poems and a zine before you bring in books of your own.
+**What's in a Sci-Fi Poem** is a sample project that comes with Speculate. It exists so you can see a finished map, some reworked poems and zines before you bring in books of your own.
 
 The question it asks is the one Speculate was built around: what happens to a poem when you rework it with words from science fiction?
 
@@ -16,7 +16,7 @@ The question it asks is the one Speculate was built around: what happens to a po
 - Two [databases](/wiki/databases): **Science fiction, 1666 to 1935** (17,944 passages) and **Poems, 1609 to 1923** (133 passages), each with its map and regions already worked out.
 - Four saved [groups](/wiki/groups): "First contact: a stranger from another world", "Stars and the night sky", "The last person alive" and "Utopias: a society with no want", each of 40 passages.
 - A saved theme, **Machines and apparatus**, for [Theme words](/wiki/theme-words-and-labels). Its word list comes prepared, so it opens at once.
-- Three reworked poems in [Compose](/wiki/compose), and a zine, **The Machine Tyger**, laid out from one of them.
+- Reworked poems in [Compose](/wiki/compose), and ten zines, among them **The Machine Tyger**, laid out from one of the poems.
 
 ## Opening it
 
@@ -24,7 +24,7 @@ On the Welcome screen, choose **Open the sample** on the **What's in a Sci-Fi Po
 
 ![Open the sample: the progress dialog while the project is imported, then the map opening in Observe.](images/sample-project-open-anim.webp)
 
-Speculate imports the sample the same way it imports any [project file](/wiki/project-files). A dialog and **Jobs** show the progress, which takes about half a minute. When it is done the project becomes your active project, a notice says "Added 57 sources, 36 texts, 2 databases, 4 groups, 1 zine, 2 collections", and the map opens in Observe.
+Speculate imports the sample the same way it imports any [project file](/wiki/project-files). A dialog and **Jobs** show the progress, which takes a few seconds. When it is done the project becomes your active project, a notice says "Added 57 sources, 36 texts, 2 databases, 4 groups, 10 zines, 2 collections", and the map opens in Observe.
 
 ![Observe on the sample, showing the 17,944 passages of the books database as one grey map, with the four saved groups listed on the right.](images/sample-project-opened.webp)
 
@@ -50,13 +50,13 @@ In **Observe**, open the **Theme words** tab on the right and choose the saved t
 
 ### 3. What did the Tyger become?
 
-In **Compose**, the recent compositions list three reworked poems: Poe's *A Dream Within a Dream* (**After the end of the world**, from the group *The last person alive*), Wordsworth's *I Wandered Lonely As a Cloud* (**Lonely as a star**, from *Stars and the night sky*) and Blake's *The Tyger* (**Machine Tyger**, from *First contact*). Open **Machine Tyger**. Its swapped words are underlined: Blake's "forests" are now "cities", and "symmetry" has become "mechanism". The last verse closes on "silicon". Right-click an underlined word to see where it came from. See [Compose](/wiki/compose) and [Steering swaps by theme](/wiki/compose-steering).
+Among the sample's reworked poems are Poe's *A Dream Within a Dream* (**After the end of the world**, from the group *The last person alive*), Wordsworth's *I Wandered Lonely As a Cloud* (**Lonely as a star**, from *Stars and the night sky*) and Blake's *The Tyger* (**Machine Tyger**, from *First contact*). In **Texts**, search for "Tyger", open the row of *The Tyger* and choose **Open Machine Tyger**. Its swapped words are underlined: Blake's "forests" are now "cities", and "symmetry" has become "mechanism". The last verse closes on "silicon". Right-click an underlined word to see where it came from. See [Compose](/wiki/compose) and [Steering swaps by theme](/wiki/compose-steering).
 
 ![Compose with Machine Tyger open: the reworked Tyger on the page, swapped words underlined, and the passages they came from on the right.](images/sample-project-compose.webp)
 
 ### 4. What does it look like on paper?
 
-Open **Zines**. **The Machine Tyger** is an 8-page mini zine, 69 × 94.5 mm, printing on A4, still marked Draft. Its cover reads "William Blake, reworked with words from science fiction, leaning toward machines." Choose **Open** to see the poem on a page and the words it came from on the facing page. See [Zines](/wiki/zines).
+Open **Zines**. Of its ten zines, **The Machine Tyger** is an 8-page mini zine, 69 × 94.5 mm, printing on A4, still marked Draft. Its cover reads "William Blake, reworked with words from science fiction, leaning toward machines." Choose **Open** to see the poem on a page and the words it came from on the facing page. See [Zines](/wiki/zines).
 
 ![Zines: The Machine Tyger selected, with its cover, size and the Open and Export buttons.](images/sample-project-zine.webp)
 

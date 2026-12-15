@@ -15,7 +15,7 @@ The first time you open Speculate you see the **Welcome** screen: a title, one l
 
 ![The Welcome screen on first run, with the sample project card on the left and Start with your own texts on the right.](images/getting-started-welcome.webp)
 
-- **What's in a Sci-Fi Poem** is a ready-made project: 21 public-domain science fiction books, 36 poems, a map, some reworked poems and a zine. Choose **Open the sample** and look around before you import anything of your own. See [The sample project](/wiki/sample-project).
+- **What's in a Sci-Fi Poem** is a ready-made project: 21 public-domain science fiction books, 36 poems, a map, some reworked poems and ten zines. Choose **Open the sample** and look around before you import anything of your own. See [The sample project](/wiki/sample-project).
 - **Start with your own texts** lists the formats Speculate reads (EPUB, PDF, DOCX, TXT and MD) and has an **Import** button. See [Sources and importing](/wiki/sources).
 
 A quiet **How it works** link under the cards opens this Wiki, and **Skip the intro** takes you straight to the app.
@@ -78,17 +78,17 @@ The files you import are not copied there. Speculate remembers where they are an
 
 ### Settings
 
-**Settings** has seven pages down its left side. **Appearance** holds the theme, the interface size (90% to 150%), whether the sidebar is expanded or collapsed, and **Reduce motion**. **Sound** mutes or unmutes and sets the ambience and interaction volumes. **Models** tests the connection to Ollama. **Data** is for the data folder, [backups](/wiki/backup-and-restore) and logs. **Tags** opens the tag manager ([Tags and Trash](/wiki/tags-and-trash)). **Shortcuts** lists every key. **About** shows the version and has **Open logs**, **Copy diagnostics** and **Show the welcome intro again**.
+**Settings** has seven pages down its left side. **Appearance** holds the theme, the interface size (90% to 150%), whether the sidebar is expanded or collapsed, and **Reduce motion**. **Sound** mutes or unmutes and sets the ambience and interaction volumes. **Models** tests the connection to Ollama. **Data** is for the data folder, [backups](/wiki/backup-and-restore) and logs. **Tags** opens the tag manager ([Tags and Trash](/wiki/tags-and-trash)). **Shortcuts** lists every key. **About** shows the version and has **Licences**, **Open logs**, **Copy diagnostics**, **Open the Wiki** and **Show the welcome intro again**.
 
 ![Settings, Appearance: theme, interface size, sidebar and Reduce motion.](images/getting-started-settings-appearance.webp)
 
-![Settings, About: version, engine, Open logs, Copy diagnostics and the welcome intro button.](images/getting-started-settings-about.webp)
+![Settings, About: version, engine, Licences, Open logs, Copy diagnostics, Open the Wiki and the welcome intro button.](images/getting-started-settings-about.webp)
 
 ### The theme button
 
-Click the theme icon in the top bar three times and you go through **Light**, **Dark** and back to **System**, which follows Windows. Nothing else changes, so it is a quick way to check a zine page or a map in both.
+A new install starts in **Dark**. Click the theme icon in the top bar three times and you go through **System** (which follows Windows), **Light** and back to **Dark**. Nothing else changes, so it is a quick way to check a zine page or a map in both.
 
-![The top-bar theme button cycling the app from System to Light to Night and back.](images/getting-started-theme-anim.webp)
+![The top-bar theme button cycling the app from Dark to System (light on this computer, following Windows) to Light and back to Dark.](images/getting-started-theme-anim.webp)
 
 ### Jobs
 

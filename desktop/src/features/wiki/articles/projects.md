@@ -31,15 +31,15 @@ The question: how do I keep a few poems from the sample together, away from the 
 ![Texts with the empty active project Machine poems: the chip says it is empty and the whole library still shows.](images/projects-texts-empty-active.webp)
 
 3. Tick four poems: *A Birthday*, *Ballade of an Omnibus*, *London* and *The Tyger*. The list scrolls as you go, and the inspector says "4 texts selected".
-4. Choose **Add all to project**. A small menu lists every project with a count of what it holds: What's in a Sci-Fi Poem 102, Machine poems 0. Pick **Machine poems**.
+4. Choose **Add all to project**. A small menu lists every project with a count of what it holds: What's in a Sci-Fi Poem 120, Machine poems 0. Pick **Machine poems**.
 
-![Add all to project: the menu lists What's in a Sci-Fi Poem with 102 items and Machine poems with 0, with four texts selected.](images/projects-add-all-menu.webp)
+![Add all to project: the menu lists What's in a Sci-Fi Poem with 120 items and Machine poems with 0, with four texts selected.](images/projects-add-all-menu.webp)
 
 The Texts list now holds just those four.
 
 ![Texts filtered to the project: the chip says In project, Machine poems, and four poems are listed.](images/projects-texts-filtered.webp)
 
-On the Projects screen the new card shows "4 texts", next to the sample's "57 sources · 36 texts · 4 groups · 1 zine".
+On the Projects screen the new card shows "4 texts", next to the sample's "57 sources · 45 texts · 4 groups · 10 zines".
 
 ![The Projects screen with two projects: Machine poems (4 texts, active) and What's in a Sci-Fi Poem.](images/projects-two-projects.webp)
 
@@ -53,7 +53,7 @@ Switch to **Sources** while Machine poems is active. There are no sources in the
 
 Choose the project's name on the Projects screen and the inspector lists what it gathers, with a cross to detach each item, and **Set as active project**, **Show whole library** and **Export…** buttons.
 
-![The sample project selected on Projects: its description, counts, Show whole library and Export buttons, and the list of its sources.](images/projects-sample-selected.webp)
+![The sample project selected on Projects: its description, counts, Set as active project and Export buttons, and the list of its sources.](images/projects-sample-selected.webp)
 
 ## Putting things in a project
 

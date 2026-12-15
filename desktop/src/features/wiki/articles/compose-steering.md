@@ -32,9 +32,9 @@ Steering has to score the candidates against the theme, so the first leaned clic
 
 ### Example 1: the first click on a steered text
 
-*London*, the group **First contact**, the theme **Machines and apparatus** and **Lean swaps toward this theme** on. Click **street**. For about two seconds the word stays as it was, struck faintly, and the chip is on screen; then **street** becomes **touch** (rank 2 in the group) and the chip goes. Without the chip the pause would look like a click that did nothing.
+*London*, the group **First contact**, the theme **Machines and apparatus** and **Lean swaps toward this theme** on. Click **street**. For a few seconds (about five in the recording) the word stays as it was, dimmed, and the chip is on screen; then **street** becomes **mechanism** (from *A Martian Odyssey*, rank 5 in the group) and the chip goes. Without the chip the pause would look like a click that did nothing.
 
-![A first click on street with steering on: the chip says Finding words that lean toward Machines and apparatus, and then street becomes touch.](images/compose-steering-busy-anim.webp)
+![A first click on street with steering on: the chip says Finding words that lean toward Machines and apparatus, and then street becomes mechanism.](images/compose-steering-busy-anim.webp)
 
 Page references no longer come up. The group's books are full of "p. 20" and chapter numbers, and an earlier version offered **p.** as a noun. This time I clicked through the nouns of the poem about forty times with leaning on and got only words: *touch*, *idea*, *elbow*, *canal*, *spot*, *beast* and *silicon*, and for the proper noun *Thames*, *wig*, *Professor*, *Jupiter* and *Egyptians*. No page reference, no roman numeral.
 
@@ -61,13 +61,13 @@ What it shows: leaning is a nudge, not a guarantee. The first-contact group has 
 
 ### Example 3: a poem that did move
 
-*The Tyger* in the sample was reworked toward the same theme, with leaning off for the meter reading. Choose **Machines and apparatus** and wait for the count to finish: the poem "Moved toward" the theme, more than random swapping would explain, **3.1 noise units against 80 random sets of the same 9 swaps**. **Swaps that did the most** names the two behind it: **symmetry → mechanism** (3.7 units) and **forests → cities** (2.2 units).
+*The Tyger* in the sample was reworked toward the same theme, with leaning off for the meter reading. Choose **Machines and apparatus** and wait for the count to finish: the poem "Moved toward" the theme, more than random swapping would explain, **3.5 noise units against 80 random sets of the same 9 swaps**. **Swaps that did the most** names the two behind it: **symmetry → mechanism** (4.2 units) and **forests → cities** (2.5 units).
 
-![The drift meter for The Tyger: moved toward Machines and apparatus, 3.1 noise units against 80 random sets, symmetry to mechanism at the top.](images/compose-steering-drift-tyger.webp)
+![The drift meter for The Tyger: moved toward Machines and apparatus, 3.5 noise units against 80 random sets, symmetry to mechanism at the top.](images/compose-steering-drift-tyger.webp)
 
 ### Example 4: asking a different question of the same poem
 
-Choose **Type phrases…** and write eight lines about something else entirely, here a pastoral theme: "a quiet village at harvest time", "cattle grazing in a green meadow" and so on. Press **Use these** and the meter measures the same nine swaps against the new theme. This time: **No clear movement yet** (within 2.0 noise units), and the only swap that stands out on its own is **forests → cities**, at 4.1 units, a swap that moved the poem *toward* the village in a way chance seldom does.
+Choose **Type phrases…** and write eight lines about something else entirely, here a pastoral theme: "a quiet village at harvest time", "cattle grazing in a green meadow" and so on. Press **Use these** and the meter measures the same nine swaps against the new theme. This time: **No clear movement yet** (within 2.0 noise units), and the only swap that stands out on its own is **forests → cities**, at 2.9 units, a swap that moved the poem *toward* the village in a way chance seldom does.
 
 ![The Type phrases panel with eight pastoral lines and the drift meter reading No clear movement yet for The Tyger.](images/compose-steering-typed.webp)
 

@@ -52,9 +52,9 @@ Each word shows how often it is used and in how many passages, where it ranks am
 
 The saved theme is the 200 top passages for "machines, engines and electrical apparatus" plus ten phrases, set against plain writing, and it is steady: its two halves agree on about 38 of the top 50 words. **Sounds like** starts with mechanics, electrical, electrician, electrically, wiring, electrified, mechanic, edison (a name), electricity, mechanicians, knob, electric, motor and machinery. They are the library's words for equipment of every kind, from the sample's electricians to its "mechanicians".
 
-**Used where** is a different list, because it follows the passages, not the meaning of the words: knob, galvanic, electricity, electrical, reversing, propelling, conductor, battery, lever, disintegrators (the weapon of _Edison's Conquest of Mars_), machine, balloon, laboratory. These are the words that sit in the on-theme passages, whether or not they "sound" like machinery. **Stands out** is shorter and plainer: edison, electrical, car, disintegrators, ship, machine, engine, asteroid, martians.
+**Used where** is a different list, because it follows the passages, not the meaning of the words: knob, galvanic, electricity, electrical, reversing, propelling, conductor, machine, battery, vibratory, lever, disintegrators (the weapon of _Edison's Conquest of Mars_), balloon. These are the words that sit in the on-theme passages, whether or not they "sound" like machinery. **Stands out** is shorter and plainer: edison, electrical, car, disintegrators, ship, machine, engine, asteroid, martians.
 
-![Used where for Machines and apparatus: knob, galvanic, electricity, electrical, reversing, propelling, conductor, battery and more, each with its uses and its steady mark.](images/theme-words-and-labels-machines-used-where.webp)
+![Used where for Machines and apparatus: knob, galvanic, electricity, electrical, reversing, propelling, conductor and more, each with its uses and its steady mark.](images/theme-words-and-labels-machines-used-where.webp)
 
 ![Stands out for Machines and apparatus: edison, electrical, car, disintegrators, ship, machine and engine, with how many times each is used in the top passages.](images/theme-words-and-labels-machines-stands-out.webp)
 
@@ -94,9 +94,9 @@ The first top passage is Edison at the controls ("wheels, handles, bolts, bars a
 
 ### Utopia in Herland: asking one book
 
-To ask what makes _Herland_ read as utopia, define a new theme from the top passages of `a utopia: a perfect, peaceful, well-ordered society`, name it Utopia and press **Find words**. It is steady (about 39 of 50). For the whole library, **Sounds like** gives words of benefit (benefited, thank, helped, beneficial, bettered), **Used where** gives foresight, physiology, anarchy, democracy, radical, socialism and **Stands out** gives improvement, poverty, superiority, education, government, nation, wisest.
+To ask what makes _Herland_ read as utopia, define a new theme from the top passages of `a utopia: a perfect, peaceful, well-ordered society`, name it Utopia and press **Find words**. It is steady (about 39 of 50). For the whole library, **Sounds like** gives words of benefit (benefited, thank, helped, beneficial, bettered), **Used where** gives foresight, physiology, anarchy, democracy, radical, socialism and **Stands out** gives improvement, poverty, superiority, education, democracy, wisest, government.
 
-Now open **Words from** and choose **Most Utopia words in Herland**. The list becomes **In this book**: the words _Herland_ uses that both sound like the theme and sit in its on-theme passages. They are improvement, improved, better, inventor, foresight, impressed, understood, council, physiology, knowledge, sanitation and faculties. In _Herland_, utopia is not a place but a habit of improvement: better, improved, foresight, a council, sanitation.
+Now open **Words from** and choose **Most Utopia words in Herland**. The list becomes **In this book**: the words _Herland_ uses that both sound like the theme and sit in its on-theme passages. They are improvement, improved, better, inventor, foresight, impressed, understood, council, physiology, knowledge, helped and fault. In _Herland_, utopia is not a place but a habit of improvement: better, improved, foresight, a council, knowledge.
 
 ![The scope set to Most Utopia words in Herland: the In this book list begins improvement, improved, better, inventor, foresight, impressed, understood, council and physiology.](images/theme-words-and-labels-herland-utopia.webp)
 
@@ -152,7 +152,7 @@ In the **Labels** section, **New label** then **From a book tag or field…** op
 
 ![The New label from a book tag dialog: a name, the Source field and the Value, with the switch to use the other books as counter-examples.](images/theme-words-and-labels-label-from-field.webp)
 
-Choose subgenre "Feminist utopia" and name it "Feminist utopia books". The label's note says "learned from 3 books tagged 'Feminist utopia'", and warns that a tag describes the book, not every passage, so most passages of those books score low. It still finds the topic: colour the map by it and the "women · social · people" region lights up, and the top passages include lines of _Herland_ ("a third of your women … wage earners") and of _Moving the Mountain_ ("do you mean that women run everything"), a book the label was not told about. The label found a theme, not a list of books. The panel suggests adding some "not these" passages to sharpen it.
+Choose subgenre "Feminist utopia" and name it "Feminist utopia books". The label's note says "learned from 3 books tagged 'Feminist utopia'", and warns that a tag describes the book, not every passage, so most passages of those books score low. It still finds the topic: colour the map by it and the "women · social · people" region lights up, and the top passages include lines of _Herland_ ("a third of your women … wage earners") and of _Moving the Mountain_ ("do you mean that women run everything"), and also of _Mizora_ ("do the people never think of educating their criminals"), whose tag is "Feminist utopia / hollow Earth", a value the label was not told about. The label found a theme, not a list of books. The panel suggests adding some "not these" passages to sharpen it.
 
 ![The Overview coloured by the label Feminist utopia books: the passages that rank highest gather in the women, social and people region, with the top passages listed in the panel.](images/theme-words-and-labels-label-field-map.webp)
 

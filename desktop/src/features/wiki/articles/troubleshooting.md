@@ -11,7 +11,7 @@ A banner across the top means the part of Speculate that holds your library has 
 
 To see what it looks like I stopped the engine process by hand while Speculate was open. Within a few seconds the banner appeared over every screen: "The engine is not running. The local engine stopped. Restart the engine to recover your last draft." with **Restart engine** at the right. I chose **Restart engine**, waited a few seconds, and the banner went away and the library worked again.
 
-![The engine banner: a yellow bar across the top reading The engine is not running, with a Restart engine button, over the Databases screen.](images/troubleshooting-engine-banner.webp)
+![The engine banner: an amber bar across the top reading The engine is not running, with a Restart engine button, over the Databases screen.](images/troubleshooting-engine-banner.webp)
 
 The sentence and the button agree: the banner says to restart the engine, and the button restarts only the engine, which is all it takes.
 

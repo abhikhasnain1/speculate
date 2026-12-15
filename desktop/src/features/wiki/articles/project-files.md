@@ -25,16 +25,16 @@ Open a project on the **Projects** screen and choose **Export…** in its inspec
 
 ![The Export project dialog for the sample: a summary of what goes in and two switches, Include the book files and Include prepared theme words, both on.](images/project-files-export-dialog.webp)
 
-The dialog lists **What goes in**, for the sample "57 sources · 2 collections · 2 databases (18,077 passages) · 4 paragraph groups · 36 texts · 1 zine". A one-line reminder asks you to share only books and texts you have the right to share. There are two choices, and the dialog says what each adds:
+The dialog lists **What goes in**, for the sample "57 sources · 2 collections · 2 databases (18,077 passages) · 4 paragraph groups · 36 texts · 10 zines · 18 images". A one-line reminder asks you to share only books and texts you have the right to share. There are two choices, and the dialog says what each adds:
 
 - **Include the book files.** On, the original book files go in (the sample's come to about 19.4 MB), so the sources open on the other computer. Off, the file is smaller, and sources show as missing on the other computer until you relink them. Passage text still travels inside the databases, so what you embedded can be read in the file.
 - **Include prepared theme words.** It appears when a database in the project has a saved theme and its word list is prepared. It is on by default, and the dialog says about how much it adds (the sample's list is about 42 MB). With it on, a saved theme opens at once on the other computer. With it off, the other computer prepares the word list the first time a saved theme is opened, which takes minutes. When no database qualifies, the switch is off and says why.
 
 Choose **Export…**, pick where to save it, and the work runs as a job. A notice says "Exporting 'What's in a Sci-Fi Poem'. It runs in the background. Progress is in Jobs." and, a few seconds later, gives the path of the new file with **Show in folder**. The suggested file name is the project's name in lower case with hyphens, and apostrophes dropped: "What's in a Sci-Fi Poem" becomes `whats-in-a-sci-fi-poem.speculate`.
 
-In the **Jobs** panel the export is a row with a progress bar that ends "Done" and "complete · 101 of 101": the count of files written never goes above the total.
+In the **Jobs** panel the export is a row with a progress bar that ends "Done" and "complete · 126 of 126": the count of files written never goes above the total.
 
-![The Jobs panel after an export: Exporting What's in a Sci-Fi Poem, Done, complete 101 of 101.](images/project-files-jobs.webp)
+![The Jobs panel after an export: Exporting What's in a Sci-Fi Poem, Done, complete 126 of 126.](images/project-files-jobs.webp)
 
 ### Example 1: how much do the choices save?
 
@@ -42,10 +42,10 @@ I exported the sample twice, once with both switches on and once with both off.
 
 | Export | Size |
 | --- | --- |
-| Book files and theme words | 111 MB |
-| Neither | 55 MB |
+| Book files and theme words | 119 MB |
+| Neither | 64 MB |
 
-The lean file is half the size. It is still a whole project, since the 18,077 embedded passages, the maps, groups, texts and the zine are in it. What it lacks is the 57 original files and the prepared word list.
+The lean file is a little over half the size. It is still a whole project, since the 18,077 embedded passages, the maps, groups, texts and the zines are in it. What it lacks is the 57 original files and the prepared word list.
 
 ![The Export project dialog with both switches off: each explains what the smaller file will lack.](images/project-files-export-lean.webp)
 
@@ -63,9 +63,9 @@ On the **Projects** screen choose **Import project…** (or use the command pale
 
 ### Example 2: bringing the lean file into a fresh library
 
-I opened a clean copy of Speculate with nothing in it and imported the lean file from Example 1. The preview said: Sources 57 new, "57 book files not in the archive, so they will show as missing", Collections 2 new, Databases 2 new, Paragraph groups 4 new, Texts 36 new, Zine 1 new, and "Nothing in your library is replaced. A book you already have is reused."
+I opened a clean copy of Speculate with nothing in it and imported the lean file from Example 1. The preview said: Sources 57 new, "57 book files not in the archive, so they will show as missing", Collections 2 new, Databases 2 new, Paragraph groups 4 new, Texts 36 new, Zines 10 new, and "Nothing in your library is replaced. A book you already have is reused."
 
-![The import preview for the lean file: Saved by Speculate 1.0.0, 55.0 MB, and a table of what will be new, with 57 book files not in the archive.](images/project-files-import-preview.webp)
+![The import preview for the lean file: Saved by Speculate 1.1.0, 63.8 MB, and a table of what will be new, with 57 book files not in the archive.](images/project-files-import-preview.webp)
 
 A few seconds later the project was in the library. On **Sources** every row read **Missing file** and the **Needs attention** filter showed 57, exactly as the preview promised. The embedded passages were still there, because the databases carry their own passage text.
 

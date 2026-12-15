@@ -43,7 +43,7 @@ The original of a text is never modified. Your changes live in **variants**. A v
 
 ### Example 3: the variants of a sample poem
 
-Select Poe's *A Dream Within a Dream* in the sample. The list says "1 variant", and its details list **Variants (2)** because I had pressed **New variant**:
+Select Poe's *A Dream Within a Dream* in the sample. The list says "2 variants" and its details list **Variants (2)**, because I had pressed **New variant**:
 
 - **Original**, read-only.
 - **After the end of the world**, "Group: The last person alive · 4 changes", the sample's reworking.

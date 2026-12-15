@@ -81,13 +81,13 @@ The sheet shows how many rows matched and lists the rows that matched nothing be
 
 ### Example 4: a catalog for the sample
 
-My catalog for these books is a CSV with 89 rows. I pointed the sheet at it. It said "23 rows of 89 matched 23 source texts", every book of mine that the catalog knew, and listed what would be written: year, decade, gender, author_life, country, region, original_language, genre, subgenre, form, words, source, licence and notes. The other 66 rows were for books I had not imported ("Row 6: The Tree of Life · C. L. Moore" and so on), and the sheet said "Import the missing files first, then run this again."
+My catalog for these books is a CSV with 43 rows. I pointed the sheet at it. It said "24 rows of 43 matched 24 source texts", every book of mine that the catalog knew, and listed what would be written: year, decade, gender, country, region, original_language, genre, subgenre, form, source and licence. The other 19 rows were for books I had not imported ("Row 26: The Tree of Life · C. L. Moore" and so on), and the sheet said "Import the missing files first, then run this again."
 
-![The Import details from CSV sheet: 23 rows of 89 matched 23 source texts, two ticked options, and a preview of Frankenstein and The Last Man with their year, decade, gender and country.](images/sources-csv-sheet.webp)
+![The Import details from CSV sheet: 24 rows of 43 matched 24 source texts, two ticked options, and a preview of A Martian Odyssey, A Princess of Mars and other books with their year, decade, gender and country.](images/sources-csv-sheet.webp)
 
-After **Write details**, the details of *Twenty Thousand Leagues under the Sea* read year 1870, decade 1870s, gender male, country France, region Europe, original language French, subgenre Scientific romance and form novel, then its licence and the web address of its source. Under **Metadata** each field is a row: the name on the left, an editable box on the right and a cross to remove it, with an empty **Field** and **Value** pair and **Add** at the bottom for a new one. The boxes are narrow, so a long value such as the licence or the web address is cut off in the box; click in it to see the rest.
+After **Write details**, the details of *Twenty Thousand Leagues under the Sea* read year 1870, decade 1870s, gender male, country France, region Europe, original language French, subgenre Scientific romance and form novel, then its licence, the web address of its source and genre Science fiction. Under **Metadata** each field is a row: the name on the left, an editable box on the right and a cross to remove it, with an empty **Field** and **Value** pair and **Add** at the bottom for a new one. The boxes are narrow, so a long value such as the licence or the web address is cut off in the box; click in it to see the rest.
 
-![A source's details after the CSV import: the Metadata rows year, decade, gender, country, region, original_language, subgenre, form, licence and source, each with its value and a remove cross.](images/sources-detail-metadata.webp)
+![A source's details after the CSV import: the Metadata rows year, decade, gender, country, region, original_language, subgenre, form, licence, source and genre, each with its value and a remove cross.](images/sources-detail-metadata.webp)
 
 ### If a file moves
 
