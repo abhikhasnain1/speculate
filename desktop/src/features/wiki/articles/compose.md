@@ -180,7 +180,7 @@ A riso print puts each ink down in a separate pass, and the passes never land ex
 
 Drag **Misregistration X** and the offset follows live:
 
-![Misregistration X moving from 0 through 12 and back: the pink fill slides away from each swapped word and returns.](images/compose-effects-misregistration-anim.webp)
+![Misregistration X moving from 0 through 12 and back: the pink fill stretches out to the right of each swapped word, which stays covered, and shrinks back.](images/compose-effects-misregistration-anim.webp)
 
 **Keep text tidy** (under **Layout behaviour**) is on by default: the text around a highlight reflows and lines grow so nothing overlaps, and a riso misregistration gets the room it needs instead of being held back. With a 12 px offset in both directions, the page below grows its line spacing; turn the switch off to let the effect overlap its neighbours on purpose.
 
