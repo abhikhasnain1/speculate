@@ -1,6 +1,6 @@
-Speculate 1.0.1 for Windows
+Speculate 1.1.0 for Windows
 
-Install with Speculate-Setup-1.0.1.exe, or extract the whole zip (keep the engine and licenses folders beside
+Install with Speculate-Setup-1.1.0.exe, or extract the whole zip (keep the engine and licenses folders beside
 Speculate.exe) and open Speculate.exe. No Python, Node or PowerShell is needed. The first time, Windows may say
 "Windows protected your PC" because the app is not signed: choose More info, then Run anyway.
 

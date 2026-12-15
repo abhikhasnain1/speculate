@@ -1,3 +1,46 @@
+# Speculate 1.1.0
+
+A new look and a round of fixes. It also contains every fix listed under 1.0.1 below, which was never released on its
+own. Projects, libraries and `.speculate` files from 1.0.0 open unchanged.
+
+**A new look**
+- **Signal:** near-black and warm white with violet and acid green, square corners, no paper grain. Screen titles and the
+  wordmark are set in Archivo Black, labels in mono capitals. Dark is the theme on a new install; Light and System are
+  still in the top bar.
+- The wordmark glitches once on start and on hover. A hidden sidebar leaves a thin strip with its **Show sidebar**
+  button, so it no longer lies over a screen title.
+- **Every Wiki picture and every README picture was retaken** in the new look, and their captions follow what the app
+  shows now.
+
+**Compose**
+- **Save as variant makes a whole copy:** the marks, the source of every swapped word, the history and the themes. A copy
+  placed in a zine shows what Compose showed, and **Revert** on a copy goes back to the original poem.
+- **Effects chosen just before leaving Compose** (or just before Save as variant or Add to zine) are stored.
+- **Swaps draw on every word of a group's passages**, the most distinctive first within each passage, and **All
+  candidates** reaches every word, not only the first 500.
+- **Keep the form** makes a form by rule only for a word the dictionary does not know at all, so a comparative such as
+  *dearer* is no longer turned into *dearered*. A lemma cut in the wrong place (*unrecommende*) is corrected.
+- **A misregistered highlight stays under its word.** Misregistration stretches the block, rounded block or ink bleed
+  toward its offset instead of sliding it, so on a dark page no letter is left on the bare paper.
+- **The toolbar stays on one row:** it drops its labels for icons before a long group name or the Effects panel would
+  make it wrap. In the Effects panel a number that does not fit moves under its label instead of splitting a word.
+
+**Observe**
+- **Distinctive words for search results**, not only for saved groups and regions.
+- **Region names on the 3D map sit on a plate** in the page colour, so they read over the densest part of the cloud.
+- **Compare cards show the whole query**, on up to two lines.
+
+**Zines**
+- **A Riso zine prints in its own inks.** Colours set in Compose (an orange ink bleed, say) are mapped to the nearest of
+  the zine's inks in the studio, the reader PDF and the Export preview. In the separations, a plate that does not carry
+  an effect's ink no longer gets its grain or shadow, which printed as a light screen under the swapped words.
+- **Picking a composition** for a frame pins its newest version.
+
+**Reliability**
+- **Restoring a backup, publishing a zine and swapping the library folder** wait and try again for a few seconds when
+  Windows briefly holds a new folder (the search indexer or an antivirus scan), instead of failing with *Access is
+  denied*.
+
 # Speculate 1.0.1
 
 A bug-fix release. Projects, libraries and `.speculate` files from 1.0.0 open unchanged.
