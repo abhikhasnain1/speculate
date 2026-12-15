@@ -24,9 +24,9 @@ from .text_ops import replay, tokenize
 from .util import err, loads, reject_unknown, sha256_text
 
 try:  # the library is optional at import time so a missing wheel degrades to "no other forms", never a crash
-    from lemminflect import getAllInflections, getAllInflectionsOOV
+    from lemminflect import getAllInflections, getAllInflectionsOOV, getAllLemmas, getAllLemmasOOV
 except Exception:  # pragma: no cover - exercised only in a broken install
-    getAllInflections = getAllInflectionsOOV = None
+    getAllInflections = getAllInflectionsOOV = getAllLemmas = getAllLemmasOOV = None
 
 INFLECTABLE = {"NOUN", "VERB", "AUX", "ADJ", "ADV"}
 LEXICAL = INFLECTABLE | {"PROPN"}
@@ -122,6 +122,11 @@ def inflections(lemma: str, pos: str) -> list[dict]:
     try:
         table = getAllInflections(lemma, upos=pos) or {}
         if not table:
+            # Suffix rules are only for words the dictionary does not know at all. A word it knows as something else
+            # ("dearer", the comparative of dear, tagged as a verb) is not a lemma of this kind: rules would make
+            # "dearered".
+            if getAllLemmas(lemma):
+                return []
             source = "rules"
             table = getAllInflectionsOOV(lemma, pos) or {}
     except Exception:
@@ -152,6 +157,22 @@ def inflections(lemma: str, pos: str) -> list[dict]:
                 labels.append(label)
         entry["label"] = " / ".join(labels)
     return out
+
+
+def checked_lemma(word: str, lemma: str, pos: str) -> str:
+    """The parser's lemma, unless the dictionary does not know it and its own rules give another.
+
+    The parser strips suffixes by rule too, and can cut a word the dictionary does not know in the wrong place
+    ("unrecommended" -> "unrecommende"); LemmInflect's rules give "unrecommend".
+    """
+    lemma = lemma.casefold()
+    if pos not in INFLECTABLE or getAllLemmas is None or getAllLemmas(lemma) or getAllLemmas(word):
+        return lemma
+    try:
+        other = (getAllLemmasOOV(word, pos) or {}).get(pos) or ()
+    except Exception:
+        return lemma
+    return other[0].casefold() if other and other[0].casefold() != lemma else lemma
 
 
 def tags_of(form: str, lemma: str, pos: str) -> set[str]:
@@ -255,7 +276,7 @@ class LanguageTools:
             return {"pos": "X", "tag": "", "lemma": "", "morph": {}, "dep": None, "head": None, "head_pos": None, "root": False}
         root = span.root
         morph = root.morph.to_dict() if hasattr(root.morph, "to_dict") else {}
-        return {"pos": str(root.pos_), "tag": str(root.tag_), "lemma": str(root.lemma_ or root.text).casefold(),
+        return {"pos": str(root.pos_), "tag": str(root.tag_), "lemma": checked_lemma(str(root.text), str(root.lemma_ or root.text), str(root.pos_)),
                 "morph": {str(k): str(v) for k, v in morph.items()}, "dep": str(root.dep_),
                 "head": str(root.head.text), "head_pos": str(root.head.pos_), "root": root.head.i == root.i}
 

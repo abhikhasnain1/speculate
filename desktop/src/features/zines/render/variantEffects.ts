@@ -12,6 +12,7 @@ import type { Variant } from '../../compose/deps';
 import type { EngineRun } from '../../compose/api';
 import type { BlockFormat } from '../model';
 import { colourOf, resolveEffectColours } from './env';
+import { nearestInk } from '../riso';
 import type { RenderEnv } from './env';
 
 /** What `format.block.effects` holds: the preset id and the mark, passage and text parameters. */
@@ -116,22 +117,30 @@ export function resolveVariantEffects(
 const NO_INK = '#ffffff00';
 
 /**
- * The effects as one plate draws them. The effects name their own colours (and the themes fill in a default pink and
- * blue nobody chose), so a plate must convert those too: each colour goes to the nearest of the zine's inks, and a plate
- * that is not that ink gets a colour with no ink in it. The effect stays (the words keep their room, so the plates
- * register); only its paint moves to the plate that owns it. Without a plate (the studio, the booklet) nothing changes.
+ * The effects in a Riso zine's inks. The effects name their own colours (Compose's, and the themes fill in a default
+ * pink and blue nobody chose), so each colour goes to the nearest of the zine's inks.
+ *
+ * Drawn whole (the reader PDF, the booklet), a colour becomes that ink at its tint, so the page prints in the zine's
+ * inks and not in Compose's orange. Drawn plate by plate, a plate that is not that ink gets a colour with no ink in
+ * it, and no grain or shadow either (both are dark speckle that would print as a light screen on every plate). The
+ * effect stays (the words keep their room, so the plates register); only its paint moves to the plate that owns it.
+ * Outside a Riso zine nothing changes.
  */
 export function onPlate(env: RenderEnv, cfg: EffectsConfig): EffectsConfig {
-  if (!env.layer) return cfg;
+  if (!env.riso.enabled || !env.riso.inks.length) return cfg;
   const paint = (c: string) => {
+    if (!/^#[0-9a-f]{6}$/i.test(c)) return c;
+    if (!env.layer) {
+      return colourOf(env, nearestInk(c, env.riso.inks, env.riso.paper, env.cat));
+    }
     const out = colourOf(env, c);
     return out === 'transparent' ? NO_INK : out;
   };
-  return {
-    ...cfg,
-    marks: { ...cfg.marks, color: paint(cfg.marks.color) },
-    passages: { ...cfg.passages, color: paint(cfg.passages.color) },
+  const section = <T extends { color: string; grain: number; shadow: number }>(e: T): T => {
+    const color = paint(e.color);
+    return color === NO_INK ? { ...e, color, grain: 0, shadow: 0 } : { ...e, color };
   };
+  return { ...cfg, marks: section(cfg.marks), passages: section(cfg.passages) };
 }
 
 /**

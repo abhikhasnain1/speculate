@@ -68,6 +68,20 @@ def test_invented_words_get_rule_made_forms_marked_as_rules():
     assert L.inflections("the", "DET") == [] and L.inflections("", "VERB") == [] and L.inflections("anna", "PROPN") == []
 
 
+def test_a_word_the_dictionary_knows_as_something_else_gets_no_rule_made_forms():
+    # "dearer" (the comparative of dear) tagged as a verb: rules would make "dearered", and "sea" as a verb "seaed"
+    assert L.inflections("dearer", "VERB") == []
+    assert L.inflections("sea", "VERB") == []
+    assert [e["form"] for e in L.inflections("drift", "VERB")][:1] == ["drift"]
+
+
+def test_a_lemma_cut_in_the_wrong_place_is_corrected():
+    assert L.checked_lemma("unrecommended", "unrecommende", "VERB") == "unrecommend"
+    assert L.checked_lemma("walked", "walk", "VERB") == "walk"
+    assert L.checked_lemma("Zorped", "zorp", "VERB") == "zorp"
+    assert L.checked_lemma("the", "the", "DET") == "the"
+
+
 def test_ambiguous_words_list_every_candidate():
     assert {e["form"] for e in L.inflections("lie", "VERB")} >= {"lay", "lied", "lies", "lying"}
 

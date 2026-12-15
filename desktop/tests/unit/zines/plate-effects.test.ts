@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { withAlpha } from '../../../src/features/compose/effects';
 import { makeEnv } from '../../../src/features/zines/render/env';
+import { inkHex } from '../../../src/features/zines/riso';
 import type { Layer } from '../../../src/features/zines/render/env';
 import { resolveVariantEffects } from '../../../src/features/zines/render/variantEffects';
 
@@ -53,9 +54,33 @@ describe('effects drawn plate by plate', () => {
     expect([alphaOf(blue.passages.color), alphaOf(pink.passages.color)].sort()).toEqual([0, 255]);
   });
 
-  it('without a plate nothing changes', () => {
-    const none = makeEnv({ zineId: 'z', pageW: 69, pageH: 94.5, riso });
-    expect(resolveVariantEffects(none, variant, []).marks.color).toBe('#ff48b0');
+  it('drawn whole (the reader PDF), the colours are the inks of the zine', () => {
+    const whole = makeEnv({ zineId: 'z', pageW: 69, pageH: 94.5, riso });
+    expect(resolveVariantEffects(whole, variant, []).marks.color).toBe('#FF48B0');
+    // Compose's orange ink bleed prints in the nearest ink, not in orange
+    const orange = {
+      format: { block: { effects: { marks: { style: 'ink_bleed', color: '#ff6c2f' } } }, runs: [] },
+    };
+    const c = resolveVariantEffects(whole, orange as never, []).marks.color.toUpperCase();
+    expect(c).not.toBe('#FF6C2F');
+    const pinkTints = Array.from({ length: 101 }, (_, t) =>
+      inkHex('fluorescent_pink', t, riso.paper),
+    );
+    const blueTints = Array.from({ length: 101 }, (_, t) => inkHex('federal_blue', t, riso.paper));
+    expect([...pinkTints, ...blueTints]).toContain(c);
+  });
+
+  it('outside a Riso zine nothing changes', () => {
+    const plain = makeEnv({ zineId: 'z', pageW: 69, pageH: 94.5 });
+    expect(resolveVariantEffects(plain, variant, []).marks.color).toBe('#ff48b0');
+  });
+
+  it('a plate without the ink gets no grain or shadow (no light screen under the words)', () => {
+    const rough = [{ marks: { style: 'ink_bleed', color: '#ff48b0', grain: 0.6, shadow: 6 } }];
+    const blue = resolveVariantEffects(plate('federal_blue'), variant, rough);
+    const pink = resolveVariantEffects(plate('fluorescent_pink'), variant, rough);
+    expect([blue.marks.grain, blue.marks.shadow]).toEqual([0, 0]);
+    expect([pink.marks.grain, pink.marks.shadow]).toEqual([0.6, 6]);
   });
 
   it('a colour with no ink in it stays invisible when an alpha is applied', () => {
