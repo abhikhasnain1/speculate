@@ -303,3 +303,27 @@ test('Compare rows: Like and Not like are icons that fade in, and the row never 
   expect(await overlapReport(page)).toEqual([]);
   await context.close();
 });
+
+test('Compare: a query shows in full on its card at a common width (up to two lines)', async () => {
+  const { page, context } = await open(browser, url('/observe'), { width: 1600, height: 900 });
+  await openDb(page);
+  const queries = [
+    'a city in ruins under a dead sun',
+    'the calm of a still night at sea',
+    'a voyage beyond the atmosphere',
+  ];
+  for (const q of queries) {
+    await ask(page, q);
+    await page.getByRole('button', { name: /Pin to compare/ }).click();
+  }
+  await page.getByRole('radio', { name: 'Compare' }).click();
+  const titles = page.locator('[data-testid="compare-cell"] [data-role="query"]');
+  await expect(titles).toHaveCount(3);
+  for (const t of await titles.all()) {
+    const cut = await t.evaluate(
+      (el) => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1,
+    );
+    expect(cut, `${await t.textContent()} is not cut off`).toBe(false);
+  }
+  await context.close();
+});

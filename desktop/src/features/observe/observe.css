@@ -1097,7 +1097,7 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  height: calc(var(--row) - 2px);
+  min-height: calc(var(--row) - 2px);
   margin: 0 -4px;
   padding: 0 4px;
   border-radius: var(--r-md);
@@ -1160,12 +1160,18 @@
   font-size: 13px;
   font-weight: 700;
 }
+/* The query takes up to two lines before it is cut, so a card at a common width shows the whole question (the full
+   text is in its title either way). */
 .sp-obs-tile__query {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  line-height: 1.25;
+  overflow-wrap: break-word;
   font-weight: 600;
 }
 .sp-obs-tile__pills {
