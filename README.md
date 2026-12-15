@@ -23,7 +23,7 @@ for words of the same grammatical kind drawn from them. You choose each one, and
 Steer toward a theme, test whether the poem really moved, and print the result as a zine.
 
 <p align="center">
-  <img alt="A 3D map of 17,944 passages from 21 science fiction books turning slowly, its clusters in orange, blue, violet, green and red" src="docs/readme/observe-3d-anim.webp" width="100%">
+  <img alt="A 3D map of 17,944 passages from 21 science fiction books turning slowly, its regions in violet, pink, orange, teal and blue" src="docs/readme/observe-3d-anim.webp" width="100%">
 </p>
 
 ## Download
@@ -75,7 +75,7 @@ arrangement and the regions change; searches still rank on the original vectors.
 
 <table>
   <tr>
-    <td width="50%"><img alt="The 3D map with Similar together, coloured by decade on a dark background: the 1810s and 1820s form gold islands at the top left, the 1900s and 1910s cyan islands at the bottom right" src="docs/readme/clusters-similar.webp"></td>
+    <td width="50%"><img alt="The 3D map with Similar together, coloured by decade on a dark background: the 1820s form teal islands at the top left, the 1870s orange ones at the top right, the 1890s green ones at the right and the 1910s blue islands at the bottom right" src="docs/readme/clusters-similar.webp"></td>
     <td width="50%"><img alt="The same 3D map with Group by theme on, coloured by decade on a light background: the decades are mixed through the map, which is labelled by regions such as father · love · life, know · man · asked and water · sea · sun" src="docs/readme/clusters-theme.webp"></td>
   </tr>
   <tr>
@@ -118,7 +118,7 @@ form. Candidates can be re-ranked toward a theme, and a drift meter compares how
 with the movement produced by the same number of random swaps. Every swap records its source passage.
 
 <p align="center">
-  <img alt="Blake's London in Compose with the word panel open on the swapped word bureaucracy: noun, singular, lemma bureaucracy, the object of 'of'; it replaced woe and came from Omega: The Last Days of the World, passage 5; other forms, Keep the form and All candidates" src="docs/readme/compose-word-panel.webp" width="100%">
+  <img alt="Blake's London in Compose in dark mode, its swapped words in orange-red blocks, with the word panel open on the swapped word bureaucracy: noun, singular, lemma bureaucracy, the object of 'of'; it replaced woe and came from Omega: The Last Days of the World, passage 5; other forms, Keep the form and All candidates" src="docs/readme/compose-word-panel.webp" width="100%">
   <br>
   <sub>The word panel on <i>bureaucracy</i> in Blake's <i>London</i>: its grammar, the word it replaced, the passage it came from and its other forms.</sub>
 </p>
@@ -129,15 +129,15 @@ settings are stored with the variant and carry over into zines.
 
 <table>
   <tr>
-    <td width="50%"><img alt="London in Compose in light mode with the Effects panel open: word highlight styles from underline to struck ghost, and the experimental sliders for misregistration, ink bleed, grain, roughness, wobble, jitter and skew; the swapped words bleed in orange-red" src="docs/readme/compose-effects-panel-light.webp"></td>
-    <td width="50%"><img alt="Ozymandias in Compose in dark mode with the Effects panel open: the word highlight styles and the experimental sliders; the swapped words bleed in acid green" src="docs/readme/compose-effects-panel.webp"></td>
+    <td width="50%"><img alt="London in Compose in light mode with the Effects panel open: the presets and the experimental sliders for misregistration, ink bleed, grain, roughness, wobble, rotation jitter and skew, with a multiply blend; the swapped words bleed in orange-red" src="docs/readme/compose-effects-panel-light.webp"></td>
+    <td width="50%"><img alt="Ozymandias in Compose in dark mode with the Effects panel open: the presets and the word highlight styles from underline to struck ghost; the swapped words bleed in acid green" src="docs/readme/compose-effects-panel.webp"></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="50%"><img alt="London cycling through word effects in orange-red on white" src="docs/readme/effects-anim-light.webp"></td>
-    <td width="50%"><img alt="Ozymandias cycling through word effects in violet and acid green: underline, block, rounded block, struck ghost, ink bleed, then growing misregistration and a glitch with jitter, skew, wobble and grain" src="docs/readme/effects-anim.webp"></td>
+    <td width="50%"><img alt="London cycling through word effects in orange-red on white: underline, block, rounded block, superscript citation, struck ghost, ink bleed, marginal tick, then misregistration and a glitch" src="docs/readme/effects-anim-light.webp"></td>
+    <td width="50%"><img alt="Ozymandias cycling through word effects in acid green on black: underline, block, rounded block, struck ghost, ink bleed, then growing misregistration and a glitch with jitter, skew, wobble and grain" src="docs/readme/effects-anim.webp"></td>
   </tr>
 </table>
 
