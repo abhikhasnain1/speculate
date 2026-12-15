@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
+from ..fsmove import move_into_place
 from ..errors import WispError
 from .migrations import LATEST_VERSION
 from .util import err
@@ -179,20 +180,20 @@ class DataManager:
             embedders, extractor = old.embedders, old.extractor
             old.close()
             try:
-                os.replace(root, before)
+                move_into_place(root, before, replace=True)
             except OSError as exc:
                 self._reopen(app, root, embedders, extractor)
                 shutil.rmtree(staging, ignore_errors=True)
                 raise err("restore_failed", "The current library could not be moved aside; nothing was changed.", 500,
                           detail=str(exc)) from exc
             try:
-                os.replace(staging, root)
+                move_into_place(staging, root, replace=True)
                 from .service import SpeculateService
                 app.state.speculate = SpeculateService(root, embedders=embedders, extractor=extractor)
             except BaseException as exc:
                 shutil.rmtree(root, ignore_errors=True)
                 shutil.rmtree(staging, ignore_errors=True)
-                os.replace(before, root)
+                move_into_place(before, root, replace=True)
                 self._reopen(app, root, embedders, extractor)
                 if isinstance(exc, WispError):
                     raise

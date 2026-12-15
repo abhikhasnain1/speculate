@@ -20,6 +20,7 @@ import tempfile
 import uuid
 import zipfile
 
+from .fsmove import move_into_place
 from .candidate_store import encode, now
 from .errors import WispError
 from .storage import CacheStore
@@ -465,7 +466,7 @@ class WorkspaceBackup:
                 raise _fail("The restore destination now exists. It was left unchanged.", "backup_destination_exists")
             # Windows rename is exclusive. This entire tree was created above;
             # no existing workspace is ever traversed or deleted by cleanup.
-            os.rename(stage, target)
+            move_into_place(stage, target)
             progress("workspace restored", 1, 1)
             return {"status": "restored", **report, "restart_required": True}
         finally:

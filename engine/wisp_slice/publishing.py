@@ -19,6 +19,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from .fsmove import move_into_place
 from .errors import WispError
 from .research_figures import MAX_FIGURES, draw_figure, figure_pages, validate_figure
 from .workspace import (
@@ -221,7 +222,7 @@ class PublicationStore:
                 with self.workspace._write_connection() as connection:
                     # A concurrent delete during rendering must not publish late output.
                     assert_not_trashed(connection, "zine", zine_id)
-                    staging.rename(destination)
+                    move_into_place(staging, destination)
                     connection.execute("INSERT INTO zine_exports VALUES (?, ?, ?)", (zine_id, export_json, export_sha))
             except OSError as exc:
                 raise WispError("publication_write_failed", "The publication could not be saved. Existing poems were not changed.", status_code=500) from exc

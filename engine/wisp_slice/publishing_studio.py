@@ -10,6 +10,7 @@ import re
 import shutil
 import tempfile
 
+from .fsmove import move_into_place
 from .candidate_store import encode, name, request_key, revision
 from .errors import WispError
 from .publishing import (
@@ -346,7 +347,7 @@ class PublishingStudio:
                 with self.workspace._write_connection() as connection:
                     assert_not_trashed(connection, "zine", zine_id)
                     check()
-                    staging.rename(destination)
+                    move_into_place(staging, destination)
                     connection.execute("INSERT INTO zine_previews VALUES(?,?,?)", (zine_id, text, checksum))
                 return {**preview, "preview_sha256": checksum}
             finally:
@@ -423,7 +424,7 @@ class PublishingStudio:
                 with self.workspace._write_connection() as connection:
                     assert_not_trashed(connection, "zine", zine_id)
                     check()
-                    staging.rename(destination)
+                    move_into_place(staging, destination)
                     connection.execute("INSERT INTO zine_exports VALUES(?,?,?)", (zine_id, text, checksum))
                 return exported
             finally:
