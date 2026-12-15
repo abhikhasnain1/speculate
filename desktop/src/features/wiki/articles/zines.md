@@ -195,7 +195,7 @@ Print preview ([[Mod+Alt+P]]) shows the imposed sheet at full size, with the fol
 
 Export the reader PDF and open it. It has eight pages of about 69 × 94.5 mm, as the studio shows them. The spread of the poem and its Context:
 
-![Pages 2 and 3 of the exported reader PDF: the poem in blue with its margin numbers and the numbered replaced words, the numbers and the marks under the words in orange-red.](images/zines-pdf-spread.webp)
+![Pages 2 and 3 of the exported reader PDF: the poem in blue with its margin numbers and the numbered replaced words, the numbers and the marks under the words in fluorescent pink.](images/zines-pdf-spread.webp)
 
 and the other pages (cover, "How it was made", the picture, the colophon and the closing page):
 
@@ -205,8 +205,8 @@ The booklet export is one A4 sheet with the pages upside down where the fold nee
 
 ![The exported booklet sheet: eight pages imposed on A4, the cut line, dashed fold lines and the instruction line below.](images/zines-pdf-booklet.webp)
 
-In riso mode **One file per ink** writes one plate per ink, and with it off **Riso separations** writes one PDF with every plate in it, sheet by sheet, ink by ink. Each plate carries only the marks printed in its own ink. I exported *London, off register* both ways with Blue and Fluorescent Pink, and looked at every plate: the blue plate holds the text, the picture, the circled numbers of the Context and a light screen under the marked words; the pink plate holds the ink-bleed blocks behind the swapped words, the small margin numbers and the screened words of the Context pages, and none of the text. The two plates of the single PDF are the same two plates as the separate files. Open each plate before you take it to a print studio and check that every ink has its marks and that none is empty.
+In riso mode **One file per ink** writes one plate per ink, and with it off **Riso separations** writes one PDF with every plate in it, sheet by sheet, ink by ink. Each plate carries only the marks printed in its own ink. I exported *London, off register* both ways with Blue and Fluorescent Pink, and looked at every plate: the blue plate holds the text, the picture and the circled numbers of the Context, and nothing under the marked words; the pink plate holds the ink-bleed blocks behind the swapped words, the small margin numbers and the screened words of the Context pages, and none of the text. The two plates of the single PDF are the same two plates as the separate files. Open each plate before you take it to a print studio and check that every ink has its marks and that none is empty.
 
-![The two plates of the exported zine, blue above and fluorescent pink below: the blue plate holds the text, the picture and a light screen under the marked words, the pink plate the blocks behind the swapped words, the margin numbers and the screened Context words.](images/zines-pdf-plates.webp)
+![The two plates of the exported zine, blue above and fluorescent pink below: the blue plate holds the text and the picture, the pink plate the blocks behind the swapped words, the margin numbers and the screened Context words.](images/zines-pdf-plates.webp)
 
 Right-to-left layout is not supported.

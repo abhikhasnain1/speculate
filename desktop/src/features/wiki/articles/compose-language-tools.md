@@ -46,9 +46,9 @@ The forms come from an English word-form dictionary, not from guesswork, so irre
 
 ### Example 3: the same word, with Keep the form on and off
 
-The test is the verb at the start of line 1 of *London*, *wandered*, a past-tense verb. Four clicks with **Keep the form** on give *lost*, *began*, *agreed* and *dearered*: every one is put in the past tense, because the slot is. *Dearered* shows that a form made by rule can be wrong.
+The test is the verb at the start of line 1 of *London*, *wandered*, a past-tense verb. Four clicks with **Keep the form** on give *proceeded*, *pursued*, *reaped* and *secured*: every one is put in the past tense, because the slot is. Rules make a form only for a word the dictionary does not know at all, so a word it knows as something else (*dearer*, the comparative of *dear*, which the parser sometimes takes for a verb) is left out rather than turned into *dearered*.
 
-![Four clicks on wandered with Keep the form on: lost, began, agreed, dearered, all past tense.](images/compose-language-keepform-anim.webp)
+![Four clicks on wandered with Keep the form on: proceeded, pursued, reaped, secured, all past tense.](images/compose-language-keepform-anim.webp)
 
 Revert the line, switch it off and click four more times, and the verbs come in whatever form the passages happen to use: *arched*, *lumbered*, *preserved*, *resounded*. Here all four happen to be past tense, because the passages tell their stories in the past tense; nothing made them so. So off does not mean "base forms": it means no matching, and what you get depends on how each passage wrote the verb. The two sets of words differ too, not only their endings.
 
