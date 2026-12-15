@@ -236,3 +236,23 @@ test('the Compose bar stays on one row at common window widths, with the Effects
     await drawer.waitFor({ state: 'hidden' });
   }
 });
+
+test('Effects field labels never split a word: a number that does not fit moves under its label', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await openCompose(page);
+  await page.keyboard.press('Control+e');
+  const drawer = page.getByRole('dialog', { name: 'Effects' });
+  await drawer.waitFor();
+  const exp = drawer.getByRole('button', { name: /^Experimental/i }).first();
+  if ((await exp.getAttribute('aria-expanded')) !== 'true') await exp.click();
+  for (const name of ['Misregistration X', 'Misregistration Y', 'Rotation jitter']) {
+    const label = drawer.locator('.cmp-fxf__label', { hasText: name }).first();
+    const lines = await label.evaluate((el) => {
+      const lh = Number.parseFloat(getComputedStyle(el).lineHeight);
+      return Math.round(el.getBoundingClientRect().height / lh);
+    });
+    expect(lines, name).toBe(1);
+  }
+});

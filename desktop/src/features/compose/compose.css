@@ -1365,19 +1365,24 @@
 .cmp-fxf.is-disabled {
   opacity: 0.5;
 }
+/* In a narrow column the number moves under its label rather than splitting a word of the label
+   ("Misregistratio / n X"); a label breaks inside a word only when that one word is wider than the column. */
 .cmp-fxf__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px 8px;
   min-width: 0;
 }
 .cmp-fxf__label {
+  flex: 1 0 auto;
+  max-width: 100%;
   min-width: 0;
   font-size: 13px;
   color: var(--ink);
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .cmp-fxf__num {
   display: inline-flex;
