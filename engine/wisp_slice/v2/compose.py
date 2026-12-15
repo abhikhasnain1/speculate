@@ -300,12 +300,12 @@ class Compose:
         base, breaks, parent_group = text["original_text"], loads(text["page_breaks"], []), None
         base_format = formatting.empty()
         parent_id = payload.get("parent_variant_id")
+        parent = None
         if parent_id is not None:
             parent = self.get_variant(parent_id)
             if parent["text_id"] != text_id:
                 raise err("invalid_request", "The parent variant belongs to a different text.", 422)
-            base, breaks, parent_group = parent["current_text"], loads(parent["page_breaks"], []), parent["group_id"]
-            base_format = loads(parent["current_format"], formatting.empty())
+            parent_group = parent["group_id"]
         if group_id is not None:
             self.observe.get_group(group_id)
             if parent_group and parent_group != group_id:
@@ -317,11 +317,33 @@ class Compose:
         name = clean_name(payload["name"]) if payload.get("name") is not None else f"Variant {count + 1}"
         variant_id, stamp = new_id("var"), now()
         with self.db.tx():
-            self.db.run("INSERT INTO variant(id,text_id,parent_variant_id,name,group_id,base_text,base_page_breaks,current_text,"
-                        "page_breaks,revision,created_at,updated_at,base_format,current_format) VALUES(?,?,?,?,?,?,?,?,?,0,?,?,?,?)",
-                        (variant_id, text_id, parent_id, name, group_id, base, dumps(breaks), base, dumps(breaks), stamp, stamp,
-                         formatting.dumps_fmt(base_format), formatting.dumps_fmt(base_format)))
+            if parent is None:
+                self.db.run("INSERT INTO variant(id,text_id,parent_variant_id,name,group_id,base_text,base_page_breaks,current_text,"
+                            "page_breaks,revision,created_at,updated_at,base_format,current_format) VALUES(?,?,?,?,?,?,?,?,?,0,?,?,?,?)",
+                            (variant_id, text_id, parent_id, name, group_id, base, dumps(breaks), base, dumps(breaks), stamp, stamp,
+                             formatting.dumps_fmt(base_format), formatting.dumps_fmt(base_format)))
+            else:
+                self._clone_from(parent, variant_id, name, group_id, stamp)
         return self.variant(variant_id, tokens=False)
+
+    def _clone_from(self, parent, variant_id: str, name: str, group_id: str | None, stamp: str) -> None:
+        """A copy of a variant is the whole variant: the same starting text and the same change log under new ids, so the
+        copy keeps its marks, where each word came from, undo and redo, and its mark and passage themes. Revert whole text
+        on the copy goes back to the same text as on the parent. Called inside the caller's transaction."""
+        self.db.run("INSERT INTO variant(id,text_id,parent_variant_id,name,group_id,base_text,base_page_breaks,current_text,"
+                    "page_breaks,revision,mark_theme,passage_theme,created_at,updated_at,base_format,current_format) "
+                    "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    (variant_id, parent["text_id"], parent["id"], name, group_id, parent["base_text"], parent["base_page_breaks"],
+                     parent["current_text"], parent["page_breaks"], parent["revision"], parent["mark_theme"],
+                     parent["passage_theme"], stamp, stamp, parent["base_format"], parent["current_format"]))
+        changes = self._changes(parent["id"])
+        ids = {c["id"]: new_id("chg") for c in changes}
+        for c in changes:
+            self.db.run("INSERT INTO variant_change(id,variant_id,revision,kind,char_start,char_end,before,after,pos,group_id,chunk_id,"
+                        "chunk_char_start,chunk_char_end,rank,score,undoes,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (ids[c["id"]], variant_id, c["revision"], c["kind"], c["char_start"], c["char_end"], c["before"],
+                         c["after"], c["pos"], c["group_id"], c["chunk_id"], c["chunk_char_start"], c["chunk_char_end"],
+                         c["rank"], c["score"], ids.get(c["undoes"], c["undoes"]), c["created_at"]))
 
     def patch_variant(self, variant_id: str, payload: dict) -> dict:
         reject_unknown(payload, {"name", "mark_theme", "passage_theme"})

@@ -1037,7 +1037,10 @@ export function ComposeScreen({ textId }: { textId: string }) {
       setRenameOpen(true);
     } else if (id === 'zine' && variant) {
       const variantId = variant.id;
-      void flushEditor().then(() => navigate(`/zines?addVariant=${variantId}`));
+      // the zine pins the version it is given, so both the typing and the effect just chosen are stored first
+      void flushEditor()
+        .then(() => s.flushEffects())
+        .then(() => navigate(`/zines?addVariant=${variantId}`));
     } else if (id === 'export') {
       void flushEditor().then(() => {
         downloadText(

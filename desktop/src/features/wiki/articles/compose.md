@@ -111,6 +111,8 @@ A text can have several variants, each with its own group, swaps and [effects](/
 
 ![The More Compose actions menu open: Save as variant, Rename variant, Add to zine, Export as text and Revert whole text.](images/compose-more-menu.webp)
 
+**Save as variant** makes a whole copy of the variant you are on, named "… copy": the same words, swaps and their marks, the passage each swapped word came from, formatting, effects and history, so Undo works on the copy as it did on the first one. From then on the two are separate: changes to one leave the other alone. **Revert whole text** on the copy goes back to the original text, as on any variant.
+
 **Add to zine…** places the variant in a [zine](/wiki/zines) with its effects, so the page looks exactly as you left it here.
 
 ## Focus
