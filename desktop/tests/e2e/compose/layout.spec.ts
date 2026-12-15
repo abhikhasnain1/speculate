@@ -203,3 +203,36 @@ test('the Effects drawer makes room: no toolbar control is covered and no label 
     }
   }
 });
+
+test('the Compose bar stays on one row at common window widths, with the Effects drawer open or shut', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await openCompose(page);
+  const bar = page.locator('.cmp-bar');
+  const drawer = page.getByRole('dialog', { name: 'Effects' });
+  const oneRow = () =>
+    bar.evaluate((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) return false;
+      const rects = Array.from(el.children)
+        .map((c) => c.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height > 0);
+      const first = rects[0]!;
+      return rects.every((r) => {
+        const mid = (r.top + r.bottom) / 2;
+        return mid >= first.top && mid <= first.bottom;
+      });
+    });
+  const labels = () => bar.getByText('History', { exact: true }).count();
+  for (const width of [1450, 1500, 1600, 1700, 1800, 1900, 2000]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(oneRow, { message: `${width}, drawer shut` }).toBe(true);
+    // measuring never takes the labels away where they fit
+    if (width >= 1500) expect(await labels(), `${width}: labels`).toBe(1);
+    await page.keyboard.press('Control+e');
+    await drawer.waitFor();
+    await expect.poll(oneRow, { message: `${width}, drawer open` }).toBe(true);
+    await page.keyboard.press('Control+e');
+    await drawer.waitFor({ state: 'hidden' });
+  }
+});

@@ -60,7 +60,7 @@ import { EffectsDrawer } from './ui/EffectsDrawer';
 import { TreatAsDialog } from './ui/TreatAsDialog';
 import { useRenderContext } from './ui/useRenderContext';
 import { useMedia } from './ui/useMedia';
-import { useElementWidth } from './ui/useElementWidth';
+import { useBarLevel } from './ui/useBarLevel';
 import { useStructure, useWordLanguage } from './api';
 import type { EngineBlock, PosChoice, WordQuery } from './api';
 import { StructureStatus } from './ui/StructureStatus';
@@ -146,7 +146,6 @@ export function ComposeScreen({ textId }: { textId: string }) {
   const [typeHint, setTypeHint] = useState(false);
   /** Bumped when the sheet resizes, reflows or scrolls: floating cards re-measure their word. */
   const [layoutTick, setLayoutTick] = useState(0);
-  const [barRef, barWidth] = useElementWidth();
   const [effectsOpen, setEffectsOpen] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -188,6 +187,10 @@ export function ComposeScreen({ textId }: { textId: string }) {
   const text = s.textDetail;
   const variant = s.variant;
   const members: GroupMember[] = useMemo(() => s.group?.members ?? [], [s.group]);
+  // What can change the bar's width needs: the group and variant names, the Effects drawer, the bound state.
+  const [barRef, barWidth, barLevel] = useBarLevel(
+    `${s.group?.name ?? ''}|${variant?.name ?? ''}|${effectsOpen ? 1 : 0}|${s.bound ? 1 : 0}`,
+  );
   const memberById = useMemo(() => new Map(members.map((m) => [m.chunk_id, m])), [members]);
 
   // ---- tabs
@@ -1221,8 +1224,8 @@ export function ComposeScreen({ textId }: { textId: string }) {
 
   const bound = s.bound;
   // The bar's labels appear only where they fit; below that the actions are icons with tooltips and shortcuts.
-  const roomyBar = barWidth >= 1200;
-  const compactBar = barWidth > 0 && barWidth < 900;
+  const roomyBar = barLevel >= 2;
+  const compactBar = barWidth > 0 && barLevel === 0;
   const loadNotice =
     s.lexiconError || s.changesError ? (
       <div className="cmp-notice" role="alert">
@@ -1367,7 +1370,7 @@ export function ComposeScreen({ textId }: { textId: string }) {
               role="toolbar"
               aria-label="Compose"
               ref={barRef}
-              data-tight={barWidth < 1400 || undefined}
+              data-tight={barLevel < 3 || undefined}
             >
               <Select
                 label="Variant"
@@ -1451,7 +1454,7 @@ export function ComposeScreen({ textId }: { textId: string }) {
                   }
                   open={themeOpen}
                   onOpenChange={setThemeOpen}
-                  labelled={barWidth >= 1400}
+                  labelled={barLevel >= 3}
                   small={compactBar}
                   onCloseAutoFocus={returnFocusToSheet}
                 />
