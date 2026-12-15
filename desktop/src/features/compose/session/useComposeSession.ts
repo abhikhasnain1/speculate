@@ -728,9 +728,13 @@ export function useComposeSession({
     () => makeVariant(chosenGroupId ? { group_id: chosenGroupId } : {}),
     [makeVariant, chosenGroupId],
   );
+  /** Stores an effect change still inside its debounce now (set below, where the effects commit lives). */
+  const flushEffectsRef = useRef<() => Promise<void>>(() => Promise.resolve());
   const saveAsNew = useCallback(async () => {
     if (!variantId) return null;
     await beforeWriteRef.current?.();
+    // the copy must carry the effect just chosen, not the one before it
+    await flushEffectsRef.current();
     return makeVariant({
       parent_variant_id: variantId,
       name: `${variant?.name ?? 'Variant'} copy`,
@@ -818,9 +822,14 @@ export function useComposeSession({
 
   // ---- effects commit (debounced)
   const commitTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  /** The effects waiting for the debounce, with the commit that will store them; null once sent. */
+  const pendingFx = useRef<{
+    cfg: EffectsConfig;
+    commit: (cfg: EffectsConfig) => Promise<void>;
+  } | null>(null);
   const commitEffects = useCallback(
-    (cfg: EffectsConfig) => {
-      void write('The effect', async (v) => {
+    (cfg: EffectsConfig): Promise<void> => {
+      return write('The effect', async (v) => {
         const effectsBlock = effectsPayload(cfg);
         const f = await endpoints.format(v.id, {
           expected_revision: v.revision,
@@ -847,14 +856,27 @@ export function useComposeSession({
       setDraft(cfg);
       clearTimeout(commitTimer.current);
       if (!variantId) return; // the Original keeps a local draft until the first change creates a variant
-      commitTimer.current = setTimeout(() => commitEffects(cfg), 350);
+      pendingFx.current = { cfg, commit: commitEffects };
+      commitTimer.current = setTimeout(() => {
+        pendingFx.current = null;
+        void commitEffects(cfg);
+      }, 350);
     },
     [commitEffects, variantId],
   );
-  useEffect(() => () => clearTimeout(commitTimer.current), []);
+  const flushEffects = useCallback(async () => {
+    const waiting = pendingFx.current;
+    if (!waiting) return;
+    clearTimeout(commitTimer.current);
+    pendingFx.current = null;
+    await waiting.commit(waiting.cfg);
+  }, []);
+  flushEffectsRef.current = flushEffects;
+  // Leaving Compose (another screen, text or the zine) inside the debounce still stores the effect just chosen.
+  useEffect(() => () => void flushEffects(), [flushEffects]);
   // a draft made on the Original is stored once the variant exists
   useEffect(() => {
-    if (variantId && variant && draft && !commitTimer.current) commitEffects(draft);
+    if (variantId && variant && draft && !commitTimer.current) void commitEffects(draft);
   }, [variantId, variant?.id]);
 
   return {
@@ -905,6 +927,8 @@ export function useComposeSession({
     busy,
     effects,
     setEffects,
+    /** Stores an effect change that is still waiting for its debounce. */
+    flushEffects,
     bound: Boolean(variant?.group_id),
     block: (variant?.format.block ?? {}) as EngineBlock,
     runs: (variant?.format.runs ?? []) as unknown as EngineRun[],

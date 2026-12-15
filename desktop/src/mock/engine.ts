@@ -3256,13 +3256,38 @@ export class MockEngine {
     seedChanges = 0,
     parent: string | null = null,
   ): VariantRec {
-    let base = t.original_text;
-    let breaks = [...t.page_breaks];
     const pv = parent !== null ? this.variantStore.get(parent) : undefined;
     if (pv) {
-      base = pv.current_text;
-      breaks = [...pv.page_breaks];
+      // As the engine: a copy is the whole variant (text, change log, marks, themes) under new change ids.
+      const copy = structuredClone(pv);
+      const ids = new Map(copy.changes.map((c) => [c.id, this.id('chg')] as const));
+      for (const c of copy.changes) {
+        c.id = ids.get(c.id) ?? c.id;
+        if (c.undoes) c.undoes = ids.get(c.undoes) ?? c.undoes;
+      }
+      for (const m of copy.marks)
+        if (typeof m.change_id === 'string') m.change_id = ids.get(m.change_id) ?? m.change_id;
+      const v: VariantRec = {
+        ...copy,
+        id: this.id('var'),
+        parent_variant_id: parent,
+        name,
+        group_id: groupId,
+        created_at: this.stamp(),
+        updated_at: this.stamp(),
+      };
+      for (const c of v.changes) c.variant_id = v.id;
+      // undo of a page break on the copy needs the breaks it replaced, kept per change id
+      for (const [was, now] of ids) {
+        const prev = this.breaksBefore.get(was);
+        if (prev) this.breaksBefore.set(now, [...prev]);
+      }
+      this.variantStore.set(v.id, v);
+      t.variant_ids.push(v.id);
+      return v;
     }
+    const base = t.original_text;
+    const breaks = [...t.page_breaks];
     const v: VariantRec = {
       id: this.id('var'),
       text_id: t.id,

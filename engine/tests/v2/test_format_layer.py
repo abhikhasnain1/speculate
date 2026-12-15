@@ -336,10 +336,12 @@ def test_child_variant_inherits_format(client):
     child = client.post(f"/v2/texts/{t['id']}/variants", json={"parent_variant_id": v["id"]}).json()["variant"]
     got = client.get(f"/v2/variants/{child['id']}").json()["variant"]
     assert got["format"]["runs"][0]["bold"] is True
-    # reverting the child goes back to the parent's state, not to blank
-    client.post(f"/v2/variants/{child['id']}/format", json={"revision": 0, "runs_clear": [{"start": 0, "end": 3}]})
-    r = client.post(f"/v2/variants/{child['id']}/revert", json={"revision": 1})
-    assert r.json()["variant"]["format"]["runs"][0]["bold"] is True
+    # the child is a whole copy: it starts at the parent's revision, and undo takes the bold off as on the parent
+    assert got["revision"] == 1
+    r = client.post(f"/v2/variants/{child['id']}/undo", json={})
+    assert r.status_code == 200 and r.json()["variant"]["format"]["runs"] == []
+    # and the parent is untouched by what happens to the copy
+    assert client.get(f"/v2/variants/{v['id']}").json()["variant"]["format"]["runs"][0]["bold"] is True
 
 
 @pytest.fixture

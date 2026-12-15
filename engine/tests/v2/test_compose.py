@@ -132,6 +132,46 @@ def test_variant_defaults_parent_and_themes(client):
     assert client.post(f"/v2/trash/variant/{v['id']}/restore").status_code == 200
 
 
+def test_save_as_variant_copies_marks_sources_history_and_themes(client, make_db):
+    """"Save as variant" (a variant with a parent) is a whole copy: what a zine shows of it matches the parent."""
+    db_id, _ = make_db("sea", "city")
+    g = mk_group(client, db_id, top_n=4)
+    t = mk_text(client, TEXT, detect_pages=False)
+    v = mk_variant(client, t["id"])
+    r = cycle(client, v["id"], 0, span_of(v["current_text"], "wind"), g["id"])
+    assert r.status_code == 200, r.text
+    r = client.post(f"/v2/variants/{v['id']}/edit", json={"expected_revision": r.json()["revision"], "char_start": 0,
+                                                           "char_end": 3, "replacement": "A"})
+    rev = r.json()["variant"]["revision"]
+    fx = {"marks": {"style": "riso_overprint", "color": "#ff48b0"}, "passages": {"theme": "outline"}}
+    assert client.post(f"/v2/variants/{v['id']}/format", json={"revision": rev, "block": {"effects": fx},
+                                                               "runs_set": [{"start": 0, "end": 1, "bold": True}]}).status_code == 200
+    client.patch(f"/v2/variants/{v['id']}", json={"mark_theme": "cite_sup", "passage_theme": "trail"})
+    parent = client.get(f"/v2/variants/{v['id']}").json()["variant"]
+    made = mk_variant(client, t["id"], parent_variant_id=v["id"], name="copy")
+    child = client.get(f"/v2/variants/{made['id']}").json()["variant"]
+    assert child["id"] != parent["id"] and child["parent_variant_id"] == parent["id"] and child["name"] == "copy"
+    for key in ("current_text", "format", "pages", "group_id", "revision", "mark_theme", "passage_theme", "change_count",
+                "can_undo", "pos_overrides"):
+        assert child[key] == parent[key], key
+    strip = lambda marks: [{k: x for k, x in m.items() if k != "change_id"} for m in marks]
+    assert child["marks"] and strip(child["marks"]) == strip(parent["marks"])
+    assert {m["change_id"] for m in child["marks"]}.isdisjoint({m["change_id"] for m in parent["marks"]})
+    pch = client.get(f"/v2/variants/{v['id']}/changes").json()["changes"]
+    cch = client.get(f"/v2/variants/{child['id']}/changes").json()["changes"]
+    assert [(c["kind"], c["before"], c["after"], c["chunk_id"]) for c in cch] == [(c["kind"], c["before"], c["after"], c["chunk_id"]) for c in pch]
+    # a pinned older revision of the copy reads as that revision of the parent did (a zine frame can pin one)
+    old_p = client.get(f"/v2/variants/{v['id']}", params={"revision": 1}).json()["variant"]
+    old_c = client.get(f"/v2/variants/{child['id']}", params={"revision": 1}).json()["variant"]
+    assert old_c["current_text"] == old_p["current_text"] and strip(old_c["marks"]) == strip(old_p["marks"])
+    # the copy goes on by itself: undo there leaves the parent alone, and revert goes back to the original text
+    undone = client.post(f"/v2/variants/{child['id']}/undo", json={}).json()["variant"]
+    assert undone["format"]["runs"] == [] and client.get(f"/v2/variants/{v['id']}").json()["variant"]["format"] == parent["format"]
+    r = client.post(f"/v2/variants/{child['id']}/revert", json={"revision": undone["revision"]})
+    assert r.status_code == 200 and r.json()["variant"]["current_text"] == TEXT
+    assert client.get(f"/v2/variants/{v['id']}").json()["variant"]["current_text"] == parent["current_text"]
+
+
 def test_cycle_binds_on_first_swap_and_logs_provenance(client, make_db):
     db_id, _ = make_db("sea", "city")
     g = mk_group(client, db_id, top_n=4)

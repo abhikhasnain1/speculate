@@ -123,8 +123,14 @@ export function CompositionPicker({
                     aria-current={v.id === value ? 'true' : undefined}
                     className={v.id === value ? 'is-on' : undefined}
                     onClick={() => {
-                      onPick(v.id, v.revision);
                       setOpen(false);
+                      // The list can be a moment old (Compose may have saved since): pin the newest version, which is
+                      // what was picked. The listed one stands in only if the engine cannot be asked.
+                      void api
+                        .getVariant(v.id)
+                        .then((r) => (r.ok ? r.data.variant.revision : v.revision))
+                        .catch(() => v.revision)
+                        .then((rev) => onPick(v.id, Math.max(rev, v.revision)));
                     }}
                   >
                     {v.name || 'Untitled composition'}{' '}

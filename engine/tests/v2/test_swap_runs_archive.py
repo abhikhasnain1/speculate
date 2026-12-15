@@ -12,6 +12,8 @@ def test_a_merged_run_survives_export_import_and_resolves_in_a_zine(client, serv
     group_id, child = built["group"]["id"], built["child"]
     cur = client.get(f"/v2/variants/{child['id']}").json()["variant"]
     rev, text = cur["revision"], cur["current_text"]
+    # the child is a copy of its parent, so it starts with the parent's history and changed words
+    first_rev, inherited = cur["revision"], cur["change_count"]
     start = text.index("gray")
     sp = (start, start + 4)
     for _ in range(4):                                   # one run of four clicks on one word
@@ -22,7 +24,8 @@ def test_a_merged_run_survives_export_import_and_resolves_in_a_zine(client, serv
         sp = (sp[0], sp[0] + len(word))
     merged_text = text
     steps = [c for c in client.get(f"/v2/variants/{child['id']}/changes").json()["changes"]]
-    assert len(steps) == 1 and steps[0]["before"] == "gray"
+    new_steps = [c for c in steps if c["revision"] > first_rev]
+    assert len(new_steps) == 1 and new_steps[0]["before"] == "gray"
     mine = client.get(f"/v2/variants/{child['id']}").json()["variant"]
     # a zine frame pinned to this revision shows the merged text
     zine = client.get(f"/v2/zines/{built['zine']['id']}").json()["zine"]
@@ -38,12 +41,12 @@ def test_a_merged_run_survives_export_import_and_resolves_in_a_zine(client, serv
     assert do_import(client_b, target)["status"] == "completed"
 
     theirs = client_b.get(f"/v2/variants/{child['id']}").json()["variant"]
-    assert theirs["current_text"] == merged_text and theirs["change_count"] == mine["change_count"] == 1
+    assert theirs["current_text"] == merged_text and theirs["change_count"] == mine["change_count"] == inherited + 1
     assert theirs["marks"] == mine["marks"] and theirs["revision"] == mine["revision"]
     assert client_b.get(f"/v2/variants/{child['id']}/changes").json()["changes"] == steps
     assert svc_b.zines.resolver.variant(child["id"], rev, 1, 0).text == merged_text
     # Undo still takes the word back to before the run, and Redo puts the run back
     undone = client_b.post(f"/v2/variants/{child['id']}/undo", json={"expected_revision": theirs["revision"]}).json()
-    assert "gray" in undone["variant"]["current_text"] and undone["variant"]["change_count"] == 0
+    assert "gray" in undone["variant"]["current_text"] and undone["variant"]["change_count"] == inherited
     redone = client_b.post(f"/v2/variants/{child['id']}/redo").json()
     assert redone["variant"]["current_text"] == merged_text
