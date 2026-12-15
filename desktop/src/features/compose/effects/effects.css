@@ -96,16 +96,22 @@
 
 /*
  * A fill that needs a layer of its own (misregistration, overprint, a blend mode) moves its ink to a layer behind the
- * glyphs, like riso and ink bleed. The layer may be shifted, turned, roughened and blended without touching the word.
+ * glyphs, like riso and ink bleed. The layer may be misregistered, turned, roughened and blended without touching the
+ * word. Misregistration stretches the layer in its direction instead of sliding it: the ink still covers the whole
+ * word, so no glyph edge is left outside it (the word's ink is chosen to read on the fill, and on a dark page a letter
+ * left on the bare paper would vanish). --fx-ix/--fx-iy are the style's own reach past the word.
  */
 .fx-mark--layer::before,
 .fx-pass--layer::before {
   content: '';
   position: absolute;
-  inset: 0;
+  top: calc(var(--fx-iy, 0px) - max(0px, -1 * var(--fx-my, 0px)));
+  bottom: calc(var(--fx-iy, 0px) - max(0px, var(--fx-my, 0px)));
+  left: calc(var(--fx-ix, 0px) - max(0px, -1 * var(--fx-mx, 0px)));
+  right: calc(var(--fx-ix, 0px) - max(0px, var(--fx-mx, 0px)));
   background: var(--fx-grain, none), var(--fx-fill);
   border-radius: var(--fx-rr, inherit);
-  transform: translate(var(--fx-mx, 0px), var(--fx-my, 0px)) rotate(var(--fx-mrot, 0deg));
+  transform: rotate(var(--fx-mrot, 0deg));
   mix-blend-mode: var(--fx-lbm, normal);
   z-index: -1;
   pointer-events: none;
@@ -145,7 +151,8 @@
   color: var(--fx-ink);
 }
 .fx-mark--ink_bleed::before {
-  inset: -0.06em -0.02em;
+  --fx-iy: -0.06em;
+  --fx-ix: -0.02em;
   filter: var(--fx-filter, none);
   /* 3px at Compose's 18px text size, in em so it scales with a zine frame */
   border-radius: var(--fx-rr, 0.1667em);

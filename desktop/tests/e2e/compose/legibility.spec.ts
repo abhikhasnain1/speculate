@@ -115,3 +115,46 @@ test('the sheet has no inner frame, and focus is a quiet ring only for the keybo
     .evaluate((el) => getComputedStyle(el).boxShadow);
   expect(shadow).toContain('2px');
 });
+
+test('a misregistered fill still covers its whole word (on a dark page a letter outside it would vanish)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await openCompose(page);
+  await markOne(page);
+  await page.keyboard.press('Control+e');
+  const drawer = page.getByRole('dialog', { name: 'Effects' });
+  await drawer.waitFor();
+  await setTheme(page, 'night');
+  for (const style of ['block', 'rounded', 'ink_bleed']) {
+    await drawer.locator(`[role=radio][data-style="${style}"]`).first().click();
+    const exp = drawer.getByRole('button', { name: /^Experimental/i }).first();
+    if ((await exp.getAttribute('aria-expanded')) !== 'true') await exp.click();
+    for (const [label, v] of [
+      ['Misregistration X', 7],
+      ['Misregistration Y', 4],
+    ] as const) {
+      const input = drawer.getByRole('spinbutton', { name: label, exact: true });
+      await input.fill(String(v));
+      await input.blur();
+    }
+    await page.waitForTimeout(500);
+    const mark = page.locator('[data-testid="compose-sheet"] .ProseMirror .fx-mark').first();
+    const r = await mark.evaluate((el) => {
+      const b = getComputedStyle(el, '::before');
+      return {
+        left: Number.parseFloat(b.left),
+        top: Number.parseFloat(b.top),
+        right: Number.parseFloat(b.right),
+        bottom: Number.parseFloat(b.bottom),
+        transform: b.transform,
+      };
+    });
+    // the layer reaches past every edge of the word and overhangs right and down by the misregistration
+    expect(r.left, style).toBeLessThanOrEqual(0);
+    expect(r.top, style).toBeLessThanOrEqual(0);
+    expect(r.right, style).toBeLessThanOrEqual(-7);
+    expect(r.bottom, style).toBeLessThanOrEqual(-4);
+    expect(r.transform, `${style}: no slide`).not.toMatch(/matrix\(1, 0, 0, 1, [1-9]/);
+  }
+});
