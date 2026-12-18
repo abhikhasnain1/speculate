@@ -224,8 +224,9 @@ that Settings can back up and restore.
 ## Status
 
 Version **1.1.0** for Windows x86-64. See the [release notes](docs/RELEASE_NOTES.md). The Windows package is an unsigned
-zip and NSIS installer containing `Speculate.exe` with the Python engine beside it; the installer's install, upgrade and
-uninstall cycle has not been run on a clean machine yet (see [packaging/windows/README.md](packaging/windows/README.md)).
+zip and NSIS installer containing `Speculate.exe` with the Python engine beside it. The installer's install, upgrade
+from 1.0.0 and uninstall were tested on a clean Windows in Windows Sandbox (see
+[packaging/windows/README.md](packaging/windows/README.md)).
 The project has no source-code licence yet, so no open-source grant should be inferred from the repository.
 
 ## Run from source

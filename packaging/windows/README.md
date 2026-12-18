@@ -91,7 +91,18 @@ receipt hashes it, so a changed font invalidates a reused freeze. The desktop UI
 | `constraints.txt` | Tested dependency versions (`pip -c`) |
 | `notices/` | Hand-kept notices bundled with the package |
 
+## Clean-machine install test
+
+`clean_install/` runs the installer on a fresh Windows in Windows Sandbox (networking off). It installs the previous
+release, checks that it starts its engine on loopback and quits cleanly, upgrades to the new installer, checks the same
+again and that user data survived, then uninstalls and checks that the Start menu entry is gone and the user data kept.
+
+1. Put `Speculate-Setup-<new>.exe` (and `Speculate-Setup-1.0.0.exe` for the upgrade step) in a folder.
+2. `powershell -File packaging\windows\clean_install\make_sandbox_config.ps1 -Installers <folder> -Results <folder> -Config <file.wsb>`
+3. Open the `.wsb` file. When `results\progress.txt` ends with `DONE`, read `result.json` and close the Sandbox window.
+
+1.1.0 passed all 24 checks this way (upgrade from 1.0.0).
+
 ## Not covered
 
-The NSIS installer has not been run through install, upgrade and uninstall on a clean machine; the build is unsigned;
-there is no auto-update. Treat the zip as the tested artifact.
+The build is unsigned, so Windows SmartScreen warns on first run; there is no auto-update.
