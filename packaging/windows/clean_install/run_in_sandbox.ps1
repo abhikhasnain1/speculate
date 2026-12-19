@@ -12,7 +12,14 @@ New-Item -ItemType Directory -Force $Out | Out-Null
 $steps = [System.Collections.Generic.List[object]]::new()
 function Step($name, $ok, $detail) {
   $steps.Add([ordered]@{ step = $name; ok = [bool]$ok; detail = "$detail" })
-  "$(Get-Date -Format s) $(if ($ok) {'PASS'} else {'FAIL'}) $name $detail" | Add-Content "$Out\progress.txt"
+  Write-Progress-Line "$(Get-Date -Format s) $(if ($ok) {'PASS'} else {'FAIL'}) $name $detail"
+}
+# progress.txt is on a host-mapped folder that a watcher on the host may be reading: retry a write it briefly blocks.
+function Write-Progress-Line($line) {
+  for ($i = 0; ; $i++) {
+    try { $line | Add-Content "$Out\progress.txt" -ErrorAction Stop; return }
+    catch { if ($i -ge 20) { throw }; Start-Sleep -Milliseconds 250 }
+  }
 }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 function Shot($name) {
@@ -88,5 +95,5 @@ try {
   Copy-Item $logs "$Out\logs" -Recurse -Force -ErrorAction SilentlyContinue
   [ordered]@{ finished = (Get-Date -Format s); passed = ($steps | Where-Object { -not $_.ok }).Count -eq 0; steps = $steps } |
     ConvertTo-Json -Depth 4 | Set-Content "$Out\result.json" -Encoding utf8
-  'DONE' | Add-Content "$Out\progress.txt"
+  Write-Progress-Line 'DONE'
 }
