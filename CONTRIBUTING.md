@@ -3,6 +3,12 @@
 Speculate works with other people's books and with private poems, so contributions must keep user work, exact text and
 source provenance intact, and must keep data and copyrighted texts out of the repository.
 
+## Licence of contributions
+
+By contributing you agree that your code is licensed under the project's [GPL-3.0-or-later](LICENSE) and your
+non-code material (icons, sounds, docs, pictures) under [CC BY 4.0](LICENSES/CC-BY-4.0.txt), as [NOTICE](NOTICE)
+describes.
+
 ## Before you start
 
 - Read the [README](README.md) for what the app does and how the repository is laid out, and the

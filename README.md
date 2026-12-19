@@ -227,7 +227,8 @@ Version **1.1.0** for Windows x86-64. See the [release notes](docs/RELEASE_NOTES
 zip and NSIS installer containing `Speculate.exe` with the Python engine beside it. The installer's install, upgrade
 from 1.0.0 and uninstall were tested on a clean Windows in Windows Sandbox (see
 [packaging/windows/README.md](packaging/windows/README.md)).
-The project has no source-code licence yet, so no open-source grant should be inferred from the repository.
+Speculate's source code is licensed under the [GNU GPL v3.0 or later](LICENSE); its own icons, sounds, docs and
+pictures are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
 
 ## Run from source
 
@@ -302,6 +303,10 @@ this data, imported books and your own poems out of Git; the repository ignores 
 | `docs/` | [Engine contract](docs/domain-spec.md), [project file format](docs/project-archive-format.md), [effects how-to](docs/effects-howto.md), [release notes](docs/RELEASE_NOTES.md), the README pictures (`readme/`), and the committed screenshots and icon sources under `design/` |
 
 ## Licences and notices
+
+Speculate's source code is free software under the [GNU General Public License v3.0 or later](LICENSE). The project's
+own icons, sounds, documentation, wiki text and pictures are under [CC BY 4.0](LICENSES/CC-BY-4.0.txt); [NOTICE](NOTICE)
+says how to credit them.
 
 Every bundled asset (fonts, sounds, icons, pictures) is recorded in [ASSET_LICENSES.yml](ASSET_LICENSES.yml), with
 attribution in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the rules in [LICENSES/README.md](LICENSES/README.md).

@@ -1,0 +1,17 @@
+Speculate
+Copyright (C) 2026 Abhik Hasnain and Speculate contributors
+
+The source code of Speculate is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. See LICENSE.
+
+Speculate is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The project's own non-code material (its interface icons, application icon, sounds, documentation and wiki text,
+screenshots and pictures made for the project) is licensed under the Creative Commons Attribution 4.0 International
+licence (CC BY 4.0); see LICENSES/CC-BY-4.0.txt. Credit it as "Speculate, by Abhik Hasnain" with a link to the project.
+
+Third-party fonts, libraries and other material keep their own licences: see THIRD_PARTY_NOTICES.md and
+ASSET_LICENSES.yml. The sample project's books and poems are in the public domain, and its zines' pictures are public
+domain or CC0, each credited on its zine's colophon.

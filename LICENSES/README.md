@@ -7,8 +7,11 @@ live beside the fonts (`desktop/assets/fonts/OFL-*.txt`, `engine/wisp_slice/reso
 
 ## Project source-code licence
 
-Speculate does not yet have a repository-root source-code licence. Until the owner chooses and adds one, no public
-open-source grant should be inferred from the presence of this repository or from third-party asset licences.
+Speculate's source code is licensed under the GNU General Public License, version 3 or (at your option) any later
+version (`GPL-3.0-or-later`; full text in the repository-root `LICENSE`). The project's own non-code material (status
+`original` in `ASSET_LICENSES.yml`: icons, the application icon, sounds, documentation, wiki text, screenshots and
+pictures made for the project) is licensed under CC BY 4.0 (`CC-BY-4.0.txt` here). `NOTICE` at the root states both.
+Third-party material keeps its own licence.
 
 ## Review statuses
 

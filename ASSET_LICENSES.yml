@@ -46,10 +46,19 @@ assets:
     status: original
     source: "Deterministic project-authored synthesis, 2026-10-27; no recordings, samples or generative audio models."
     author: "Speculate project contributors"
-    license: "Project-authored original audio; the repository does not yet declare a project-wide distribution license."
+    license: "CC-BY-4.0 (project-authored original audio)"
     usage: "A 16-second ambient loop using 55/82.5/110/165 Hz tones and a 160-millisecond 660/990 Hz interaction sound."
     modifications: "Synthesized directly for the application; no external derivative source."
-    redistribution: "Subject to the project's eventual distribution license; no third-party sample license dependency."
+    redistribution: "CC BY 4.0 with credit to Speculate; no third-party sample license dependency."
+    attribution_required: false
+
+  - path: "LICENSES/CC-BY-4.0.txt"
+    status: verified
+    source: "https://creativecommons.org/licenses/by/4.0/legalcode.txt (downloaded 2026-12-18)"
+    author: "Creative Commons"
+    license: "Licence text; Creative Commons legal code may be copied verbatim"
+    usage: "Full text of CC BY 4.0, the licence of the project's own non-code material; shipped in the package as licenses/SPECULATE_CC-BY-4.0.txt."
+    sha256: "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
     attribution_required: false
 
   - path: "packaging/windows/notices/PYPDFIUM2_BSD_3_CLAUSE.txt"
@@ -81,7 +90,7 @@ assets:
     status: original
     source: "Windows package documentation"
     author: "Speculate project contributors"
-    license: "Project-authored documentation; follows the project's distribution policy"
+    license: "CC-BY-4.0 (project-authored documentation)"
     usage: "Concise local launch and workspace instructions for the Windows package."
     attribution_required: false
 
@@ -90,10 +99,10 @@ assets:
     status: original
     source: "Project-authored (24 px grid, 1.75 stroke, currentColor); recentred by desktop/scripts/icons."
     author: "Speculate project contributors"
-    license: "Project-authored original artwork; the repository does not yet declare a project-wide distribution license."
+    license: "CC-BY-4.0 (project-authored original artwork)"
     usage: "Interface icons for the Electron desktop app."
     modifications: "None."
-    redistribution: "Subject to the project's eventual distribution license; no third-party icon set is included."
+    redistribution: "CC BY 4.0 with credit to Speculate; no third-party icon set is included."
     attribution_required: false
 
   - path: "engine/wisp_slice/resources/fonts/inter/*"
@@ -134,7 +143,7 @@ assets:
     status: original
     source: "Speculate window and installer icon, project-authored"
     author: "Speculate project contributors"
-    license: "Project-authored"
+    license: "CC-BY-4.0 (project-authored)"
     usage: "Speculate.exe and installer icon."
 
   # ---- Observe similarity update (2026-11-19): engine Python packages, approved ----
@@ -194,7 +203,7 @@ assets:
     status: original
     source: "Screenshots and short animations of Speculate, captured with desktop/scripts/wiki-capture.mjs against the bundled sample project (public-domain books)"
     author: "Speculate project contributors"
-    license: "Project-authored; shows public-domain text from the sample project and the sample zines' public-domain or CC0 pictures, credited on each zine's colophon."
+    license: "CC-BY-4.0 (project-authored); shows public-domain text from the sample project and the sample zines' public-domain or CC0 pictures, credited on each zine's colophon."
     usage: "Pictures in the in-app wiki."
     attribution_required: false
 
@@ -203,7 +212,7 @@ assets:
     status: original
     source: "Screenshots of the Observe map of the bundled sample project, light and night"
     author: "Speculate project contributors"
-    license: "Project-authored; shows public-domain texts only."
+    license: "CC-BY-4.0 (project-authored); shows public-domain texts only."
     usage: "Pictures on Welcome's sample card."
     attribution_required: false
 
@@ -212,7 +221,7 @@ assets:
     status: original
     source: "README banner (drawn as SVG) and screenshots and animations of Speculate showing the sample project and zines made from it"
     author: "Speculate project contributors"
-    license: "Project-authored; the zine pictures show public-domain text and public-domain or CC0 pictures, credited on each zine's colophon."
+    license: "CC-BY-4.0 (project-authored); the zine pictures show public-domain text and public-domain or CC0 pictures, credited on each zine's colophon."
     usage: "Pictures on the repository's README."
     attribution_required: false
 
@@ -221,7 +230,7 @@ assets:
     status: original
     source: "Screenshots of the app, written by the screenshot specs (npm run shots:update)"
     author: "Speculate project contributors"
-    license: "Project-authored; show the sample project's public-domain texts only."
+    license: "CC-BY-4.0 (project-authored); show the sample project's public-domain texts only."
     usage: "Committed reference screenshots of every screen."
     attribution_required: false
 
@@ -230,6 +239,6 @@ assets:
     status: original
     source: "Interface icon sources drawn for the Speculate redesign; desktop/scripts/icons/normalise.mjs reads them"
     author: "Speculate project contributors"
-    license: "Project-authored original artwork; no third-party icon set is included."
+    license: "CC-BY-4.0 (project-authored original artwork); no third-party icon set is included."
     usage: "Source icons the desktop's icon set is normalised from."
     attribution_required: false

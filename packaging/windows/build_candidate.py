@@ -148,6 +148,10 @@ def stage_package(stage, *, frozen, logs, python_license, release_version):
         shutil.copy2(DESKTOP / "assets" / "fonts" / name, notices / name)
     shutil.copy2(ENGINE / "wisp_slice" / "resources" / "fonts" / "LICENSE_DEJAVU", notices / "LICENSE_DEJAVU.txt")
     shutil.copy2(python_license, notices / "PYTHON_LICENSE.txt")
+    # Speculate's own licences: GPL-3.0-or-later for the code, CC BY 4.0 for its own icons, sounds and docs.
+    shutil.copy2(REPOSITORY / "LICENSE", notices / "SPECULATE_LICENSE_GPL-3.0.txt")
+    shutil.copy2(REPOSITORY / "NOTICE", notices / "SPECULATE_NOTICE.txt")
+    shutil.copy2(REPOSITORY / "LICENSES" / "CC-BY-4.0.txt", notices / "SPECULATE_CC-BY-4.0.txt")
     # Installed distributions' licence/notice files: the complete build environment, so an optional import's notice
     # is not omitted.
     for distribution in active_distributions():

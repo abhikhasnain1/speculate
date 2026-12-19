@@ -16,5 +16,6 @@ map, groups, poems and zines, composing and making zines work without it. No mod
 Your library is stored in %LOCALAPPDATA%\Speculate\data-v2, separately from the app; Settings > Data backs it up and
 restores it. Uninstalling keeps it. Closing Speculate also stops its engine. Logs are in %LOCALAPPDATA%\Speculate\logs.
 
-Licence notices are in the licenses folder and in Settings > About. The file hashes in speculate-build.json check that
+Speculate is free software under the GNU GPL v3.0 or later; its own icons, sounds and docs are CC BY 4.0
+(SPECULATE_* files in the licenses folder). Licence notices are in the licenses folder and in Settings > About. The file hashes in speculate-build.json check that
 the installed files are complete; they are not a publisher signature.

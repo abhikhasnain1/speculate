@@ -3,6 +3,9 @@
 A new look and a round of fixes. It also contains every fix listed under 1.0.1 below, which was never released on its
 own. Projects, libraries and `.speculate` files from 1.0.0 open unchanged.
 
+Speculate is now free software: the code is under the GNU GPL v3.0 or later, and its own icons, sounds, docs and
+pictures under CC BY 4.0. The licences ship in the package's `licenses` folder and in Settings > About.
+
 **A new look**
 - **Signal:** near-black and warm white with violet and acid green, square corners, no paper grain. Screen titles and the
   wordmark are set in Archivo Black, labels in mono capitals. Dark is the theme on a new install; Light and System are

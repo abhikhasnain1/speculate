@@ -91,6 +91,12 @@ def bundled_components(repository: Path, desktop: Path, engine_resources: Path, 
          "BSD-3-Clause; GPL-3.0-or-later WITH GCC-exception-3.1", "https://github.com/OpenMathLib/OpenBLAS/",
          repository / "packaging" / "windows" / "notices" / "OPENBLAS_GCC_RUNTIME.txt"),
     ]
+    entries[:0] = [
+        ("Speculate", "GPL-3.0-or-later", "https://github.com/abhikhasnain1/speculate", repository / "NOTICE"),
+        ("Speculate (code licence text)", "GPL-3.0-or-later", "https://www.gnu.org/licenses/gpl-3.0.html", repository / "LICENSE"),
+        ("Speculate icons, sounds and docs", "CC-BY-4.0", "https://creativecommons.org/licenses/by/4.0/",
+         repository / "LICENSES" / "CC-BY-4.0.txt"),
+    ]
     components = []
     for name, licence, url, path in entries:
         if not path.is_file():
