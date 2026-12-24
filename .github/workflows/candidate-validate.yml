@@ -92,8 +92,24 @@ jobs:
           cache: npm
           cache-dependency-path: desktop/package-lock.json
 
+      # The hosted runner's screen is 1024x768, too small for the 1920x1080 audits and for windows that remember their size.
+      - name: Set a 1920x1080 display
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Add-Type -AssemblyName System.Windows.Forms
+          [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+
       - name: Run the desktop verification suite
         env:
           CANDIDATE_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
           ./scripts/verify_desktop.ps1 -PythonExecutable $env:CANDIDATE_PYTHON
+
+      - name: Keep the Playwright results of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: desktop/test-results/
+          retention-days: 14
+          if-no-files-found: ignore

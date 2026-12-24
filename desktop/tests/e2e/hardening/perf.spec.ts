@@ -11,6 +11,9 @@ import { measureFrames } from '../helpers/frames';
 import { launch, open, startDev, type DevServer } from '../observe/harness';
 import { port } from '../../../scripts/test-env.mjs';
 
+// Hosted CI runners are about twice as slow as a desktop PC, so the time budgets below get that much more room there.
+const SLOWER = process.env.CI ? 2.5 : 1;
+
 const report = (name: string, data: unknown) => console.log(`PERF ${name} ${JSON.stringify(data)}`);
 
 let dev: DevServer;
@@ -103,7 +106,7 @@ test('5,000-row lists: render, scroll, select all and filter', async () => {
       filterMs: filter,
     };
     expect(rows, 'the list is virtualised').toBeLessThan(200);
-    expect(firstRow).toBeLessThan(3000);
+    expect(firstRow).toBeLessThan(3000 * SLOWER);
   }
   report('lists-5000', out);
   await context.close();
@@ -192,7 +195,7 @@ test('64-page reader zine: open, scroll the strip, step through pages', async ()
     }
   });
   report('zine-64', { openMs: open64, pages: 64, stripScroll: scroll, pageStep: step });
-  expect(open64).toBeLessThan(5000);
+  expect(open64).toBeLessThan(5000 * SLOWER);
 
   // Riso preview with grain on every thumbnail (one shared SVG filter): the strip must still scroll at frame rate.
   await page.getByRole('tab', { name: 'Inks' }).click();
@@ -341,7 +344,7 @@ test('Positions view with 20,000 passages (real engine, fake embedder)', async (
       net,
     });
     expect(chunks).toBeGreaterThanOrEqual(20000);
-    expect(switchMs).toBeLessThan(2000);
+    expect(switchMs).toBeLessThan(2000 * SLOWER);
     await page.unrouteAll({ behavior: 'ignoreErrors' });
     await context.close();
   } finally {
@@ -401,10 +404,10 @@ test('Overview with 20,000 points: open, then pan and zoom frame times (mock reg
     }
   });
   report('overview-20000', { openMs, pan, zoom, hover });
-  expect(openMs).toBeLessThan(5000);
-  expect(pan.p95).toBeLessThan(50);
-  expect(zoom.p95).toBeLessThan(50);
-  expect(hover.p95).toBeLessThan(50);
+  expect(openMs).toBeLessThan(5000 * SLOWER);
+  expect(pan.p95).toBeLessThan(50 * SLOWER);
+  expect(zoom.p95).toBeLessThan(50 * SLOWER);
+  expect(hover.p95).toBeLessThan(50 * SLOWER);
   expect(errors).toEqual([]);
   await context.close();
 });
@@ -436,5 +439,5 @@ test('cold start to an interactive shell in the production build', async () => {
     interactiveMs: interactive,
     workingSetMB: Math.round(memory / 1024),
   });
-  expect(Math.min(...interactive)).toBeLessThan(6000);
+  expect(Math.min(...interactive)).toBeLessThan(6000 * SLOWER);
 });

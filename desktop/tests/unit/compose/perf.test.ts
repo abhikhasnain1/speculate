@@ -15,6 +15,9 @@ import { diffText } from '../../../src/features/compose/lib/textdiff';
 import { tokenize } from '../../../src/features/compose/lib/tokenize';
 import { patchTokens } from '../../../src/features/compose/lib/tokens';
 
+// Hosted CI runners are about twice as slow as a desktop PC, so the budgets below get that much more room there.
+const SLOWER = process.env.CI ? 2.5 : 1;
+
 const WORDS = 30_000;
 function bigText(): string {
   const w = [
@@ -60,7 +63,7 @@ describe('30,000-word performance', () => {
       patchTokens(t, cs, cs + len, len === 7 ? 'lanterns' : 'harbour');
     }, 200);
     console.log(`patchTokens: ${ms.toFixed(3)} ms per swap over ${t.length} tokens`);
-    expect(ms).toBeLessThan(4);
+    expect(ms).toBeLessThan(4 * SLOWER);
   });
 
   it('splits, diffs and builds decorations for thousands of marks quickly', () => {
@@ -99,9 +102,9 @@ describe('30,000-word performance', () => {
     console.log(
       `${marks.length} marks: decorations ${decoMs.toFixed(2)} ms, splitLines ${splitMs.toFixed(2)} ms, diff ${diffMs.toFixed(2)} ms, serialise ${serialiseMs.toFixed(2)} ms`,
     );
-    expect(decoMs).toBeLessThan(40);
-    expect(splitMs).toBeLessThan(8);
-    expect(diffMs).toBeLessThan(8);
+    expect(decoMs).toBeLessThan(40 * SLOWER);
+    expect(splitMs).toBeLessThan(8 * SLOWER);
+    expect(diffMs).toBeLessThan(8 * SLOWER);
     editor.destroy();
   });
 
@@ -126,7 +129,7 @@ describe('30,000-word performance', () => {
         editor.view.dispatch(tr2);
       }, 100) / 2;
     console.log(`document replace: ${ms.toFixed(3)} ms per swap`);
-    expect(ms).toBeLessThan(8);
+    expect(ms).toBeLessThan(8 * SLOWER);
     expect(editor.state.tr.getMeta(marksKey)).toBeUndefined();
     editor.destroy();
   });

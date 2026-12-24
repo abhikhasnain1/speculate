@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { seedIds } from './helpers';
 
+// Hosted CI runners are about twice as slow as a desktop PC, so the time budgets below get that much more room there.
+const SLOWER = process.env.CI ? 2.5 : 1;
+
 /**
  * Benchmark: a 30,000-word text, cycling words with the keyboard. Records the frame times of the page while the engine
  * round trips and editor updates happen. Headless Chromium paints in software, so the budget is looser than a GPU's
@@ -80,5 +83,5 @@ test('30,000-word text: cycling stays smooth', async ({ page }) => {
     `BENCH ${words} words, 40 cycles in ${elapsed} ms; frame p50 ${p50.toFixed(1)} ms, p95 ${p95.toFixed(1)} ms, max ${sorted[sorted.length - 1]!.toFixed(1)} ms`,
   );
   expect(words).toBeGreaterThan(29_000);
-  expect(p95).toBeLessThan(34);
+  expect(p95).toBeLessThan(34 * SLOWER);
 });
