@@ -57,12 +57,43 @@ def test_theme_matrix_makes_the_theme_cluster_and_normal_makes_the_book_cluster(
     assert np.array_equal(shifted, again)                                  # deterministic
 
 
+def neighbours_agree(points, labels, k=10):
+    """The share of each point's k nearest layout neighbours that carry its own label."""
+    points, labels = np.asarray(points, dtype=np.float64), np.asarray(labels)
+    gaps = ((points[:, None] - points[None]) ** 2).sum(-1)
+    np.fill_diagonal(gaps, np.inf)
+    return float((labels[np.argsort(gaps, axis=1)[:, :k]] == labels[:, None]).mean())
+
+
+def nearest_group_shares_the_book(points, book, theme):
+    """For each of the four (book, theme) groups, find the other group whose nearest point is closest in the layout;
+    return the share of groups for which that is the same book (so 0.0 means every group sits next to its theme)."""
+    points, book = np.asarray(points, dtype=np.float64), np.asarray(book)
+    groups = [(b, t) for b in sorted(set(book)) for t in (0, 1)]
+    members = {g: np.where((book == g[0]) & (theme == g[1]))[0] for g in groups}
+    same = 0
+    for g in groups:
+        gaps = {h: np.sqrt(((points[members[g]][:, None] - points[members[h]][None]) ** 2).sum(-1)).min()
+                for h in groups if h != g}
+        same += min(gaps, key=gaps.get)[0] == g[0]
+    return same / len(groups)
+
+
 def test_the_real_layout_follows_the_mode():
-    matrix, book, theme = two_books(per=45)
-    normal = layout_mod.fit(matrix)["umap2"]
-    shifted = layout_mod.fit(layout_mod.theme_matrix(matrix, book))["umap2"]
-    assert purity(normal, book) > 0.9 and purity(normal, theme) < 0.7
-    assert purity(shifted, theme) > 0.9 and purity(shifted, book) < 0.7
+    # UMAP keeps neighbourhoods but places well-separated groups arbitrarily, and where it puts them shifts with the
+    # CPU's floating-point path, so a global two-way split of the picture is not a stable test. These two properties
+    # held on every one of 20 data seeds tried: a book's passages stay together in the normal layout, and in the theme
+    # layout each group sits next to the same theme from the other book. Three seeds keep one odd arrangement from
+    # deciding the result.
+    for_theme = []
+    for seed in (5, 6, 7):
+        matrix, book, theme = two_books(per=45, seed=seed)
+        normal = layout_mod.fit(matrix)["umap2"]
+        shifted = layout_mod.fit(layout_mod.theme_matrix(matrix, book))["umap2"]
+        assert neighbours_agree(normal, book) > 0.95
+        assert neighbours_agree(shifted, theme) > 0.95
+        for_theme.append(nearest_group_shares_the_book(shifted, book, theme))
+    assert np.mean(for_theme) < 0.4, for_theme
 
 
 def test_pca_follows_the_mode():
