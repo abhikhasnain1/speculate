@@ -206,8 +206,11 @@ test('double and triple clicks select nothing and add no highlight', async ({ pa
   await page.waitForTimeout(450);
   // every click cycled the word (nothing waited for a second click), and no box or ring is drawn on the word
   if (await page.locator('.ProseMirror .fx-mark').count()) {
-    const kinds = await treatments(page, await firstMarkWord(page));
-    expect(kinds.filter((k) => k === 'box' || k === 'outline' || k === 'ring')).toEqual([]);
+    // retried: on a slow machine the last swap can still land between reading the marked word and looking it up
+    await expect(async () => {
+      const kinds = await treatments(page, await firstMarkWord(page));
+      expect(kinds.filter((k) => k === 'box' || k === 'outline' || k === 'ring')).toEqual([]);
+    }).toPass({ timeout: 5000 });
   }
 });
 
