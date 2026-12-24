@@ -38,7 +38,8 @@ jobs:
   validate:
     name: Python and desktop candidate suites
     runs-on: windows-2022
-    timeout-minutes: 30
+    # The Playwright suite alone takes about an hour on one worker.
+    timeout-minutes: 150
     defaults:
       run:
         shell: pwsh
@@ -66,6 +67,23 @@ jobs:
         run: |
           & $env:CANDIDATE_PYTHON -m pip install -c packaging/windows/constraints.txt './engine[test]'
           if ($LASTEXITCODE -ne 0) { throw 'Candidate test dependency installation failed.' }
+
+      # spaCy's English model is not on PyPI: install the pinned wheel from the explosion/spacy-models release (MIT),
+      # checked against its SHA-256, as packaging/windows/README.md describes for the build venv.
+      - name: Install the spaCy English model
+        env:
+          CANDIDATE_PYTHON: ${{ steps.python.outputs.python-path }}
+          MODEL_URL: https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+          MODEL_SHA256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+        run: |
+          $wheel = Join-Path $env:RUNNER_TEMP 'en_core_web_sm-3.8.0-py3-none-any.whl'
+          Invoke-WebRequest -Uri $env:MODEL_URL -OutFile $wheel
+          $actual = (Get-FileHash -Algorithm SHA256 $wheel).Hash.ToLowerInvariant()
+          if ($actual -ne $env:MODEL_SHA256) { throw "en_core_web_sm wheel hash mismatch: $actual" }
+          & $env:CANDIDATE_PYTHON -m pip install --no-deps $wheel
+          if ($LASTEXITCODE -ne 0) { throw 'spaCy model installation failed.' }
+          & $env:CANDIDATE_PYTHON -c "import spacy; spacy.load('en_core_web_sm')"
+          if ($LASTEXITCODE -ne 0) { throw 'spaCy model does not load.' }
 
       - name: Set up Node 24
         uses: actions/setup-node@v6

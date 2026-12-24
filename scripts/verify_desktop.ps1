@@ -3,7 +3,7 @@
 #   powershell -ExecutionPolicy Bypass -File scripts/verify_desktop.ps1 `
 #       -PythonExecutable <path-to-python.exe>
 #
-# Runs, in order: npm ci, the Electron binary setup, typecheck, lint, the licence audit, vitest (unit, component and the
+# Runs, in order: npm ci, the Playwright browser, the Electron binary setup, typecheck, lint, the licence audit, vitest (unit, component and the
 # mock contract), the contract suite against a real engine (fake embedder, temp data root), Playwright end-to-end
 # (mock mode plus one real-engine journey), the visual tests (when the visual config exists) and the engine pytest
 # suite. Prints a summary table; exits non-zero on any failure. Full output of every step is kept under the log
@@ -102,6 +102,8 @@ try {
 	} else {
 		Invoke-Step "npm ci" { & $npm ci } { param($t) Count-None $t }
 	}
+	# The browser the Playwright suite drives; a no-op when the pinned version is already installed.
+	Invoke-Step "Playwright browser" { & npx.cmd playwright install chromium } { param($t) Count-None $t }
 	if (-not (Test-Path -LiteralPath (Join-Path $desktop "node_modules\electron\dist\electron.exe"))) {
 		Invoke-Step "Electron binary" { & $npm run setup:electron } { param($t) Count-None $t }
 	}
